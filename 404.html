@@ -1,0 +1,62 @@
+<!doctype html>
+<html class="scroll-smooth scroll-pt-16 dark" lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>VEXA</title>
+    <link rel="icon" type="image/svg+xml" href="/img/vexa-fondo-negro.svg" />
+    <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="/fonts/plus-jakarta-sans.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <!-- Intro: el logo nace en el centro y vuela al menú (estilos .intro en index.css).
+         Solo al cargar la portada; va aquí para decidirlo antes del primer pintado. -->
+    <script>
+      if (
+        location.pathname === "/" &&
+        !location.hash &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        (function (html) {
+          function end() {
+            html.classList.remove("intro");
+          }
+          html.classList.add("intro");
+          addEventListener("animationend", function (e) {
+            if (e.target.id === "hero-actions") end();
+          });
+          addEventListener("scroll", function () {
+            if (scrollY > 100) end();
+          });
+        })(document.documentElement);
+      }
+    </script>
+    <!-- Google Analytics: se descarga cuando la página ya cargó, para no frenar la entrada -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      // Las page_view se envían desde React en cada cambio de ruta (usePageView).
+      gtag("config", "G-2GKJSPYJXQ", { send_page_view: false });
+      addEventListener("load", function () {
+        setTimeout(function () {
+          var script = document.createElement("script");
+          script.async = true;
+          script.src = "https://www.googletagmanager.com/gtag/js?id=G-2GKJSPYJXQ";
+          document.head.appendChild(script);
+        }, 1500);
+      });
+    </script>
+    <script type="module" crossorigin src="/assets/index-Cx2aIzUB.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-C2dlaBPg.css">
+  </head>
+  <body class="bg-[#0A0C0E] text-slate-100 font-sans antialiased select-none">
+    <div id="root"></div>
+  </body>
+</html>
