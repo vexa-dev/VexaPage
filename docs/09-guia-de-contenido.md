@@ -87,7 +87,7 @@ Estructura de cada proyecto: título + etiquetas → descripción → "El Reto" 
 
 Archivo: [`src/pages/Home/sections/Services.tsx`](../src/pages/Home/sections/Services.tsx)
 
-Cada paso es un bloque `process-step` con mockup visual, icono de línea de tiempo, título, descripción y chips. Los pasos alternan el lado del texto (izquierda/derecha). Si agregas o quitas un paso, actualiza `STEP_COUNT` y los índices de `setStepRef(n)`, `setIconRef(n)` y `activeSteps[n]`.
+Los servicios están en la constante `SERVICES`: icono, título, descripción, etiquetas e ilustración (`visual`). El lado del texto y la numeración salen del orden de la lista, así que para agregar, quitar o reordenar basta con editarla. Si usas un icono nuevo, añádelo también a `icon_names` en `index.html`.
 
 ## Textos de las secciones
 

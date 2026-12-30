@@ -108,22 +108,6 @@ textarea:focus {
   background: #548d7b;
 }
 
-/*------------------- Secciones de Proceso ------------------*/
-.step-active > div {
-  opacity: 1 !important;
-  transform: translateY(0) !important;
-}
-
-.step-active .process-icon {
-  color: #76a897;
-  border-color: rgba(84, 141, 123, 0.4);
-  box-shadow: 0 0 18px rgba(84, 141, 123, 0.3);
-}
-
-.glow-line {
-  box-shadow: 0 0 12px rgba(84, 141, 123, 0.4);
-}
-
 /*------------------- Página de Proyectos ------------------*/
 .prose img {
   border-radius: 0.75rem;

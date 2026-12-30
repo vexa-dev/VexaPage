@@ -57,23 +57,12 @@ export default {
       },
       animation: {
         shimmer: "shimmer 2.5s infinite ease-in-out",
-        "pulse-glow": "pulseGlow 2.5s infinite ease-in-out",
         fadeIn: "fadeIn 0.5s ease-in-out",
       },
       keyframes: {
         shimmer: {
           "0%": { transform: "translateX(-200%)" },
           "100%": { transform: "translateX(400%)" },
-        },
-        pulseGlow: {
-          "0%, 100%": {
-            transform: "scale(1)",
-            boxShadow: "0 0 0px 0px rgba(34, 197, 94, 0.2)",
-          },
-          "50%": {
-            transform: "scale(1.03)",
-            boxShadow: "0 0 15px 2px rgba(34, 197, 94, 0.5)",
-          },
         },
         fadeIn: {
           "0%": { opacity: "0" },

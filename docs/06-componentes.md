@@ -15,7 +15,7 @@ Clase propia definida en [`src/styles/index.css`](../src/styles/index.css):
 }
 ```
 
-Se usa en el header, tarjetas de servicios, nodos de la línea de tiempo y botones sociales.
+Se usa en el header y en las flechas del slider de proyectos.
 
 Al hacer scroll (> 20 px) el header añade `.header-scrolled`: fondo `rgba(10,10,10,0.8)`, desenfoque de 20 px y sombra.
 
@@ -44,8 +44,8 @@ Todos los `a` y `button` tienen una transición global de 0.3 s (`cubic-bezier(0
 | Variante                           | Clases                                                                                                                                                                             |
 | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Badge de marca** (hero)          | `inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-widest`                            |
-| **Badge promocional**              | `inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-xs font-bold uppercase tracking-widest animate-pulse-glow` |
-| **Chip de tecnología** (servicios) | `px-3 py-1 bg-white/5 rounded-full text-xs text-slate-300 font-medium border border-white/10 hover:border-primary/50 transition-colors`                                            |
+| **Badge promocional**              | `inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/15 border border-primary/40 text-[#8BB8A8] text-xs font-semibold`                                              |
+| **Chip de tecnología** (servicios) | `px-3 py-1 rounded-full text-xs font-medium bg-white/5 text-slate-300 border border-white/10`                                                                                      |
 | **Etiqueta de proyecto**           | `px-3 py-1 bg-white/5 border border-white/10 text-slate-300 text-[10px] font-bold rounded-full uppercase tracking-wider`                                                           |
 | **Tag del portafolio**             | `font-bold text-[10px] uppercase bg-white/10 px-2 py-1 rounded text-slate-300 border border-white/5`                                                                               |
 

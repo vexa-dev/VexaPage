@@ -19,7 +19,6 @@ Se usan como clases arbitrarias (`bg-[#...]`) en lugares concretos. Si se reutil
 | --------------------- | ------------------------------------------------------ |
 | `#3E6B5D`             | Tarjeta flotante "24/7 Soporte Técnico" (verde oscuro) |
 | `#111111`             | Fondo del modal de "¡Mensaje Enviado!"                 |
-| `#0A0A0A`             | Borde de los iconos de la línea de tiempo de servicios |
 | `#25D366`             | Botón flotante de WhatsApp (color oficial de WhatsApp) |
 | `#1E293B` / `#475569` | Fondos/texto de las imágenes placeholder de proyectos  |
 
@@ -89,7 +88,6 @@ Patrón: degradado `-500/20`, borde del overlay `-500/30`, borde del botón `-50
 | Sombra                                   | Uso                                   |
 | ---------------------------------------- | ------------------------------------- |
 | `shadow-[0_0_20px_rgba(84,141,123,0.4)]` | Hover del botón principal y de iconos |
-| `shadow-[0_0_15px_rgba(84,141,123,0.6)]` | Línea de progreso de servicios        |
 | `shadow-[0_0_20px_rgba(37,211,102,0.5)]` | Botón de WhatsApp                     |
 | `shadow-[0_15px_30px_rgba(0,0,0,0.5)]`   | Tarjetas del portafolio               |
 

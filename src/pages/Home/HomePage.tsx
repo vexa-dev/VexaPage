@@ -1,5 +1,6 @@
 import { SITE } from "@/data/site";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
+import { useScrollTriggerRefresh } from "@/hooks/useScrollTriggerRefresh";
 import { About } from "./sections/About";
 import { Contact } from "./sections/Contact";
 import { Hero } from "./sections/Hero";
@@ -9,6 +10,7 @@ import { Team } from "./sections/Team";
 
 export function HomePage() {
   useDocumentTitle(SITE.titles.home);
+  useScrollTriggerRefresh();
 
   return (
     <main>

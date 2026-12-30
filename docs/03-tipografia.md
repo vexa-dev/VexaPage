@@ -67,7 +67,7 @@ Tamaños por defecto de Tailwind (1rem = 16 px). Los títulos crecen en `md` (�
 
 ```tsx
 <h2 className="font-display text-4xl md:text-5xl font-bold mb-6 text-white leading-tight">
-  Nuestros<br /> <span className="text-primary">Servicios Estrella</span>
+  Nuestros<br /> <span className="text-[#76A897]">Servicios Estrella</span>
 </h2>
 <p className="text-slate-400 max-w-2xl mx-auto text-lg leading-relaxed">
   Descubre cómo podemos potenciar tu negocio…

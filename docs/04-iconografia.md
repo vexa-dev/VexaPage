@@ -72,4 +72,4 @@ Iconos usados actualmente: bootstrap, css3, eclipse, express, figma, git, github
 | Cuadrado con fondo      | `w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary`          |
 | Círculo con fondo       | `w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary`        |
 | Botón social (glass)    | `w-10 h-10 rounded-full glass flex items-center justify-center text-white hover:bg-primary` |
-| Nodo de línea de tiempo | `w-16 h-16 rounded-full glass border-4 border-[#0a0a0a] … process-icon`                     |
+| Nodo de línea de tiempo | `w-10 h-10 md:w-16 md:h-16 rounded-full bg-[#111518] border-2 border-white/10`              |

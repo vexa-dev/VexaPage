@@ -7,7 +7,6 @@ Definidas en [`tailwind.config.ts`](../tailwind.config.ts) (`theme.extend.animat
 | Clase                | Keyframes   | Duración / curva             | Efecto                                             | Uso              |
 | -------------------- | ----------- | ---------------------------- | -------------------------------------------------- | ---------------- |
 | `animate-shimmer`    | `shimmer`   | 2.5 s, infinita, ease-in-out | Desplaza un brillo de `-200%` a `400%` en X        | Tarjeta "24/7"   |
-| `animate-pulse-glow` | `pulseGlow` | 2.5 s, infinita              | Escala 1 → 1.03 con halo verde (`rgba(34,197,94)`) | Badge "Gratuito" |
 | `animate-fadeIn`     | `fadeIn`    | 0.5 s                        | Opacidad 0 → 1                                     | Disponible       |
 
 Animaciones nativas de Tailwind usadas: `animate-ping` (punto del badge), `animate-spin` (icono de carga del formulario).
@@ -36,7 +35,7 @@ Regla global: todos los `a` y `button` tienen `transition: all 0.3s cubic-bezier
 | **Scroll suave a secciones**    | [`useAnchorLinks`](../src/hooks/useAnchorLinks.ts) + [`smoothScroll.ts`](../src/utils/smoothScroll.ts) | Easing cúbico de 800 ms, compensa 80 px del header; no cambia la URL                                                                                          |
 | **Anclas entre páginas**        | [`useHashScroll`](../src/hooks/useHashScroll.ts)                                                       | `/proyectos#proyecto-urba` salta a la sección y se re-alinea mientras cargan imágenes                                                                         |
 | **Resaltado de sección activa** | [`useScrollSpy`](../src/hooks/useScrollSpy.ts)                                                         | Header (offset 120 px), índice de proyectos (200 px) y de políticas (200 px)                                                                                  |
-| **Tarjetas de servicios**       | [`Services.tsx`](../src/pages/Home/sections/Services.tsx) con ScrollTrigger                            | Única sección fijada (3500 px, desde 1024 px de ancho): las tarjetas se apilan al hacer scroll. En móvil van una debajo de otra. El título usa `FlipFadeText` |
+| **Línea de servicios**          | [`Services.tsx`](../src/pages/Home/sections/Services.tsx) con ScrollTrigger                            | La línea avanza con el scroll y enciende cada icono al alcanzarlo (65 % de la pantalla); texto e imagen aparecen una vez. No fija el scroll                   |
 | **Slider de proyectos**         | [`CinematicSlider.tsx`](../src/components/animations/CinematicSlider.tsx)                              | Avanza cada 6,5 s; se pausa con el cursor encima                                                                                                              |
 | **Modal de éxito**              | [`Contact.tsx`](../src/pages/Home/sections/Contact.tsx)                                                | Se abre tras enviar el formulario correctamente                                                                                                               |
 
