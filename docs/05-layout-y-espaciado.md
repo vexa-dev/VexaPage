@@ -7,7 +7,7 @@ Se usan los breakpoints por defecto de Tailwind (mobile-first):
 | Prefijo | Ancho mínimo | Cambios principales en el sitio                                                           |
 | ------- | ------------ | ----------------------------------------------------------------------------------------- |
 | (base)  | 0            | Una columna, menú del header oculto                                                       |
-| `sm:`   | 640 px       | Botones del hero en fila, grilla de equipo a 2 columnas                                   |
+| `sm:`   | 640 px       | Grilla de equipo a 2 columnas                                                             |
 | `md:`   | 768 px       | Menú de navegación visible, títulos más grandes, línea de tiempo de servicios centrada    |
 | `lg:`   | 1024 px      | Dos columnas en "Quiénes somos"/contacto, índices laterales visibles, equipo a 4 columnas |
 | `xl:`   | 1280 px      | Sin cambios específicos                                                                   |
@@ -23,14 +23,14 @@ Se usan los breakpoints por defecto de Tailwind (mobile-first):
 
 ## Espaciado vertical
 
-| Elemento                               | Clases                          |
-| -------------------------------------- | ------------------------------- |
-| Sección estándar                       | `py-24` (96 px arriba y abajo)  |
-| Hero                                   | `pt-32 pb-20 lg:pt-48 lg:pb-32` |
-| Páginas internas (bajo el header fijo) | `pt-32 pb-24`                   |
-| Encabezado de sección → contenido      | `mb-16` / `mb-20`               |
-| Separación entre proyectos             | `space-y-32`                    |
-| Footer                                 | `pt-16 pb-8`                    |
+| Elemento                               | Clases                                                                                                    |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Sección estándar                       | `py-24` (96 px arriba y abajo)                                                                            |
+| Hero                                   | `pt-20 md:pt-24 pb-24 md:pb-28`; desde `md`, título abajo a la izquierda y texto con botones a la derecha |
+| Páginas internas (bajo el header fijo) | `pt-32 pb-24`                                                                                             |
+| Encabezado de sección → contenido      | `mb-16` / `mb-20`                                                                                         |
+| Separación entre proyectos             | `space-y-32`                                                                                              |
+| Footer                                 | `pt-16 pb-8`                                                                                              |
 
 Alternancia de fondos en la home: `bg-background-dark` → `bg-accent/30` → … (Quiénes somos y Portafolio usan `bg-accent/30`).
 
@@ -66,7 +66,6 @@ Espaciados (`gap`) más comunes: `gap-2` (chips), `gap-4` (tarjetas pequeñas), 
 | ---------------------------------------- | --------------------------------------------------- |
 | `shadow-xl` / `shadow-2xl` / `shadow-lg` | Formulario, imágenes                                |
 | `shadow-[0_15px_30px_rgba(0,0,0,0.5)]`   | Tarjetas del portafolio                             |
-| `shadow-[0_0_30px_rgba(0,0,0,0.5)]`      | Logo del hero                                       |
 | Sombras verdes (`rgba(84,141,123,…)`)    | Ver [02 · Colores](02-colores.md#sombras-con-color) |
 
 ## Capas (z-index)
@@ -87,7 +86,7 @@ Espaciados (`gap`) más comunes: `gap-2` (chips), `gap-4` (tarjetas pequeñas), 
 
 ## Luz ambiental
 
-Patrón decorativo repetido al inicio del hero y de las páginas internas:
+Patrón decorativo repetido al inicio de las páginas internas:
 
 ```tsx
 <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[600px] bg-gradient-to-b from-primary/10 to-transparent blur-3xl rounded-full -z-10 pointer-events-none" />

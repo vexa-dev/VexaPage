@@ -9,7 +9,7 @@ Definidas en [`tailwind.config.ts`](../tailwind.config.ts) (`theme.extend.animat
 | `animate-shimmer` | `shimmer` | 2.5 s, infinita, ease-in-out | Desplaza un brillo de `-200%` a `400%` en X | Tarjeta "24/7" |
 | `animate-fadeIn`  | `fadeIn`  | 0.5 s                        | Opacidad 0 → 1                              | Disponible     |
 
-Animaciones nativas de Tailwind usadas: `animate-ping` (punto del badge), `animate-spin` (icono de carga del formulario).
+Animaciones nativas de Tailwind usadas: `animate-spin` (icono de carga del formulario).
 
 ## Transiciones (hover)
 

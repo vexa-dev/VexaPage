@@ -16,35 +16,35 @@
 
 ## Pesos
 
-| Clase            | Peso | Uso                                              |
-| ---------------- | ---- | ------------------------------------------------ |
-| `font-extrabold` | 800  | H1 del hero y wordmark "VEXA"                    |
-| `font-bold`      | 700  | Títulos, botones, badges, nombres (el más usado) |
-| `font-semibold`  | 600  | Botón "Contacto" del header                      |
-| `font-medium`    | 500  | Enlaces de navegación, labels, roles del equipo  |
-| (normal)         | 400  | Párrafos                                         |
+| Clase            | Peso | Uso                                                           |
+| ---------------- | ---- | ------------------------------------------------------------- |
+| `font-extrabold` | 800  | Wordmark "VEXA"                                               |
+| `font-bold`      | 700  | H1 del hero, títulos, botones, badges, nombres (el más usado) |
+| `font-semibold`  | 600  | Botón "Contacto" del header                                   |
+| `font-medium`    | 500  | Enlaces de navegación, labels, roles del equipo               |
+| (normal)         | 400  | Párrafos                                                      |
 
 ## Escala tipográfica
 
 Tamaños por defecto de Tailwind (1rem = 16 px). Los títulos crecen en `md` (≥ 768 px).
 
-| Estilo                       | Clases                                                           | Móvil → Escritorio |
-| ---------------------------- | ---------------------------------------------------------------- | ------------------ |
-| **H1 hero**                  | `font-display text-3xl md:text-5xl font-extrabold leading-tight` | 30 → 48 px         |
-| **H1 páginas** (políticas)   | `text-3xl md:text-5xl font-bold`                                 | 30 → 48 px         |
-| **H2 sección principal**     | `font-display text-4xl md:text-5xl font-bold`                    | 36 → 48 px         |
-| **H2 sección secundaria**    | `font-display text-3xl md:text-4xl font-bold`                    | 30 → 36 px         |
-| **H2 proyecto**              | `text-4xl md:text-5xl font-display font-bold`                    | 36 → 48 px         |
-| **H3 tarjeta / servicio**    | `font-display text-2xl font-bold`                                | 24 px              |
-| **H3 políticas**             | `text-xl font-bold`                                              | 20 px              |
-| **H4 nombre de equipo**      | `font-bold text-lg`                                              | 18 px              |
-| **H4 bloque de proyecto**    | `font-display text-base`                                         | 16 px              |
-| **H5 característica**        | `font-bold text-sm`                                              | 14 px              |
-| **Párrafo destacado (hero)** | `text-lg md:text-xl leading-relaxed text-slate-400`              | 18 → 20 px         |
-| **Párrafo de sección**       | `text-lg leading-relaxed text-slate-400`                         | 18 px              |
-| **Párrafo estándar**         | `leading-relaxed text-slate-400` / `text-slate-300`              | 16 px              |
-| **Texto pequeño**            | `text-sm` (14 px) · `text-xs` (12 px)                            | —                  |
-| **Micro-etiqueta**           | `text-[10px] font-bold uppercase tracking-wider`                 | 10 px              |
+| Estilo                       | Clases                                                                                                                                    | Móvil → Escritorio |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
+| **H1 hero**                  | `font-display text-4xl min-[380px]:text-[2.625rem] sm:text-5xl md:text-[2.5rem] lg:text-6xl font-bold leading-[1.02] tracking-[-0.035em]` | 36 → 60 px         |
+| **H1 páginas** (políticas)   | `text-3xl md:text-5xl font-bold`                                                                                                          | 30 → 48 px         |
+| **H2 sección principal**     | `font-display text-4xl md:text-5xl font-bold`                                                                                             | 36 → 48 px         |
+| **H2 sección secundaria**    | `font-display text-3xl md:text-4xl font-bold`                                                                                             | 30 → 36 px         |
+| **H2 proyecto**              | `text-4xl md:text-5xl font-display font-bold`                                                                                             | 36 → 48 px         |
+| **H3 tarjeta / servicio**    | `font-display text-2xl font-bold`                                                                                                         | 24 px              |
+| **H3 políticas**             | `text-xl font-bold`                                                                                                                       | 20 px              |
+| **H4 nombre de equipo**      | `font-bold text-lg`                                                                                                                       | 18 px              |
+| **H4 bloque de proyecto**    | `font-display text-base`                                                                                                                  | 16 px              |
+| **H5 característica**        | `font-bold text-sm`                                                                                                                       | 14 px              |
+| **Párrafo destacado (hero)** | `text-base md:text-lg leading-relaxed text-slate-300`                                                                                     | 16 → 18 px         |
+| **Párrafo de sección**       | `text-lg leading-relaxed text-slate-400`                                                                                                  | 18 px              |
+| **Párrafo estándar**         | `leading-relaxed text-slate-400` / `text-slate-300`                                                                                       | 16 px              |
+| **Texto pequeño**            | `text-sm` (14 px) · `text-xs` (12 px)                                                                                                     | —                  |
+| **Micro-etiqueta**           | `text-[10px] font-bold uppercase tracking-wider`                                                                                          | 10 px              |
 
 ## Espaciado de letras e interlineado
 

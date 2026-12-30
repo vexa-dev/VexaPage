@@ -31,7 +31,7 @@ export function Hero() {
 
   return (
     <section
-      className="relative min-h-screen flex flex-col justify-center pt-20 pb-16 lg:pt-24 lg:pb-20 overflow-hidden"
+      className="relative min-h-screen flex flex-col justify-center md:justify-end pt-20 md:pt-24 pb-24 md:pb-28 overflow-hidden"
       id="inicio"
     >
       {/* Estrellas que forman la V y el cielo de toda la página: lienzo fijo, detrás de todo */}
@@ -41,10 +41,10 @@ export function Hero() {
         </Suspense>
       )}
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 text-center w-full">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 w-full">
         <div
           ref={slotRef}
-          className={`mx-auto mb-6 h-[clamp(12rem,33svh,17rem)] md:h-[clamp(11rem,calc(100svh-29rem),27rem)] aspect-[650/530] max-w-full touch-pan-y ${
+          className={`mx-auto mb-8 md:mb-6 h-[clamp(10rem,min(34svh,calc(100svh-29.5rem)),19rem)] md:h-[clamp(11rem,calc(100svh-25.5rem),34rem)] xl:h-[clamp(11rem,calc(100svh-23.5rem),34rem)] aspect-[650/530] max-w-full touch-pan-y ${
             mode === "stars" ? "cursor-grab active:cursor-grabbing" : ""
           }`}
         >
@@ -57,31 +57,42 @@ export function Hero() {
             />
           )}
         </div>
-        <h1 className="hero-enter [--enter-delay:60ms] font-display text-3xl md:text-5xl font-extrabold mb-6 leading-tight max-w-4xl mx-auto text-white">
-          VEXA: <span className="text-[#76A897]">Innovación</span>
-          <br />
-          en Software a tu Medida
-        </h1>
-        <p className="hero-enter [--enter-delay:120ms] text-slate-400 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
-          Especialistas en el desarrollo de experiencias web premium, aplicaciones móviles de alto
-          rendimiento y sistemas robustos de gestión de inventarios para impulsar tu crecimiento.
-        </p>
-        <div
-          id="hero-actions"
-          className="hero-enter [--enter-delay:180ms] flex flex-col sm:flex-row items-center justify-center gap-4"
-        >
-          <a
-            className="w-full sm:w-auto px-8 py-4 bg-[#3B705F] hover:bg-[#2F5A4C] text-white font-bold rounded-xl border border-transparent"
-            href="#contacto"
-          >
-            Solicitar Cotización
-          </a>
-          <a
-            className="w-full sm:w-auto px-8 py-4 bg-[#111518] hover:bg-[#161B20] text-white font-bold rounded-xl border border-white/10 hover:border-white/20"
-            href="#servicios"
-          >
-            Explorar Servicios
-          </a>
+        <div className="grid md:grid-cols-[1fr_minmax(0,23rem)] gap-6 md:gap-12 md:items-end">
+          <h1 className="hero-enter [--enter-delay:60ms] font-display text-4xl min-[380px]:text-[2.625rem] sm:text-5xl md:text-[2.5rem] lg:text-6xl font-bold leading-[1.02] tracking-[-0.035em] text-white">
+            {/* Cortes de línea a mano para que ninguna acabe en "a" o "de" */}
+            <span className="block xl:inline">Software </span>
+            <span className="block xl:inline">a la medida </span>
+            <span className="block">de tu negocio</span>
+          </h1>
+          <div>
+            <p className="hero-enter [--enter-delay:120ms] text-slate-300 text-base md:text-lg leading-relaxed mb-6">
+              Hacemos páginas web, apps y sistemas de inventario y personal. La consultoría para
+              empezar es gratis.
+            </p>
+            <div
+              id="hero-actions"
+              className="hero-enter [--enter-delay:180ms] flex flex-wrap items-center text-sm min-[380px]:text-base gap-x-5 sm:gap-x-6 gap-y-3"
+            >
+              <a
+                className="group inline-flex items-center gap-2 rounded-full bg-[#3B705F] hover:bg-[#2F5A4C] py-3.5 pl-5 pr-4 sm:pl-6 sm:pr-5 font-bold text-white"
+                href="#contacto"
+              >
+                Cuéntanos tu idea
+                <span
+                  aria-hidden="true"
+                  className="material-symbols-outlined text-xl transition-transform group-hover:translate-x-1"
+                >
+                  arrow_forward
+                </span>
+              </a>
+              <a
+                className="py-3 font-semibold text-white underline decoration-white/30 decoration-1 underline-offset-8 hover:decoration-[#76A897] hover:decoration-2"
+                href="#portafolio"
+              >
+                Ver proyectos
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>

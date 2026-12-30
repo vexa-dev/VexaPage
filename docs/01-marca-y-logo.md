@@ -34,30 +34,29 @@ Colores internos del SVG:
 <span className="font-display font-extrabold text-2xl tracking-tight text-white">VEXA</span>
 ```
 
-| Ubicación | Tamaño del logo                                                                                | Wordmark al lado                         |
-| --------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------- |
-| Header    | `h-10 w-10` (40 px)                                                                            | `text-2xl font-extrabold tracking-tight` |
-| Footer    | `h-8 w-8` (32 px)                                                                              | `text-xl font-extrabold tracking-tight`  |
-| Hero      | `h-48 w-48` → `md:h-72 md:w-72` (192 → 288 px), con sombra `shadow-[0_0_30px_rgba(0,0,0,0.5)]` | —                                        |
+| Ubicación | Tamaño del logo                                                                                                                | Wordmark al lado                         |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------- |
+| Header    | `h-10 w-10` (40 px)                                                                                                            | `text-2xl font-extrabold tracking-tight` |
+| Footer    | `h-8 w-8` (32 px)                                                                                                              | `text-xl font-extrabold tracking-tight`  |
+| Hero      | V dibujada con estrellas ([`StarLogo`](../src/components/animations/StarLogo.tsx)), sin anillo; el alto depende de la pantalla | —                                        |
 
 ### Reglas de uso
 
 - Sobre fondos oscuros usa `vexa-fondo-negro.svg`; sobre fondos claros, `vexa-fondo-blanco.svg`.
 - Mantén siempre `object-contain` y `rounded-full` para no recortar el anillo.
-- No cambies los colores del SVG, no lo deformes ni le agregues efectos distintos a la sombra del hero.
+- No cambies los colores del SVG, no lo deformes ni le agregues efectos.
 - Deja al menos un espacio libre equivalente a ¼ del diámetro alrededor del logo.
 
 ## Eslogan y mensajes clave
 
-| Uso                          | Texto                                                                               |
-| ---------------------------- | ----------------------------------------------------------------------------------- |
-| Badge del hero               | "Innovación Digital de Elite"                                                       |
-| Título principal (hero)      | "VEXA: _[palabra animada]_ en Software a tu Medida"                                 |
-| Palabras animadas (Typed.js) | Innovación · Evolución · Resultados · Tecnología                                    |
-| Descripción del footer       | "Construyendo la próxima generación de productos digitales con precisión y pasión." |
+| Uso                     | Texto                                                                                                   |
+| ----------------------- | ------------------------------------------------------------------------------------------------------- |
+| Título principal (hero) | "Software a la medida de tu negocio"                                                                    |
+| Párrafo del hero        | "Hacemos páginas web, apps y sistemas de inventario y personal. La consultoría para empezar es gratis." |
+| Botones del hero        | "Cuéntanos tu idea" (contacto) · "Ver proyectos" (portafolio)                                           |
+| Descripción del footer  | "Construyendo la próxima generación de productos digitales con precisión y pasión."                     |
 
-> El README usa "Élite" (con tilde, forma recomendada por la RAE) y el sitio "Elite".
-> Conviene unificarlo si se edita el hero.
+> El hero dice qué se hace, con palabras corrientes. Evita "innovación", "elite", "premium" o "alto rendimiento".
 
 ## Tono de voz
 

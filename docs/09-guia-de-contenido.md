@@ -91,7 +91,7 @@ Los servicios están en la constante `SERVICES`: icono, título, descripción, e
 
 ## Textos de las secciones
 
-Los textos del hero, "Quiénes somos", encabezados y contacto están directamente en los archivos de [`src/pages/Home/sections/`](../src/pages/Home/sections/). Las palabras animadas del hero están en la constante `TYPED_WORDS` de `Hero.tsx`.
+Los textos del hero, "Quiénes somos", encabezados y contacto están directamente en los archivos de [`src/pages/Home/sections/`](../src/pages/Home/sections/).
 
 ## Políticas y términos
 

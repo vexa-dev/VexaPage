@@ -134,8 +134,9 @@ void main(){
   float twinkle=.78+.22*sin(u_time*(.4+a_random.x*.9)+a_random.y*6.283);
   // Detrás del menú y del texto de la portada, el cielo se atenúa
   float quiet=mix(.3,1.,smoothstep(50.,95.,px.y));
-  vec2 text=(px-u_center-vec2(0.,u_unit*.5+150.))/vec2(min(u_size.x*.5,360.),190.);
-  quiet*=mix(.3,1.,smoothstep(.75,1.25,length(text)));
+  float textTop=u_center.y+u_unit*.5+10.;
+  float textHeight=u_size.x<768.?330.:190.;
+  quiet*=1.-.65*smoothstep(0.,60.,px.y-textTop)*(1.-smoothstep(0.,60.,px.y-textTop-textHeight));
   // Con la explosión la mayoría se apaga en pleno vuelo, cada una a su tiempo. Las pocas que
   // quedan son el fondo del resto de la página, salvo sobre la imagen de Contacto
   float gone=smoothstep(0.,.35,u_burst-.12-a_random.x*.5);

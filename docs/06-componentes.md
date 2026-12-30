@@ -21,14 +21,14 @@ Al hacer scroll (> 20 px) el header añade `.header-scrolled`: fondo `rgba(10,12
 
 ## Botones
 
-| Variante                  | Clases                                                                                                                                                                    | Dónde                       |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
-| **Principal**             | `px-8 py-4 bg-primary text-white font-bold rounded-xl hover:shadow-[0_0_20px_rgba(84,141,123,0.4)] transition-all`                                                        | Hero "Solicitar Cotización" |
-| **Secundario**            | `px-8 py-4 bg-white/10 text-white font-bold rounded-xl hover:bg-white/20 transition-all`                                                                                  | Hero "Explorar Servicios"   |
-| **Pastilla (CTA header)** | `bg-primary hover:bg-opacity-90 text-white px-6 py-2.5 rounded-full text-sm font-semibold transition-all`                                                                 | Header "Contacto"           |
-| **Bloque (formulario)**   | `w-full py-4 bg-primary text-white font-bold rounded-xl hover:bg-opacity-90 transition-all flex items-center justify-center gap-2`                                        | "Enviar Solicitud"          |
-| **Neutro (modal)**        | `w-full py-3 bg-white/10 text-white font-bold rounded-xl hover:bg-white/20 transition-all`                                                                                | "Cerrar"                    |
-| **Con color de proyecto** | `w-full py-3 bg-{color}-500/20 text-{color}-400 border border-{color}-500/50 rounded-xl font-bold tracking-wider uppercase text-xs hover:bg-{color}-500 hover:text-white` | "Ver Proyecto"              |
+| Variante                  | Clases                                                                                                                                                                    | Dónde                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| **Principal (hero)**      | `inline-flex items-center gap-2 rounded-full bg-[#3B705F] hover:bg-[#2F5A4C] py-3.5 pl-5 pr-4 sm:pl-6 sm:pr-5 font-bold text-white`, con flecha                           | Hero "Cuéntanos tu idea" |
+| **Secundario (hero)**     | `py-3 font-semibold text-white underline decoration-white/30 underline-offset-8 hover:decoration-[#76A897]`                                                               | Hero "Ver proyectos"     |
+| **Pastilla (CTA header)** | `bg-primary hover:bg-opacity-90 text-white px-6 py-2.5 rounded-full text-sm font-semibold transition-all`                                                                 | Header "Contacto"        |
+| **Bloque (formulario)**   | `w-full py-4 bg-primary text-white font-bold rounded-xl hover:bg-opacity-90 transition-all flex items-center justify-center gap-2`                                        | "Enviar Solicitud"       |
+| **Neutro (modal)**        | `w-full py-3 bg-white/10 text-white font-bold rounded-xl hover:bg-white/20 transition-all`                                                                                | "Cerrar"                 |
+| **Con color de proyecto** | `w-full py-3 bg-{color}-500/20 text-{color}-400 border border-{color}-500/50 rounded-xl font-bold tracking-wider uppercase text-xs hover:bg-{color}-500 hover:text-white` | "Ver Proyecto"           |
 
 Todos los `a` y `button` tienen una transición global de 0.3 s (`cubic-bezier(0.4, 0, 0.2, 1)`).
 
@@ -41,15 +41,12 @@ Todos los `a` y `button` tienen una transición global de 0.3 s (`cubic-bezier(0
 
 ## Badges y chips
 
-| Variante                           | Clases                                                                                                                                                  |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Badge de marca** (hero)          | `inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-widest` |
-| **Badge promocional**              | `inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/15 border border-primary/40 text-[#8BB8A8] text-xs font-semibold`                   |
-| **Chip de tecnología** (servicios) | `px-3 py-1 rounded-full text-xs font-medium bg-white/5 text-slate-300 border border-white/10`                                                           |
-| **Etiqueta de proyecto**           | `px-3 py-1 bg-white/5 border border-white/10 text-slate-300 text-[10px] font-bold rounded-full uppercase tracking-wider`                                |
-| **Tag del portafolio**             | `font-bold text-[10px] uppercase bg-white/10 px-2 py-1 rounded text-slate-300 border border-white/5`                                                    |
-
-El badge del hero incluye un punto con animación `animate-ping` (indicador "en vivo").
+| Variante                           | Clases                                                                                                                                |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| **Badge promocional**              | `inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/15 border border-primary/40 text-[#8BB8A8] text-xs font-semibold` |
+| **Chip de tecnología** (servicios) | `px-3 py-1 rounded-full text-xs font-medium bg-white/5 text-slate-300 border border-white/10`                                         |
+| **Etiqueta de proyecto**           | `px-3 py-1 bg-white/5 border border-white/10 text-slate-300 text-[10px] font-bold rounded-full uppercase tracking-wider`              |
+| **Tag del portafolio**             | `font-bold text-[10px] uppercase bg-white/10 px-2 py-1 rounded text-slate-300 border border-white/5`                                  |
 
 ## Tarjetas
 
