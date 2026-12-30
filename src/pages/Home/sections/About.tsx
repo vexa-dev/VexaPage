@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { TEAM_MEMBERS } from "@/data/team";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -120,17 +119,19 @@ export function About() {
 
   return (
     <section className="relative isolate overflow-hidden py-20 lg:py-28" id="quienes-somos">
-      <div className="max-w-7xl mx-auto px-6 w-full grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:grid-rows-[auto_auto] gap-x-12 xl:gap-x-20 lg:content-center">
-        <div className="lg:self-end">
+      <div className="max-w-7xl mx-auto px-6 w-full grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-x-12 xl:gap-x-20 lg:items-center">
+        <div>
           <h2 className="font-display text-3xl sm:text-4xl xl:text-5xl font-bold mb-6 text-white leading-[1.08] tracking-tight">
-            <span className="block">Somos cuatro.</span>
-            <span className="block">Hablas directo</span>
-            <span className="block">con quien programa.</span>
+            <span className="block">Ordenamos</span>
+            <span className="block">lo que hoy</span>
+            <span className="block">llevas a mano.</span>
           </h2>
-          <p className="text-slate-300 text-base md:text-lg leading-relaxed max-w-[34rem] [text-wrap:pretty]">
-            Somos ingenieros de software y de sistemas en formación. Antes de programar vemos cómo
-            trabajas hoy, con tu libreta, tus boletas y tu almacén. De ahí sale un sistema que tu
-            equipo entiende.
+          <p className="text-white text-lg md:text-xl leading-relaxed max-w-[32rem] mb-4 [text-wrap:pretty]">
+            Somos VEXA, un equipo de ingenieros de software y&nbsp;de sistemas en formación.
+          </p>
+          <p className="text-slate-300 text-base md:text-lg leading-relaxed max-w-[32rem] [text-wrap:pretty]">
+            Antes de programar vemos cómo trabajas hoy, con tu libreta, tus boletas y tu almacén. De
+            ahí sale un sistema que tu equipo entiende.
           </p>
         </div>
 
@@ -139,7 +140,7 @@ export function About() {
           ref={stageRef}
           role="img"
           aria-label="Una libreta, una caja, un lector de códigos y una boleta pasan a ser las secciones de un sistema en la pantalla de una laptop"
-          className="lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-center flex justify-center py-10 lg:py-0"
+          className="flex justify-center pt-10 lg:pt-0"
           style={{ perspective: "1400px" }}
         >
           <div
@@ -196,26 +197,6 @@ export function About() {
               </ul>
             </div>
           </div>
-        </div>
-
-        <div className="lg:self-start lg:mt-10">
-          <ul className="border-t border-white/10">
-            {TEAM_MEMBERS.map((member) => (
-              <li
-                key={member.name}
-                className="grid grid-cols-[7.25rem_1fr] sm:grid-cols-[10rem_1fr] gap-3 py-3 border-b border-white/10 text-sm sm:text-base"
-              >
-                <span className="font-semibold text-white">{member.name}</span>
-                <span className="text-slate-400">{member.task}</span>
-              </li>
-            ))}
-          </ul>
-          <a
-            href="#equipo"
-            className="inline-block mt-4 py-2 font-semibold text-white underline decoration-white/30 decoration-1 underline-offset-8 hover:decoration-[#76A897] hover:decoration-2"
-          >
-            Conoce al equipo
-          </a>
         </div>
       </div>
     </section>

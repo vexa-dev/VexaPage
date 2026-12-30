@@ -53,8 +53,6 @@ export interface TeamHighlight {
 
 export interface TeamMember {
   name: string;
-  /** Qué hace en un proyecto, en pocas palabras ("Quiénes somos") */
-  task: string;
   role: string;
   bio: string;
   tag?: string;

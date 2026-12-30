@@ -34,7 +34,6 @@ Archivo: [`src/data/team.ts`](../src/data/team.ts)
 {
   name: "Nombre Apellido",
   role: "Rol | Carrera",
-  task: "Qué hace en un proyecto, en pocas palabras", // lista de "Quiénes somos"
   bio: "Descripción corta de una o dos líneas.",
   photo: { src: "/img/perfil3.webp", alt: "Nombre Apellido" }, // opcional
   socials: [

@@ -3,7 +3,6 @@ import type { TeamMember } from "@/types";
 export const TEAM_MEMBERS: TeamMember[] = [
   {
     name: "Robert Vasquez",
-    task: "Programa la lógica del sistema",
     role: "CEO | Ing. de Software",
     tag: "CEO & Co-Founder",
     headline: "Liderazgo técnico y arquitectura de software de alto impacto",
@@ -25,7 +24,6 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     name: "José Gonzales",
-    task: "Diseña y programa las pantallas",
     role: "Frontend Developer | Ing. de Sistemas",
     tag: "Frontend Lead & UX",
     headline: "Experiencias interactivas y diseño centrado en el usuario",
@@ -46,7 +44,6 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     name: "Jhony Rivera",
-    task: "Se ocupa de los datos",
     role: "Backend Architect | Ing. de Sistemas",
     tag: "Backend Architect",
     headline: "Sistemas distribuidos y bases de datos de alta demanda",
@@ -69,7 +66,6 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     name: "Diego Choque",
-    task: "Lo publica y cuida el servidor",
     role: "DevOps Engineer | Ing. de Software",
     tag: "DevOps & Cloud Engineer",
     headline: "Infraestructura cloud, automatización y despliegue continuo",
