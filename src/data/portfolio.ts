@@ -107,7 +107,7 @@ export const FEATURED_PROJECTS: Project[] = [
     category: "Ingeniería Naval & Astillero",
     description:
       "Gestión integral de astillero, cotizaciones de embarcaciones y control de órdenes de producción naval.",
-    image: "/img/projects/ideasac.jpg",
+    image: "/img/projects/ideasac.webp",
     link: "/proyectos#proyecto-ideasac",
     tags: ["Astillero", "IngenieríaNaval", "Producción"],
     icon: "directions_boat",
@@ -121,7 +121,7 @@ export const FEATURED_PROJECTS: Project[] = [
     category: "Productividad Corporativa",
     description:
       "Flujo colaborativo corporativo de alta eficiencia y gestión ágil de proyectos en equipo.",
-    image: "/img/projects/vexa-task.jpg",
+    image: "/img/projects/vexa-task.webp",
     link: "/proyectos#proyecto-vexa",
     tags: ["GestiónTareas", "Colaboración", "Productividad"],
     icon: "task_alt",
@@ -135,7 +135,7 @@ export const FEATURED_PROJECTS: Project[] = [
     category: "Retail & Moda Omnicanal",
     description:
       "Plataforma e-commerce y POS de alta velocidad para boutique con sincronización de inventario físico y online.",
-    image: "/img/projects/urbanwear.jpg",
+    image: "/img/projects/urbanwear.webp",
     link: "/proyectos#proyecto-urba",
     tags: ["Boutique", "POS", "Retail"],
     icon: "shopping_bag",
@@ -149,7 +149,7 @@ export const FEATURED_PROJECTS: Project[] = [
     category: "Sector Automotriz",
     description:
       "Control logístico de talleres mecánicos, check-in digital de vehículos y gestión de repuestos.",
-    image: "/img/projects/automotriz.jpg",
+    image: "/img/projects/automotriz.webp",
     link: "/proyectos#proyecto-auto",
     tags: ["TallerMecánico", "CheckInDigital", "Repuestos"],
     icon: "directions_car",
@@ -163,7 +163,7 @@ export const FEATURED_PROJECTS: Project[] = [
     category: "Gestión Documental",
     description:
       "Administración inteligente de catálogos bibliográficos, préstamos digitalizados y control de inventario.",
-    image: "/img/projects/biblioteca.jpg",
+    image: "/img/projects/biblioteca.webp",
     link: "/proyectos#proyecto-biblio",
     tags: ["Catálogos", "EscaneoLibros", "Préstamos"],
     icon: "menu_book",
@@ -177,7 +177,7 @@ export const FEATURED_PROJECTS: Project[] = [
     category: "Restauración & POS",
     description:
       "Punto de venta POS de alta velocidad para heladería artesanal con monitoreo de pedidos en tiempo real.",
-    image: "/img/projects/heladeria-dulce-peru.jpg",
+    image: "/img/projects/heladeria-dulce-peru.webp",
     link: "/proyectos#proyecto-hela",
     tags: ["HeladeríaArtesanal", "POS", "Despacho"],
     icon: "icecream",
@@ -191,7 +191,7 @@ export const FEATURED_PROJECTS: Project[] = [
     category: "Salud & Nutrición",
     description:
       "Gamificación nutricional, recetas automatizadas y dietas personalizadas algorítmicamente.",
-    image: "/img/projects/nutricraft.jpg",
+    image: "/img/projects/nutricraft.webp",
     link: "/proyectos#proyecto-nutri",
     tags: ["Nutrición", "RecetasDigitales", "Salud"],
     icon: "restaurant",

@@ -108,4 +108,6 @@ Relación de contraste calculada sobre los fondos del sitio:
 | `slate-500`             | 4.2 : 1         | 3.7 : 1         | ⚠️ Solo AA para texto grande (≥ 18 px o 14 px bold) |
 | `white` sobre `primary` | 3.8 : 1         |                 | ⚠️ Solo AA para texto grande                        |
 
+**Botones con texto blanco:** fondo `#3B705F` (5.7 : 1, AA) y hover `#2F5A4C`. No usar `#498974` (4.1 : 1) ni `primary` como fondo de texto blanco pequeño.
+
 Recomendación: usar `slate-500` solo en textos grandes o no esenciales, y preferir `slate-400` para texto pequeño que deba leerse.

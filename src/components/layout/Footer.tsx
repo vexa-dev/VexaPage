@@ -6,7 +6,7 @@ import { useComplaintsModal } from "@/context/ComplaintsModalContext";
 export function Footer() {
   const { openComplaintsModal } = useComplaintsModal();
   return (
-    <footer className="bg-[#0A0C0E] pt-16 pb-8 border-t border-white/10 transition-colors duration-500">
+    <footer className="bg-[#0A0C0E] pt-16 pb-24 border-t border-white/10 transition-colors duration-500">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid md:grid-cols-4 gap-12 mb-16">
           <div className="col-span-2 md:col-span-1">
@@ -49,7 +49,7 @@ export function Footer() {
             </ul>
           </div>
         </div>
-        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500 dark:text-slate-400 uppercase tracking-widest transition-colors duration-300">
+        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-center gap-4 text-xs text-slate-500 dark:text-slate-400 uppercase tracking-widest transition-colors duration-300">
           <p>© 2025 VEXA Software Agency. Todos los derechos reservados.</p>
           <div className="flex flex-wrap items-center justify-center gap-6 md:gap-8">
             <Link className="hover:text-[#76A897] transition-colors" to="/politicas">

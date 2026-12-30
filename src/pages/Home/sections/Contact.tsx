@@ -1,14 +1,17 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { motion } from "motion/react";
 import { SITE } from "@/data/site";
 import { SuccessModal } from "../components/SuccessModal";
 import { FlipFadeText } from "@/components/animations/FlipFadeText";
+import { useNearViewport } from "@/hooks/useNearViewport";
 
 interface FormspreeError {
   errors?: { message: string }[];
 }
 
 export function Contact() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const loadBackground = useNearViewport(sectionRef);
   const [sending, setSending] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -58,10 +61,11 @@ export function Contact() {
   return (
     <>
       <section
+        ref={sectionRef}
         className="relative isolate py-16 sm:py-24 lg:py-36 pb-28 sm:pb-28 lg:pb-36 overflow-hidden bg-[#0A0C0E] bg-cover bg-center bg-no-repeat bg-scroll md:bg-fixed"
         id="contacto"
         style={{
-          backgroundImage: "url('/img/fondo-contacto.jpg')",
+          backgroundImage: loadBackground ? "url('/img/fondo-contacto.webp')" : undefined,
         }}
       >
         {/* 1. Capa de difuminado superior e inferior para transición suave con las secciones contiguas */}
@@ -119,7 +123,7 @@ export function Contact() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-white/10 hover:bg-[#498974] hover:text-white border border-white/15 hover:border-[#498974] text-slate-200 text-xs font-semibold tracking-wide transition-all duration-200 flex items-center gap-1.5 flex-shrink-0 cursor-pointer active:scale-95 shadow-sm backdrop-blur-sm"
+                  className="px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-white/10 hover:bg-[#3B705F] hover:text-white border border-white/15 hover:border-[#3B705F] text-slate-200 text-xs font-semibold tracking-wide transition-all duration-200 flex items-center gap-1.5 flex-shrink-0 cursor-pointer active:scale-95 shadow-sm backdrop-blur-sm"
                   title="Copiar correo"
                 >
                   <span className="material-symbols-outlined text-sm sm:text-base">
@@ -218,7 +222,7 @@ export function Contact() {
                       Nombre Completo <span className="text-[#76A897]">*</span>
                     </label>
                     <div className="relative">
-                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 material-symbols-outlined text-lg pointer-events-none">
+                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 z-10 text-slate-400 material-symbols-outlined text-lg pointer-events-none">
                         person
                       </span>
                       <input
@@ -237,7 +241,7 @@ export function Contact() {
                       Correo Electrónico <span className="text-[#76A897]">*</span>
                     </label>
                     <div className="relative">
-                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 material-symbols-outlined text-lg pointer-events-none">
+                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 z-10 text-slate-400 material-symbols-outlined text-lg pointer-events-none">
                         alternate_email
                       </span>
                       <input
@@ -257,7 +261,7 @@ export function Contact() {
                     Tipo de Servicio <span className="text-[#76A897]">*</span>
                   </label>
                   <div className="relative">
-                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 material-symbols-outlined text-lg pointer-events-none">
+                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 z-10 text-slate-400 material-symbols-outlined text-lg pointer-events-none">
                       category
                     </span>
                     <select
@@ -293,7 +297,7 @@ export function Contact() {
                     Resumen del Proyecto <span className="text-[#76A897]">*</span>
                   </label>
                   <div className="relative">
-                    <span className="absolute left-3.5 top-3.5 text-slate-400 material-symbols-outlined text-lg pointer-events-none">
+                    <span className="absolute left-3.5 top-3.5 z-10 text-slate-400 material-symbols-outlined text-lg pointer-events-none">
                       edit_note
                     </span>
                     <textarea
@@ -309,7 +313,7 @@ export function Contact() {
                 {/* Botón CTA Primario (Verde Corporativo VEXA) con margen inferior para evitar solapamiento con WhatsApp flotante */}
                 <div className="pt-2">
                   <button
-                    className="group relative w-full py-3.5 sm:py-4 px-6 sm:px-8 bg-[#498974] text-white font-bold hover:bg-[#3B705F] rounded-xl shadow-[0_6px_20px_rgba(73,137,116,0.22)] hover:shadow-[0_8px_28px_rgba(73,137,116,0.32)] hover:scale-[1.01] active:scale-[0.99] transition-all duration-300 flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-50 disabled:pointer-events-none overflow-hidden"
+                    className="group relative w-full py-3.5 sm:py-4 px-6 sm:px-8 bg-[#3B705F] text-white font-bold hover:bg-[#2F5A4C] rounded-xl shadow-[0_6px_20px_rgba(73,137,116,0.22)] hover:shadow-[0_8px_28px_rgba(73,137,116,0.32)] hover:scale-[1.01] active:scale-[0.99] transition-all duration-300 flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-50 disabled:pointer-events-none overflow-hidden"
                     type="submit"
                     id="form-submit-btn"
                     disabled={sending}

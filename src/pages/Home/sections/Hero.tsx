@@ -125,7 +125,7 @@ export function Hero() {
         >
           <SkewSweepButton
             href="#contacto"
-            className="bg-[#498974] text-white font-bold hover:bg-[#3B705F] shadow-[0_6px_20px_rgba(73,137,116,0.22)]"
+            className="bg-[#3B705F] text-white font-bold hover:bg-[#2F5A4C] shadow-[0_6px_20px_rgba(73,137,116,0.22)]"
           >
             Solicitar Cotización
           </SkewSweepButton>

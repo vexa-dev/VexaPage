@@ -64,7 +64,7 @@ const services: ServiceItem[] = [
 
 function ConsultoriaVisual() {
   return (
-    <div className="w-full h-full min-h-[300px] max-h-[380px] bg-[#111518]/80 border border-white/10 hover:border-white/20 rounded-2xl p-4 sm:p-5 flex flex-col justify-between backdrop-blur-md shadow-2xl relative overflow-hidden">
+    <div className="w-full h-full min-h-[300px] lg:max-h-[380px] bg-[#111518]/80 border border-white/10 hover:border-white/20 rounded-2xl p-4 sm:p-5 flex flex-col justify-between backdrop-blur-md shadow-2xl relative overflow-hidden">
       {/* Luz perimetral sutil corporativa */}
       <div className="absolute top-0 right-0 w-48 h-48 bg-[#498974]/12 rounded-full blur-3xl pointer-events-none" />
 
@@ -148,7 +148,7 @@ function ConsultoriaVisual() {
 
 function WebVisual() {
   return (
-    <div className="w-full h-full min-h-[300px] max-h-[380px] bg-[#111518]/80 border border-white/10 hover:border-white/20 rounded-2xl p-4 sm:p-5 flex flex-col justify-between backdrop-blur-md shadow-2xl relative overflow-hidden">
+    <div className="w-full h-full min-h-[300px] lg:max-h-[380px] bg-[#111518]/80 border border-white/10 hover:border-white/20 rounded-2xl p-4 sm:p-5 flex flex-col justify-between backdrop-blur-md shadow-2xl relative overflow-hidden">
       <div className="absolute top-0 right-0 w-48 h-48 bg-[#4A788A]/12 rounded-full blur-3xl pointer-events-none" />
 
       {/* Barra de navegador */}
@@ -158,7 +158,7 @@ function WebVisual() {
           <span className="w-2.5 h-2.5 rounded-full bg-amber-500/60" />
           <span className="w-2.5 h-2.5 rounded-full bg-[#548D7B]/80" />
         </div>
-        <div className="flex-1 bg-[#0A0C0E]/70 border border-white/10 rounded-lg px-3 py-1 text-[11px] font-mono text-slate-300 flex items-center justify-between">
+        <div className="flex-1 min-w-0 bg-[#0A0C0E]/70 border border-white/10 rounded-lg px-3 py-1 text-[11px] font-mono text-slate-300 flex items-center justify-between">
           <div className="flex items-center gap-1.5 truncate">
             <span className="material-symbols-outlined text-xs text-[#76A897]">lock</span>
             <span className="text-slate-400">https://</span>
@@ -188,7 +188,7 @@ function WebVisual() {
             <div className="w-28 sm:w-36 h-2 bg-white rounded mb-1.5" />
             <div className="w-20 sm:w-24 h-1.5 bg-slate-400 rounded" />
           </div>
-          <div className="px-2 py-0.5 bg-[#498974] text-white text-[9px] sm:text-[10px] font-bold rounded shadow-sm">
+          <div className="px-2 py-0.5 bg-[#3B705F] text-white text-[9px] sm:text-[10px] font-bold rounded shadow-sm">
             CONVERSIÓN +180%
           </div>
         </div>
@@ -223,7 +223,7 @@ function WebVisual() {
 
 function MobileVisual() {
   return (
-    <div className="w-full h-full min-h-[300px] max-h-[380px] bg-[#111518]/80 border border-white/10 hover:border-white/20 rounded-2xl p-4 sm:p-5 flex items-center justify-center backdrop-blur-md shadow-2xl relative overflow-hidden">
+    <div className="w-full h-full min-h-[300px] lg:max-h-[380px] bg-[#111518]/80 border border-white/10 hover:border-white/20 rounded-2xl p-4 sm:p-5 flex items-center justify-center backdrop-blur-md shadow-2xl relative overflow-hidden">
       <div className="absolute top-0 right-0 w-48 h-48 bg-[#498974]/12 rounded-full blur-3xl pointer-events-none" />
 
       {/* Indicadores laterales técnicos diferenciados */}
@@ -299,7 +299,7 @@ function MobileVisual() {
 
 function InventarioVisual() {
   return (
-    <div className="w-full h-full min-h-[300px] max-h-[380px] bg-[#111518]/80 border border-white/10 hover:border-white/20 rounded-2xl p-4 sm:p-5 flex flex-col justify-between backdrop-blur-md shadow-2xl relative overflow-hidden">
+    <div className="w-full h-full min-h-[300px] lg:max-h-[380px] bg-[#111518]/80 border border-white/10 hover:border-white/20 rounded-2xl p-4 sm:p-5 flex flex-col justify-between backdrop-blur-md shadow-2xl relative overflow-hidden">
       <div className="absolute top-0 right-0 w-48 h-48 bg-[#4A788A]/12 rounded-full blur-3xl pointer-events-none" />
 
       {/* Cabecera */}
@@ -368,7 +368,7 @@ function InventarioVisual() {
 
 function PersonalVisual() {
   return (
-    <div className="w-full h-full min-h-[300px] max-h-[380px] bg-[#111518]/80 border border-white/10 hover:border-white/20 rounded-2xl p-4 sm:p-5 flex flex-col justify-between backdrop-blur-md shadow-2xl relative overflow-hidden">
+    <div className="w-full h-full min-h-[300px] lg:max-h-[380px] bg-[#111518]/80 border border-white/10 hover:border-white/20 rounded-2xl p-4 sm:p-5 flex flex-col justify-between backdrop-blur-md shadow-2xl relative overflow-hidden">
       <div className="absolute top-0 right-0 w-48 h-48 bg-[#498974]/12 rounded-full blur-3xl pointer-events-none" />
 
       {/* Cabecera */}
@@ -822,7 +822,7 @@ export function Services() {
               key={service.id}
               ref={setCardRef(index)}
               style={{ zIndex: (index + 1) * 10 }}
-              className="sticky top-24 lg:top-auto lg:absolute lg:inset-0 w-full h-[500px] lg:h-full bg-[#111518] border border-white/10 hover:border-white/20 rounded-3xl p-6 sm:p-8 md:p-9 lg:p-10 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.85)] relative overflow-hidden flex flex-col justify-between"
+              className="lg:absolute lg:inset-0 w-full lg:h-full bg-[#111518] border border-white/10 hover:border-white/20 rounded-3xl p-6 sm:p-8 md:p-9 lg:p-10 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.85)] relative overflow-hidden flex flex-col justify-between"
             >
               {/* Halos ambientales internos de la tarjeta */}
               <div className="pointer-events-none absolute -top-32 -right-32 w-80 h-80 bg-[#498974]/10 rounded-full blur-3xl" />

@@ -35,7 +35,7 @@ Archivo: [`src/data/team.ts`](../src/data/team.ts)
   name: "Nombre Apellido",
   role: "Rol | Carrera",
   bio: "Descripción corta de una o dos líneas.",
-  photo: { src: "/img/perfil3.png", alt: "Nombre Apellido" }, // opcional
+  photo: { src: "/img/perfil3.webp", alt: "Nombre Apellido" }, // opcional
   socials: [
     { network: "github", href: "https://github.com/usuario" },
     { network: "linkedin", href: "https://www.linkedin.com/in/usuario" },
@@ -45,7 +45,8 @@ Archivo: [`src/data/team.ts`](../src/data/team.ts)
 
 - Sin `photo` se muestra un avatar genérico con el icono `person`.
 - Redes disponibles: `github`, `linkedin`, `instagram`, `website`, `link`.
-- **Fotos:** cuadradas (se recortan con `aspect-square`), guardadas en `public/img/`. Se recomienda WebP de unos 800 × 800 px y menos de 200 KB (las actuales `perfil1.png` y `perfil2.png` pesan 930 KB y 340 KB).
+- **Fotos:** cuadradas (se recortan con `aspect-square`), guardadas en `public/img/`. Usar WebP de unos 480 × 480 px (se muestran a 160 × 208 px).
+- **Imágenes de proyectos:** WebP de 1760 px de ancho en `public/img/projects/`, más una copia de 960 px con el sufijo `-960` (`nombre.webp` y `nombre-960.webp`); la galería móvil usa la pequeña.
 
 ## Tarjetas del portafolio (home)
 

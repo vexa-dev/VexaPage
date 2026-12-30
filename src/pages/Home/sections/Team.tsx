@@ -114,10 +114,10 @@ export function Team() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.3 }}
           transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          className="flex items-center justify-between max-w-sm sm:max-w-md lg:max-w-5xl mx-auto mt-8 pt-4 px-2"
+          className="flex items-center justify-center gap-6 lg:justify-between max-w-sm sm:max-w-md lg:max-w-5xl mx-auto mt-8 pt-4 px-2"
         >
           {/* Puntos de Paginación */}
-          <div className="flex items-center gap-2">
+          <div className="order-2 lg:order-none flex items-center gap-2">
             {TEAM_MEMBERS.map((member, i) => (
               <button
                 key={member.name}
@@ -132,19 +132,19 @@ export function Team() {
             ))}
           </div>
 
-          {/* Flechas de Navegación Circulares */}
-          <div className="flex items-center gap-3">
+          {/* Flechas: en móvil rodean los puntos para no quedar bajo el botón de WhatsApp */}
+          <div className="contents lg:flex items-center gap-3">
             <button
               onClick={prevSlide}
               aria-label="Miembro anterior"
-              className="w-11 h-11 rounded-full bg-[#111518]/80 hover:bg-[#161B20] border border-white/10 hover:border-white/20 flex items-center justify-center text-white transition-all hover:scale-105 active:scale-95 cursor-pointer shadow-sm"
+              className="order-1 lg:order-none w-11 h-11 rounded-full bg-[#111518]/80 hover:bg-[#161B20] border border-white/10 hover:border-white/20 flex items-center justify-center text-white transition-all hover:scale-105 active:scale-95 cursor-pointer shadow-sm"
             >
               <span className="material-symbols-outlined text-xl">chevron_left</span>
             </button>
             <button
               onClick={nextSlide}
               aria-label="Siguiente miembro"
-              className="w-11 h-11 rounded-full bg-[#111518]/80 hover:bg-[#498974] hover:border-[#548D7B] hover:text-white border border-white/15 flex items-center justify-center text-white transition-all hover:scale-105 active:scale-95 cursor-pointer shadow-md"
+              className="order-3 lg:order-none w-11 h-11 rounded-full bg-[#111518]/80 hover:bg-[#3B705F] hover:border-[#548D7B] hover:text-white border border-white/15 flex items-center justify-center text-white transition-all hover:scale-105 active:scale-95 cursor-pointer shadow-md"
             >
               <span className="material-symbols-outlined text-xl">chevron_right</span>
             </button>

@@ -4,6 +4,7 @@ import React, { useState, useRef, useCallback, useEffect } from "react";
 import { Link } from "react-router-dom";
 import type { Project } from "@/types";
 import { cn } from "@/lib/utils";
+import { useNearViewport } from "@/hooks/useNearViewport";
 
 export interface CinematicSliderProps {
   items: Project[];
@@ -31,6 +32,8 @@ export function CinematicSlider({
   // Orden dinámico de los elementos gestionado en estado de React
   const [projects, setProjects] = useState<Project[]>(() => items);
   const [isPaused, setIsPaused] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const loadImages = useNearViewport(rootRef);
   const isAnimatingRef = useRef(false);
   const touchStartXRef = useRef<number | null>(null);
 
@@ -130,6 +133,7 @@ export function CinematicSlider({
 
   return (
     <div
+      ref={rootRef}
       tabIndex={0}
       onKeyDown={handleKeyDown}
       onMouseEnter={() => setIsPaused(true)}
@@ -155,7 +159,7 @@ export function CinematicSlider({
               key={project.id}
               onClick={isThumbnail ? () => handleThumbnailClick(project.id) : undefined}
               style={{
-                backgroundImage: `url(${project.image})`,
+                backgroundImage: loadImages ? `url(${project.image})` : undefined,
                 backgroundSize: "cover",
                 backgroundPosition: "center",
                 backgroundRepeat: "no-repeat",
@@ -165,6 +169,11 @@ export function CinematicSlider({
                 isThumbnail && "group cursor-pointer"
               )}
             >
+              {/* Velo oscuro a la izquierda: garantiza la lectura del texto sobre fotos claras */}
+              {!isThumbnail && (
+                <div className="absolute inset-0 bg-gradient-to-r from-[#0A0C0E]/90 from-10% via-[#0A0C0E]/70 via-40% to-transparent to-70% pointer-events-none" />
+              )}
+
               {/* ========================================================= */}
               {/* CONTENIDO DEL SLIDE ACTIVO (ÍNDICE 1) - LETRAS FLOTANTES */}
               {/* ========================================================= */}
@@ -193,7 +202,7 @@ export function CinematicSlider({
                     <Link
                       to={project.link || `/proyectos#${project.id}`}
                       onClick={() => onSelectProject?.(project.id)}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#498974] hover:bg-[#3B705F] text-white font-semibold text-xs tracking-wider uppercase transition-all duration-300 shadow-[0_0_15px_rgba(73,137,116,0.35)] hover:scale-105 active:scale-95 group cursor-pointer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#3B705F] hover:bg-[#2F5A4C] text-white font-semibold text-xs tracking-wider uppercase transition-all duration-300 shadow-[0_0_15px_rgba(73,137,116,0.35)] hover:scale-105 active:scale-95 group cursor-pointer"
                     >
                       <span>EXPLORAR PROYECTO</span>
                       <span className="material-symbols-outlined text-sm transition-transform duration-300 group-hover:translate-x-1">

@@ -590,7 +590,9 @@ export function About() {
             >
               {/* Imagen de la Laptop */}
               <img
-                src="/img/about/laptop.png"
+                src="/img/about/laptop.webp"
+                width={1488}
+                height={831}
                 alt="Laptop VEXA Soluciones Digitales"
                 className="w-full h-auto object-contain pointer-events-none select-none drop-shadow-[0_20px_30px_rgba(0,0,0,0.7)]"
                 style={{ imageRendering: "auto" }}
@@ -610,7 +612,9 @@ export function About() {
                   className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-28 sm:w-32 lg:w-36 will-change-transform"
                 >
                   <img
-                    src="/img/about/libreta.png"
+                    src="/img/about/libreta.webp"
+                    width={320}
+                    height={179}
                     alt="Libreta de conteo manual"
                     className="w-full h-auto object-contain drop-shadow-[0_10px_16px_rgba(0,0,0,0.6)]"
                     style={{ imageRendering: "auto" }}
@@ -625,7 +629,9 @@ export function About() {
                   className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 sm:w-36 lg:w-40 will-change-transform"
                 >
                   <img
-                    src="/img/about/caja.png"
+                    src="/img/about/caja.webp"
+                    width={320}
+                    height={179}
                     alt="Caja de almacén y logística WMS"
                     className="w-full h-auto object-contain drop-shadow-[0_10px_16px_rgba(0,0,0,0.6)]"
                     style={{ imageRendering: "auto" }}
@@ -640,7 +646,9 @@ export function About() {
                   className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-28 sm:w-32 lg:w-36 will-change-transform"
                 >
                   <img
-                    src="/img/about/registradora.png"
+                    src="/img/about/registradora.webp"
+                    width={320}
+                    height={179}
                     alt="Pistola escáner de códigos"
                     className="w-full h-auto object-contain drop-shadow-[0_10px_16px_rgba(0,0,0,0.6)]"
                     style={{ imageRendering: "auto" }}
@@ -655,7 +663,9 @@ export function About() {
                   className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-28 sm:w-32 lg:w-36 will-change-transform"
                 >
                   <img
-                    src="/img/about/boleta.png"
+                    src="/img/about/boleta.webp"
+                    width={320}
+                    height={179}
                     alt="Ticket y factura de venta"
                     className="w-full h-auto object-contain drop-shadow-[0_10px_16px_rgba(0,0,0,0.6)]"
                     style={{ imageRendering: "auto" }}
@@ -670,7 +680,9 @@ export function About() {
                   className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-28 sm:w-32 lg:w-36 will-change-transform"
                 >
                   <img
-                    src="/img/about/lapicero.png"
+                    src="/img/about/lapicero.webp"
+                    width={320}
+                    height={179}
                     alt="Lapicero"
                     className="w-full h-auto object-contain drop-shadow-[0_10px_16px_rgba(0,0,0,0.6)]"
                     style={{ imageRendering: "auto" }}

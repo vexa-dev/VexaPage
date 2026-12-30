@@ -4,6 +4,8 @@ import { gsap } from 'gsap';
 
 export interface AccordionGalleryItem {
   image: string;
+  /** Versión de 960 px de ancho para pantallas pequeñas */
+  imageSmall?: string;
   label?: string;
   link?: string;
   alt?: string;
@@ -183,6 +185,10 @@ export const AccordionGallery = ({
             <span className="absolute inset-0 overflow-hidden [border-radius:inherit]">
               <img
                 src={item.image}
+                srcSet={item.imageSmall ? `${item.imageSmall} 960w, ${item.image} 1760w` : undefined}
+                sizes="480px"
+                loading="lazy"
+                decoding="async"
                 alt={item.alt || item.label || ''}
                 draggable={false}
                 className={`block h-full w-full select-none object-cover [-webkit-user-drag:none] transition-all duration-700 ${
@@ -211,7 +217,7 @@ export const AccordionGallery = ({
                     {item.label}
                   </span>
                 </div>
-                <div className="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center text-slate-300 flex-shrink-0 group-hover:bg-[#498974] group-hover:text-white transition-colors">
+                <div className="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center text-slate-300 flex-shrink-0 group-hover:bg-[#3B705F] group-hover:text-white transition-colors">
                   <span className="material-symbols-outlined text-lg">
                     keyboard_arrow_down
                   </span>
@@ -223,7 +229,7 @@ export const AccordionGallery = ({
             {/* VISTA ACTIVA: Contenido limpio: Título + Descripción + CTA */}
             {/* ======================================================== */}
             {isActive && (
-              <div className="absolute inset-0 z-[4] p-5 sm:p-6 flex flex-col justify-end bg-gradient-to-t from-black/95 via-black/55 to-transparent text-left pointer-events-none">
+              <div className="absolute inset-0 z-[4] p-5 sm:p-6 flex flex-col justify-end bg-gradient-to-t from-black/95 via-black/75 to-black/45 text-left pointer-events-none">
                 {/* Categoría / Rubro */}
                 <div className="flex items-center gap-2 mb-1.5">
                   <span className="font-mono text-[10px] sm:text-xs uppercase tracking-wider text-[#76A897] font-semibold">
@@ -251,7 +257,7 @@ export const AccordionGallery = ({
                       onClick={(e) => {
                         e.stopPropagation();
                       }}
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#498974] hover:bg-[#3B705F] text-white font-bold text-xs tracking-wider uppercase transition-all shadow-[0_0_15px_rgba(73,137,116,0.35)] hover:scale-105 active:scale-95"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#3B705F] hover:bg-[#2F5A4C] text-white font-bold text-xs tracking-wider uppercase transition-all shadow-[0_0_15px_rgba(73,137,116,0.35)] hover:scale-105 active:scale-95"
                     >
                       <span>Explorar Proyecto</span>
                       <span className="material-symbols-outlined text-sm">arrow_forward</span>

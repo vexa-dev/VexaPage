@@ -448,7 +448,7 @@ export function ComplaintsBookModal() {
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="Ej. Juan Carlos Pérez Morales"
-                        className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+                        className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-400 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
                       />
                     </div>
 
@@ -482,7 +482,7 @@ export function ComplaintsBookModal() {
                         value={docNumber}
                         onChange={(e) => setDocNumber(e.target.value)}
                         placeholder={docType === "DNI" ? "8 dígitos" : docType === "RUC" ? "11 dígitos" : "N° de documento"}
-                        className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm font-mono focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+                        className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-400 text-sm font-mono focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
                       />
                     </div>
 
@@ -498,7 +498,7 @@ export function ComplaintsBookModal() {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="Ej. +51 987 654 321"
-                        className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm font-mono focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+                        className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-400 text-sm font-mono focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
                       />
                     </div>
 
@@ -514,7 +514,7 @@ export function ComplaintsBookModal() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="tu.correo@ejemplo.com"
-                        className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+                        className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-400 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
                       />
                     </div>
 
@@ -530,7 +530,7 @@ export function ComplaintsBookModal() {
                         value={address}
                         onChange={(e) => setAddress(e.target.value)}
                         placeholder="Av. / Calle, N°, Urbanización"
-                        className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+                        className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-400 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
                       />
                     </div>
 
@@ -546,7 +546,7 @@ export function ComplaintsBookModal() {
                         value={district}
                         onChange={(e) => setDistrict(e.target.value)}
                         placeholder="Ej. Surco, Lima"
-                        className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+                        className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-400 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
                       />
                     </div>
                   </div>
@@ -655,7 +655,7 @@ export function ComplaintsBookModal() {
                         value={contractedDescription}
                         onChange={(e) => setContractedDescription(e.target.value)}
                         placeholder="Ej. Desarrollo de Página Web Corporativa / Consultoría de Arquitectura Cloud"
-                        className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+                        className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-400 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
                       />
                     </div>
 
@@ -693,7 +693,7 @@ export function ComplaintsBookModal() {
                             value={amountClaimed}
                             onChange={(e) => setAmountClaimed(e.target.value)}
                             placeholder="0.00"
-                            className="flex-1 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm font-mono focus:border-primary outline-none"
+                            className="flex-1 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-400 text-sm font-mono focus:border-primary outline-none"
                           />
                         </div>
                       )}
@@ -777,7 +777,7 @@ export function ComplaintsBookModal() {
                       value={claimDetails}
                       onChange={(e) => setClaimDetails(e.target.value)}
                       placeholder="Describa con claridad y precisión los hechos ocurridos, fechas, nombres de contacto o entregables involucrados..."
-                      className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all resize-y"
+                      className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-400 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all resize-y"
                     />
                   </div>
 
@@ -797,7 +797,7 @@ export function ComplaintsBookModal() {
                       value={consumerRequest}
                       onChange={(e) => setConsumerRequest(e.target.value)}
                       placeholder="Indique con claridad la solución o medida específica que solicita a VEXA para subsanar este reclamo o queja..."
-                      className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all resize-y"
+                      className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-400 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all resize-y"
                     />
                   </div>
                 </div>

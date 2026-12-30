@@ -9,7 +9,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     bio: "Experto en desarrollo Backend, metodologías ágiles (Scrum) y BDD.",
     quote:
       "Diseñamos plataformas y arquitecturas robustas que transforman desafíos empresariales complejos en software intuitivo, escalable y de alto rendimiento. Cada línea de código responde a una estrategia de valor real y visión a largo plazo.",
-    photo: { src: "/img/perfil1.png", alt: "Robert Vasquez" },
+    photo: { src: "/img/perfil1.webp", alt: "Robert Vasquez" },
     highlights: [
       { label: "Enfoque", value: "Backend & Arquitectura" },
       { label: "Metodología", value: "Scrum & BDD" },
@@ -30,7 +30,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     bio: "Creador de interfaces web dinámicas. Experto en React y diseño centrado en la experiencia del usuario (UX).",
     quote:
       "Creador de interfaces web dinámicas y sistemas de diseño modernos. Especialista en React, TypeScript y microinteracciones de alto impacto que no solo funcionan con precisión milimétrica, sino que cautivan al usuario final.",
-    photo: { src: "/img/perfil2.png", alt: "José Gonzales" },
+    photo: { src: "/img/perfil2.webp", alt: "José Gonzales" },
     highlights: [
       { label: "Stack", value: "React, Next.js, TS" },
       { label: "Especialidad", value: "UI/UX & Animación" },
@@ -51,7 +51,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     quote:
       "Arquitecto de bases de datos y microservicios. Especialista en modelado relacional y NoSQL, APIs resilientes y lógica de negocio guiada por pruebas (BDD) para soportar altos volúmenes de transacción con total integridad.",
     photo: {
-      src: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop",
+      src: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=480&auto=format&fit=crop",
       alt: "Jhony Rivera",
     },
     highlights: [
@@ -73,7 +73,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     quote:
       "Especialista en integración y despliegue continuo (CI/CD), contenedores Docker y orquestación cloud. Diseñamos entornos seguros y automatizados que garantizan estabilidad absoluta y despliegues sin interrupciones para el cliente.",
     photo: {
-      src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop",
+      src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=480&auto=format&fit=crop",
       alt: "Diego Choque",
     },
     highlights: [

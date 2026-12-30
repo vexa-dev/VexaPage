@@ -27,6 +27,7 @@ export function Portfolio() {
     () =>
       FEATURED_PROJECTS.map((project) => ({
         image: project.image,
+        imageSmall: project.image.replace(/\.webp$/, "-960.webp"),
         label: project.title,
         description: project.description,
         link: project.link || `/proyectos#${project.id}`,

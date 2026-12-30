@@ -218,7 +218,7 @@ export function Header() {
                 <SectionLink
                   to="contacto"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full py-3.5 px-6 rounded-xl bg-[#498974] hover:bg-[#3B705F] text-white font-bold text-center text-sm tracking-wide shadow-[0_4px_20px_rgba(73,137,116,0.3)] flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
+                  className="w-full py-3.5 px-6 rounded-xl bg-[#3B705F] hover:bg-[#2F5A4C] text-white font-bold text-center text-sm tracking-wide shadow-[0_4px_20px_rgba(73,137,116,0.3)] flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
                 >
                   <span>Contacto</span>
                   <span className="material-symbols-outlined text-lg">arrow_forward</span>

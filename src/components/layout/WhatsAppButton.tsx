@@ -3,9 +3,11 @@ import { SITE } from "@/data/site";
 export function WhatsAppButton() {
   return (
     <a
-      className="fixed bottom-8 right-8 z-[100] w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(37,211,102,0.5)] hover:shadow-[0_0_30px_rgba(37,211,102,0.8)] animate-pulse-glow-lg hover:scale-125 active:scale-95 transition-all group"
+      className="fixed bottom-4 right-4 sm:bottom-8 sm:right-8 z-[100] w-12 h-12 sm:w-14 sm:h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(37,211,102,0.5)] hover:shadow-[0_0_30px_rgba(37,211,102,0.8)] animate-pulse-glow-lg hover:scale-125 active:scale-95 transition-all group"
       href={SITE.whatsappUrl}
       target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Escríbenos por WhatsApp"
     >
       {/* Tooltip */}
       <span className="absolute right-full mr-4 top-1/2 -translate-y-1/2 bg-white text-slate-800 text-sm font-bold px-4 py-2 rounded-xl shadow-[0_10px_25px_rgba(0,0,0,0.5)] whitespace-nowrap opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none translate-x-4 group-hover:translate-x-0">

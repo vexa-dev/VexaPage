@@ -52,6 +52,8 @@ export function TeamCard({
             <img
               src={member.photo.src}
               alt={member.photo.alt || member.name}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover grayscale-[10%] hover:grayscale-0 transition-all duration-500 scale-105 hover:scale-100"
             />
           ) : (
@@ -96,7 +98,7 @@ export function TeamCard({
               href={social.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-8 h-8 rounded-full bg-white/5 hover:bg-[#498974] border border-white/10 hover:border-[#548D7B] flex items-center justify-center text-white text-xs transition-all hover:scale-110 active:scale-95 cursor-pointer shadow-sm"
+              className="w-8 h-8 rounded-full bg-white/5 hover:bg-[#3B705F] border border-white/10 hover:border-[#548D7B] flex items-center justify-center text-white text-xs transition-all hover:scale-110 active:scale-95 cursor-pointer shadow-sm"
               aria-label={social.network}
             >
               <SocialIcon network={social.network} />
