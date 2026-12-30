@@ -16,8 +16,12 @@ import {
  * los trazos giran despacio sobre su eje mientras sus estrellas bajan hacia el vértice. Al pasar el puntero, se apartan y vuelven.
  * Es un único lienzo fijo detrás de toda la página: al bajar, la V explota y sus estrellas se
  * quedan como fondo del resto de secciones, cada vez más escasas para no estorbar al texto.
+ * En Quiénes somos, algunas se reúnen otra vez y dibujan dos llaves de código que enmarcan la imagen.
  * El movimiento se calcula en la GPU: JavaScript solo envía el tiempo, el giro, el scroll y el puntero.
  */
+
+/** Puntos en los que está medido el eje de una llave */
+const BRACE_STEPS = 48;
 
 const vertexShader = `#version 300 es
 precision highp float;
@@ -27,6 +31,10 @@ in vec3 a_field;    // lugar en el campo (-0.5..0.5 de la pantalla)
 in vec4 a_random;   // retraso, fase, dispersión x, dispersión y
 in vec3 a_color;
 in float a_size;    // en px (más de 20 = resplandor)
+in float a_brace;   // en las llaves: lugar a lo largo del trazo (-1 = no participa)
+uniform vec3 u_brace[${BRACE_STEPS}]; // eje de la llave izquierda (x, y) y medio grosor
+uniform vec4 u_frame;     // imagen que enmarcan: centro, distancia a cada lado y alto de las llaves
+uniform float u_join;     // 0 = estrellas sueltas, 1 = llaves formadas
 uniform vec4 u_edges[${LOGO_STEPS}]; // borde izquierdo y derecho de cada trazo, de arriba abajo
 uniform vec4 u_ends;      // altura a la que empieza y acaba cada trazo
 uniform vec2 u_size, u_center, u_turn;
@@ -121,6 +129,34 @@ void main(){
     if(v_glow>.5)light=toPlace*toPlace*mix(.8,1.4,along)*u_logo*pow(1.-u_burst,3.);
   }
 
+  // Las que forman las llaves: la blanca a la izquierda y la verde a la derecha, como en la V
+  float join=0.;
+  if(u_join>0.&&inLogo>.5&&a_brace>=0.){
+    join=clamp(u_join*1.6-a_random.x*.6,0.,1.);
+    join=join*join*(3.-2.*join);
+    // También aquí avanzan despacio a lo largo del trazo
+    float along=fract(a_brace+u_time*.011);
+    float row=along*float(${BRACE_STEPS - 1});
+    int i=int(min(floor(row),float(${BRACE_STEPS - 2})));
+    vec3 a=u_brace[i],b=u_brace[i+1];
+    vec3 at=mix(a,b,row-float(i));
+    vec2 way=normalize(b.xy-a.xy);
+    // Giran alrededor del trazo, como en la V; las del borde no, y perfilan la silueta
+    float around=a_path.y+u_time*a_speed.y*1.6;
+    at.xy+=vec2(-way.y,way.x)*at.z*a_path.z*cos(around);
+    at.x+=.005*sin(along*8.-u_time*.4);
+    float side=a_path.w*2.-1.;
+    vec2 target=u_frame.xy-u_center+vec2(side*(u_frame.z-at.x*u_frame.w),at.y*u_frame.w);
+    // Llegan en curva, no en línea recta
+    vec2 bend=vec2(a_random.z,a_random.w)*u_frame.w*.3*join*(1.-join);
+    p=vec3(mix(p.xy,target,join)+bend,p.z*(1.-join));
+    float passing=smoothstep(0.,.04,along)*(1.-smoothstep(.96,1.,along));
+    float front=a_speed.y==0.?.9:mix(.25,1.,smoothstep(-.7,.8,sin(around)));
+    // Donde se afina se juntan: brillan menos
+    float room=mix(.5,1.,smoothstep(.002,.011,at.z));
+    light=mix(light,mix(passing*front*room*1.45,1.1*passing,v_glow)*mix(.85,1.05,a_path.w),join);
+  }
+
   float depth=1400./(1400.-p.z);
   vec2 px=u_center+p.xy*depth;
   px+=sweep(px,a_random.x,mix(1.,.65,v_glow));
@@ -128,7 +164,7 @@ void main(){
 
   // Las grandes llevan halo: el sprite es mayor que el núcleo
   float scale=clamp(u_unit/400.,.72,1.1)*depth;
-  float sprite=max(a_size*mix(2.6,9.5,v_big)*scale,2.4);
+  float sprite=max(a_size*mix(2.6,9.5,v_big)*scale,2.4)*mix(1.,1.25,join*(1.-v_big));
   gl_PointSize=mix(sprite,a_size*scale,v_glow)*u_dpr;
 
   float twinkle=.78+.22*sin(u_time*(.4+a_random.x*.9)+a_random.y*6.283);
@@ -141,9 +177,45 @@ void main(){
   // quedan son el fondo del resto de la página, salvo sobre la imagen de Contacto
   float gone=smoothstep(0.,.35,u_burst-.12-a_random.x*.5);
   float stays=step(fract(a_random.y*13.7+a_random.x*3.1),mix(u_keep.x,u_keep.y,inLogo));
-  light*=mix(1.,stays,gone)*(1.-smoothstep(u_floor-140.,u_floor,px.y));
-  v_color=a_color*mix(twinkle,1.,v_glow)*u_fade*light*mix(quiet,1.,inLogo*(1.-u_burst));
+  light*=mix(mix(1.,stays,gone),1.,join)*(1.-smoothstep(u_floor-140.,u_floor,px.y));
+  v_color=a_color*mix(twinkle,1.,v_glow)*u_fade*light*mix(quiet,1.,max(inLogo*(1.-u_burst),join));
 }`;
+
+/** Parte de las estrellas de la V que después dibujan las llaves */
+const BRACE_SHARE = 0.6;
+
+/** Eje de la llave izquierda. Origen en su lado interior, a media altura; 1 = su alto */
+function getBrace() {
+  // Cada tramo es una curva cúbica; la mitad de abajo es el reflejo de la de arriba
+  const top = [
+    [0, -0.5, -0.046, -0.498, -0.07, -0.47, -0.07, -0.405],
+    [-0.07, -0.405, -0.07, -0.3, -0.07, -0.22, -0.07, -0.115],
+    [-0.07, -0.115, -0.07, -0.045, -0.095, -0.012, -0.145, 0],
+  ];
+  const point = (t: number) => {
+    const at = Math.min(t * 3, 2.9999);
+    const [ax, ay, bx, by, cx, cy, dx, dy] = top[Math.floor(at)];
+    const k = at % 1;
+    const curve = (a: number, b: number, c: number, d: number) =>
+      a * (1 - k) ** 3 + 3 * b * k * (1 - k) ** 2 + 3 * c * k * k * (1 - k) + d * k ** 3;
+    return [curve(ax, bx, cx, dx), curve(ay, by, cy, dy)];
+  };
+  // Puntos a la misma distancia unos de otros: así las estrellas no se amontonan en las curvas
+  const fine = Array.from({ length: 601 }, (_, i) => point(i / 600));
+  const lengths = [0];
+  for (let i = 1; i < fine.length; i++) {
+    const [ax, ay] = fine[i - 1];
+    lengths.push(lengths[i - 1] + Math.hypot(fine[i][0] - ax, fine[i][1] - ay));
+  }
+  return Array.from({ length: BRACE_STEPS }, (_, i) => {
+    const t = i / (BRACE_STEPS - 1);
+    const half = t < 0.5 ? t * 2 : (1 - t) * 2;
+    const goal = half * lengths[lengths.length - 1];
+    const [x, y] = fine[lengths.findIndex((length) => length >= goal - 1e-9)];
+    // Como en una letra: el trazo engorda en el centro y se afina en los extremos y en la punta
+    return [x, t < 0.5 ? y : -y, 0.002 + 0.0115 * Math.sin(half * Math.PI) ** 1.1];
+  });
+}
 
 const GATHER_SECONDS = 3.2;
 /** Parte de la pantalla que hay que bajar para que la V termine de explotar */
@@ -158,8 +230,9 @@ const LAYOUT = [
   ["a_random", 4],
   ["a_color", 3],
   ["a_size", 1],
+  ["a_brace", 1],
 ] as const;
-const FLOATS = 17;
+const FLOATS = 18;
 /** Cuántas de las estrellas del logo son resplandor */
 const GLOWS = 60;
 /** Bajan un trazo entero en algo más de un minuto y dan una vuelta a su eje en unos 26 s */
@@ -180,6 +253,8 @@ function getDensity(along: number, angle: number, phase: number) {
 
 async function createStars(logoCount: number, fieldCount: number) {
   const random = createRandom(6);
+  // Aparte, para que las llaves no cambien el dibujo de la V
+  const braceRandom = createRandom(23);
   const normal = () => (random() + random() + random() + random() - 2) * 0.87;
   const data = new Float32Array((logoCount + fieldCount) * FLOATS);
   // Reparto uniforme (sucesión R2): el azar puro las amontona en grumos
@@ -270,6 +345,11 @@ async function createStars(logoCount: number, fieldCount: number) {
     data.set([random() - 0.5, random() - 0.5, random() - 0.5], i * FLOATS + 6);
     data.set([random(), random(), normal(), normal()], i * FLOATS + 9);
     data.set([color[1] * light, color[2] * light, color[3] * light, size], i * FLOATS + 13);
+    // El trazo verde tiene menos estrellas: participan más para igualar las dos llaves
+    const share = stroke === 0 ? BRACE_SHARE : BRACE_SHARE * 1.45;
+    // Un tercio de los resplandores también, para dar cuerpo al trazo
+    const inBrace = i < GLOWS ? i % 3 === 0 : i < logoCount && size < 3.4 && braceRandom() < share;
+    data[i * FLOATS + 17] = inBrace ? (i < GLOWS ? i / GLOWS : braceRandom()) : -1;
   }
   return data;
 }
@@ -321,6 +401,8 @@ export default function StarLogo({ slotRef, onUnavailable }: StarLogoProps) {
         scroll: uniform("u_scroll"),
         floor: uniform("u_floor"),
         radius: uniform("u_radius"),
+        frame: uniform("u_frame"),
+        join: uniform("u_join"),
       };
       const [left, right] = LOGO_STROKES;
       gl.uniform4f(uniform("u_ends"), left.top, left.bottom, right.top, right.bottom);
@@ -328,6 +410,7 @@ export default function StarLogo({ slotRef, onUnavailable }: StarLogoProps) {
         uniform("u_edges"),
         left.left.flatMap((x, i) => [x, left.right[i], right.left[i], right.right[i]]),
       );
+      gl.uniform3fv(uniform("u_brace"), getBrace().flat());
       gl.uniform2f(uniform("u_keep"), 0.2, small ? 0.03 : 0.06);
       // Cuánto empuja el puntero
       gl.uniform1f(uniform("u_force"), 1.7);
@@ -355,6 +438,7 @@ export default function StarLogo({ slotRef, onUnavailable }: StarLogoProps) {
       let gatherAt = 0;
       let isReplay = false;
       let burst = 0;
+      let join = 0;
       let now = 0;
 
       const onMove = (e: PointerEvent) => {
@@ -403,14 +487,22 @@ export default function StarLogo({ slotRef, onUnavailable }: StarLogoProps) {
       let slow = 0;
       let lastScroll = -1;
       const contact = document.getElementById("contacto");
+      const framed = document.getElementById("quienes-somos-imagen");
       const render = (time: number) => {
         frame = requestAnimationFrame(render);
         const scroll = window.scrollY;
         const floor = contact?.getBoundingClientRect().top ?? Infinity;
         // Contacto y el pie lo tapan todo
         if (floor <= 0) return;
+        // Las llaves se forman al entrar la imagen y se deshacen cuando sale por arriba
+        const frameBox = framed?.getBoundingClientRect();
+        let joinTo = 0;
+        if (frameBox) {
+          const middle = (frameBox.top + frameBox.height / 2) / window.innerHeight;
+          joinTo = Math.max(0, Math.min(1, (1 - middle) / 0.4, (middle + 0.02) / 0.3));
+        }
         // Lejos de la V y sin mover la página, basta con la mitad de fotogramas
-        const isResting = burst > 0.99 && scroll === lastScroll;
+        const isResting = burst > 0.99 && scroll === lastScroll && Math.abs(joinTo - join) < 0.01;
         if (isResting && time - last < 30) return;
         lastScroll = scroll;
 
@@ -439,6 +531,14 @@ export default function StarLogo({ slotRef, onUnavailable }: StarLogoProps) {
         burst += (Math.max(0, Math.min(1, scrolled)) - burst) * (1 - Math.exp(-step * 9));
         if (burst < 0.001) burst = 0;
         gl.uniform1f(u.burst, burst);
+        join += (joinTo - join) * (1 - Math.exp(-step * 5));
+        if (join < 0.001) join = 0;
+        gl.uniform1f(u.join, join);
+        if (frameBox && join > 0) {
+          const { left, top, width, height } = frameBox;
+          const tall = height * 1.1;
+          gl.uniform4f(u.frame, left + width / 2, top + height / 2, width / 2 + tall * 0.03, tall);
+        }
         gl.uniform1f(u.scroll, scroll);
         gl.uniform1f(u.floor, Math.min(floor, 1e5));
         const place = slot.getBoundingClientRect();
