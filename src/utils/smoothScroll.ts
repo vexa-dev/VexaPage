@@ -11,13 +11,13 @@ function easeInOutCubic(t: number, b: number, c: number, d: number): number {
 
 /**
  * Calcula la posición de scroll para una sección. Si está fijada con ScrollTrigger (Servicios),
- * va al inicio de la fijación, donde la primera tarjeta ya está visible.
+ * va al 16 % del recorrido, donde la primera tarjeta ya apareció por completo.
  */
 export function getTargetScrollPosition(target: HTMLElement, offset = NAV_HEIGHT): number {
   if (target.id === "inicio") return 0;
 
   const pinned = ScrollTrigger.getAll().find((st) => st.trigger === target && Boolean(st.vars.pin));
-  if (pinned) return Math.max(0, Math.round(pinned.start));
+  if (pinned) return Math.round(pinned.start + (pinned.end - pinned.start) * 0.16);
 
   const rect = target.getBoundingClientRect();
   return Math.max(0, rect.top + window.scrollY - offset);

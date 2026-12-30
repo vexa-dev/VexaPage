@@ -12,12 +12,6 @@ export default {
   darkMode: "class",
   theme: {
     extend: {
-      screens: {
-        // Tarjetas de Servicios apiladas con scroll: pantalla ancha, alta y sin movimiento reducido
-        stack: {
-          raw: "(min-width: 1024px) and (min-height: 820px) and (prefers-reduced-motion: no-preference)",
-        },
-      },
       colors: {
         primary: "#548D7B",
         "background-light": "#F8FAFC",
