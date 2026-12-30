@@ -24,7 +24,7 @@ export interface SpotlightNavbarProps {
 
 /**
  * SpotlightNavbar
- * Navbar transparente con luz activa que se desvanece suavemente en los bordes.
+ * Navbar transparente con una línea que se desliza bajo la sección activa.
  */
 export function SpotlightNavbar({
   items,
@@ -43,10 +43,10 @@ export function SpotlightNavbar({
     return found;
   }, [activeId, items, internalActiveIndex]);
 
-  const ambienceX = useRef(0);
+  const lineX = useRef(0);
   const controlsRef = useRef<{ stop: () => void } | null>(null);
 
-  const isLightVisible = activeIndex >= 0 && activeIndex < items.length;
+  const isLineVisible = activeIndex >= 0 && activeIndex < items.length;
 
   useEffect(() => {
     const nav = navRef.current;
@@ -68,17 +68,17 @@ export function SpotlightNavbar({
 
       controlsRef.current?.stop();
 
-      if (!animateSpring || ambienceX.current === 0) {
-        ambienceX.current = targetX;
-        nav.style.setProperty("--ambience-x", `${targetX}px`);
+      if (!animateSpring || lineX.current === 0) {
+        lineX.current = targetX;
+        nav.style.setProperty("--line-x", `${targetX}px`);
       } else {
-        controlsRef.current = animate(ambienceX.current, targetX, {
+        controlsRef.current = animate(lineX.current, targetX, {
           type: "spring",
           stiffness: 220,
           damping: 24,
           onUpdate: (v) => {
-            ambienceX.current = v;
-            nav.style.setProperty("--ambience-x", `${v}px`);
+            lineX.current = v;
+            nav.style.setProperty("--line-x", `${v}px`);
           },
         });
       }
@@ -149,38 +149,10 @@ export function SpotlightNavbar({
           })}
         </ul>
 
-        {/* 1. Haz de luz inferior con desvanecimiento suave gradual en ambos extremos */}
+        {/* Línea que se desliza bajo la sección activa */}
         <div
-          className="pointer-events-none absolute bottom-0 z-[2] -translate-x-1/2 h-[2px] w-28 sm:w-32 transition-opacity duration-300"
-          style={{
-            opacity: isLightVisible ? 1 : 0,
-            left: "var(--ambience-x, 50%)",
-            background:
-              "linear-gradient(90deg, transparent 0%, rgba(16, 185, 129, 0.45) 25%, #10b981 50%, rgba(16, 185, 129, 0.45) 75%, transparent 100%)",
-            filter: "drop-shadow(0 0 6px #10b981) drop-shadow(0 0 14px rgba(16, 185, 129, 0.6))",
-          }}
-        />
-
-        {/* 2. Núcleo brillante central desvanecido */}
-        <div
-          className="pointer-events-none absolute bottom-0 z-[3] -translate-x-1/2 h-[1.5px] w-12 sm:w-16 transition-opacity duration-300"
-          style={{
-            opacity: isLightVisible ? 1 : 0,
-            left: "var(--ambience-x, 50%)",
-            background: "linear-gradient(90deg, transparent 0%, #a7f3d0 50%, transparent 100%)",
-            filter: "drop-shadow(0 0 4px #10b981)",
-          }}
-        />
-
-        {/* 3. Halo ambiental elíptico que se desvanece de forma orgánica hacia 0% antes de los bordes */}
-        <div
-          className="pointer-events-none absolute bottom-0 z-[1] -translate-x-1/2 w-36 sm:w-44 h-12 transition-opacity duration-300"
-          style={{
-            opacity: isLightVisible ? 1 : 0,
-            left: "var(--ambience-x, 50%)",
-            background:
-              "radial-gradient(ellipse at 50% 100%, rgba(84, 141, 123, 0.28) 0%, rgba(84, 141, 123, 0.07) 45%, transparent 75%)",
-          }}
+          className="pointer-events-none absolute bottom-0 -translate-x-1/2 h-0.5 w-8 rounded-full bg-[#76A897] transition-opacity duration-300"
+          style={{ opacity: isLineVisible ? 1 : 0, left: "var(--line-x, 50%)" }}
         />
       </nav>
     </div>

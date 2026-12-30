@@ -336,7 +336,12 @@ export default function MetallicPaint({
     if (!canvas) return false;
 
     try {
-      const gl = canvas.getContext("webgl2", { antialias: true, alpha: true });
+      const gl = canvas.getContext("webgl2", {
+        antialias: true,
+        alpha: true,
+        // Conserva el último fotograma mientras la animación está detenida
+        preserveDrawingBuffer: true,
+      });
       if (!gl) return false;
 
       const compile = (src: string, type: number): WebGLShader | null => {
@@ -435,7 +440,8 @@ export default function MetallicPaint({
     const gl = glRef.current;
     if (!canvas || !gl) return;
 
-    const side = 1000 * Math.min(window.devicePixelRatio || 1, 2);
+    // Se dibuja al tamaño real en pantalla (offsetWidth ignora la escala de la intro)
+    const side = Math.round((canvas.offsetWidth || 288) * Math.min(window.devicePixelRatio || 1, 2));
     canvas.width = side;
     canvas.height = side;
     gl.viewport(0, 0, side, side);
@@ -558,11 +564,29 @@ export default function MetallicPaint({
       rafRef.current = requestAnimationFrame(render);
     };
 
+    const stop = () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    };
+
+    // Con movimiento reducido basta un fotograma fijo
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     lastTimeRef.current = performance.now();
-    rafRef.current = requestAnimationFrame(render);
+    render(lastTimeRef.current);
+    if (reduced) stop();
+
+    // Fuera de pantalla no se dibuja
+    const observer = new IntersectionObserver(([entry]) => {
+      stop();
+      if (!entry.isIntersecting || reduced) return;
+      lastTimeRef.current = performance.now();
+      rafRef.current = requestAnimationFrame(render);
+    });
+    observer.observe(canvas);
 
     return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      observer.disconnect();
+      stop();
       window.removeEventListener("mousemove", handleMouseMove);
     };
   }, [ready, textureReady]);

@@ -3,7 +3,7 @@ import { SITE } from "@/data/site";
 export function WhatsAppButton() {
   return (
     <a
-      className="fixed bottom-4 right-4 sm:bottom-8 sm:right-8 z-[100] w-12 h-12 sm:w-14 sm:h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(37,211,102,0.5)] hover:shadow-[0_0_30px_rgba(37,211,102,0.8)] animate-pulse-glow-lg hover:scale-125 active:scale-95 transition-all group"
+      className="fixed bottom-4 right-4 sm:bottom-8 sm:right-8 z-[100] w-12 h-12 sm:w-14 sm:h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-[0_6px_16px_rgba(0,0,0,0.4)] hover:scale-105 active:scale-95 transition-all group"
       href={SITE.whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"

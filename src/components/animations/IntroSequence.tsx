@@ -80,13 +80,13 @@ export function IntroSequence() {
       if (heroDescription) gsap.set(heroDescription, { autoAlpha: 0, y: 16 });
       if (heroActions) gsap.set(heroActions, { autoAlpha: 0, y: 16 });
 
-      // Línea de tiempo maestra (~2.4s totales)
       const tl = gsap.timeline({
         onComplete: () => {
           gsap.set(flyingBrand, { display: "none" });
           markIntroComplete();
         },
       });
+      tl.timeScale(1.5);
 
       // 1. Fondo visible de entrada (rápido y elegante)
       tl.to({}, { duration: 0.18 });

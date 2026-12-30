@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { FlipFadeText } from "@/components/animations/FlipFadeText";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -81,7 +80,7 @@ function ConsultoriaVisual() {
           </span>
         </div>
         <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#4A788A]/15 border border-[#4A788A]/30 text-[#88B0C0] text-[10px] font-mono font-semibold">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#548D7B] animate-pulse" />
+          <span className="w-1.5 h-1.5 rounded-full bg-[#548D7B]" />
           AUDITORÍA ACTIVA
         </div>
       </div>
@@ -255,7 +254,7 @@ function MobileVisual() {
       <div className="w-[180px] sm:w-[200px] h-[270px] sm:h-[300px] rounded-[28px] border-2 border-white/15 bg-[#0A0C0E] p-3 shadow-2xl relative overflow-hidden flex flex-col justify-between z-10">
         {/* Dynamic Island */}
         <div className="w-14 h-3 bg-black rounded-full mx-auto border border-white/10 flex items-center justify-end px-1.5">
-          <span className="w-1 h-1 rounded-full bg-[#548D7B] animate-pulse" />
+          <span className="w-1 h-1 rounded-full bg-[#548D7B]" />
         </div>
 
         {/* Panel de balance */}
@@ -311,7 +310,7 @@ function InventarioVisual() {
           </span>
         </div>
         <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#4A788A]/15 border border-[#4A788A]/30 text-[#88B0C0] text-[10px] font-mono font-semibold">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#548D7B] animate-pulse" />
+          <span className="w-1.5 h-1.5 rounded-full bg-[#548D7B]" />
           REST APIs: 18ms
         </div>
       </div>
@@ -380,7 +379,7 @@ function PersonalVisual() {
           </span>
         </div>
         <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#4A788A]/15 border border-[#4A788A]/30 text-[#88B0C0] text-[10px] font-mono font-semibold">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#548D7B] animate-pulse" />
+          <span className="w-1.5 h-1.5 rounded-full bg-[#548D7B]" />
           PLANILLA AL DÍA
         </div>
       </div>
@@ -470,11 +469,21 @@ function getServiceVisual(id: string) {
 /*                         Componente Principal Services                      */
 /* -------------------------------------------------------------------------- */
 
+/** Consulta en la que las tarjetas se apilan con scroll (igual que la pantalla `stack` de Tailwind). */
+const STACK_QUERY =
+  "(min-width: 1024px) and (min-height: 820px) and (prefers-reduced-motion: no-preference)";
+
+// Ritmo de la secuencia, en unidades de la línea de tiempo
+const INTRO_HOLD = 0.4;
+const MOVE = 1;
+const HOLD = 0.6;
+const TOTAL = INTRO_HOLD + (services.length - 1) * (MOVE + HOLD);
+const stepStart = (index: number) => INTRO_HOLD + (index - 1) * (MOVE + HOLD);
+
 export function Services() {
   const sectionRef = useRef<HTMLElement>(null);
-  const cardsWrapperRef = useRef<HTMLDivElement>(null);
-  const dotsRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const triggerRef = useRef<ScrollTrigger | null>(null);
   const [activeCardIndex, setActiveCardIndex] = useState(0);
 
   const setCardRef = (index: number) => (el: HTMLDivElement | null) => {
@@ -485,317 +494,90 @@ export function Services() {
     const section = sectionRef.current;
     if (!section) return;
 
-    // Usamos gsap.context() con scope en sectionRef para garantizar limpieza perfecta en React 19
     const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
-
-      mm.add("(min-width: 1024px)", () => {
+      gsap.matchMedia().add(STACK_QUERY, () => {
         const cards = cardRefs.current.filter(Boolean) as HTMLDivElement[];
-        const dots = dotsRef.current;
-        if (cards.length < 5) return;
 
-        // Estado inicial desktop: Tarjeta 0 oculta abajo esperando su turno del scroll
-        gsap.set(cards[0], {
-          y: 70,
-          scale: 0.94,
-          opacity: 0,
-          filter: "brightness(1)",
-          zIndex: 10,
-          transformOrigin: "center top",
-        });
+        gsap.set(cards, { transformOrigin: "center top", filter: "brightness(1)" });
+        gsap.set(cards.slice(1), { yPercent: 115 });
 
-        if (dots) {
-          gsap.set(dots, { opacity: 0, y: 15 });
-        }
-
-        cards.slice(1).forEach((card, idx) => {
-          gsap.set(card, {
-            y: "115%",
-            scale: 1,
-            opacity: 1,
-            filter: "brightness(1)",
-            zIndex: 20 + idx * 10,
-            transformOrigin: "center top",
-          });
-        });
-
-        // Timeline con ScrollTrigger fijando la sección durante la secuencia
         const tl = gsap.timeline({
+          defaults: { duration: MOVE, ease: "power1.inOut" },
           scrollTrigger: {
             trigger: section,
             start: "top top",
-            end: "+=3500",
+            end: "+=1800",
             pin: true,
-            scrub: 1,
+            scrub: 0.5,
             anticipatePin: 1,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
-              const p = self.progress;
-              let step = 0;
-              if (p > 0.88) step = 4;
-              else if (p > 0.69) step = 3;
-              else if (p > 0.50) step = 2;
-              else if (p > 0.30) step = 1;
-              else step = 0;
+              const time = self.progress * TOTAL;
+              const step = cards.filter((_, i) => i > 0 && time > stepStart(i) + MOVE / 2).length;
               setActiveCardIndex(step);
             },
           },
         });
 
-        // FASE 0: Cuando llega su turno del scroll, la primera tarjeta APARECE suavemente
-        tl.to(cards[0], {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 1.2,
-          ease: "power2.out",
-        });
-
-        if (dots) {
-          tl.to(
-            dots,
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.8,
-              ease: "power2.out",
-            },
-            "<0.2",
-          );
-        }
-
-        // Pausa de lectura para la Tarjeta 1
-        tl.to({}, { duration: 0.8 });
-
-        // PASO 1: Tarjeta 1 sube y cubre a Tarjeta 0. Tarjeta 0 se contrae en 3D
-        tl.to(cards[0], {
-          scale: 0.93,
-          y: -22,
-          filter: "brightness(0.65)",
-          ease: "power1.inOut",
-          duration: 1.2,
-        })
-          .to(
-            cards[1],
-            {
-              y: "0%",
-              scale: 1,
-              filter: "brightness(1)",
-              ease: "power1.inOut",
-              duration: 1.2,
-            },
-            "<",
-          )
-          .to({}, { duration: 0.8 }); // Pausa de lectura
-
-        // PASO 2: Tarjeta 2 sube y cubre a Tarjeta 1. Tarjetas 0 y 1 se contraen progresivamente
-        tl.to(cards[0], {
-          scale: 0.86,
-          y: -42,
-          filter: "brightness(0.35)",
-          ease: "power1.inOut",
-          duration: 1.2,
-        })
-          .to(
-            cards[1],
-            {
-              scale: 0.93,
-              y: -22,
-              filter: "brightness(0.65)",
-              ease: "power1.inOut",
-              duration: 1.2,
-            },
-            "<",
-          )
-          .to(
-            cards[2],
-            {
-              y: "0%",
-              scale: 1,
-              filter: "brightness(1)",
-              ease: "power1.inOut",
-              duration: 1.2,
-            },
-            "<",
-          )
-          .to({}, { duration: 0.8 });
-
-        // PASO 3: Tarjeta 3 sube y cubre a Tarjeta 2.
-        tl.to(cards[0], {
-          scale: 0.8,
-          y: -60,
-          filter: "brightness(0.18)",
-          ease: "power1.inOut",
-          duration: 1.2,
-        })
-          .to(
-            cards[1],
-            {
-              scale: 0.86,
-              y: -42,
-              filter: "brightness(0.35)",
-              ease: "power1.inOut",
-              duration: 1.2,
-            },
-            "<",
-          )
-          .to(
-            cards[2],
-            {
-              scale: 0.93,
-              y: -22,
-              filter: "brightness(0.65)",
-              ease: "power1.inOut",
-              duration: 1.2,
-            },
-            "<",
-          )
-          .to(
-            cards[3],
-            {
-              y: "0%",
-              scale: 1,
-              filter: "brightness(1)",
-              ease: "power1.inOut",
-              duration: 1.2,
-            },
-            "<",
-          )
-          .to({}, { duration: 0.8 });
-
-        // PASO 4: Tarjeta 4 sube y cubre a Tarjeta 3.
-        tl.to(cards[0], {
-          scale: 0.75,
-          y: -76,
-          filter: "brightness(0.08)",
-          ease: "power1.inOut",
-          duration: 1.2,
-        })
-          .to(
-            cards[1],
-            {
-              scale: 0.8,
-              y: -60,
-              filter: "brightness(0.18)",
-              ease: "power1.inOut",
-              duration: 1.2,
-            },
-            "<",
-          )
-          .to(
-            cards[2],
-            {
-              scale: 0.86,
-              y: -42,
-              filter: "brightness(0.35)",
-              ease: "power1.inOut",
-              duration: 1.2,
-            },
-            "<",
-          )
-          .to(
-            cards[3],
-            {
-              scale: 0.93,
-              y: -22,
-              filter: "brightness(0.65)",
-              ease: "power1.inOut",
-              duration: 1.2,
-            },
-            "<",
-          )
-          .to(
-            cards[4],
-            {
-              y: "0%",
-              scale: 1,
-              filter: "brightness(1)",
-              ease: "power1.inOut",
-              duration: 1.2,
-            },
-            "<",
-          )
-          .to({}, { duration: 0.8 });
-      });
-
-      // MÓVIL (< 1024px): Cada tarjeta entra con animación al alcanzar su turno de scroll
-      mm.add("(max-width: 1023px)", () => {
-        const cards = cardRefs.current.filter(Boolean) as HTMLDivElement[];
-        cards.forEach((card) => {
-          gsap.fromTo(
-            card,
-            {
-              opacity: 0,
-              y: 50,
-              scale: 0.95,
-            },
-            {
-              scrollTrigger: {
-                trigger: card,
-                start: "top 88%",
-                toggleActions: "play none none none",
+        // Cada tarjeta sube y cubre a la anterior; detrás solo se asoman las dos últimas
+        for (let index = 1; index < cards.length; index++) {
+          const at = stepStart(index);
+          tl.to(cards[index], { yPercent: 0 }, at);
+          for (let behind = 0; behind < index; behind++) {
+            const depth = index - behind;
+            tl.to(
+              cards[behind],
+              {
+                scale: 1 - depth * 0.05,
+                y: depth * -12,
+                filter: `brightness(${1 - depth * 0.3})`,
+                autoAlpha: depth > 2 ? 0 : 1,
               },
-              opacity: 1,
-              y: 0,
-              scale: 1,
-              duration: 0.9,
-              ease: "power2.out",
-            },
-          );
-        });
+              at,
+            );
+          }
+        }
+        tl.to({}, { duration: HOLD });
+
+        triggerRef.current = tl.scrollTrigger ?? null;
+        return () => {
+          triggerRef.current = null;
+        };
       });
     }, section);
 
-    return () => {
-      // Limpieza total y segura de ScrollTrigger y pin spacers
-      ctx.revert();
-    };
+    return () => ctx.revert();
   }, []);
 
   const handleDotClick = (index: number) => {
-    const trigger = ScrollTrigger.getAll().find((st) => st.trigger === sectionRef.current);
-    if (!trigger || typeof trigger.start !== "number" || typeof trigger.end !== "number") return;
-    const distance = trigger.end - trigger.start;
-    const progressSteps = [0.16, 0.38, 0.6, 0.8, 0.98];
-    const targetProgress = progressSteps[index] ?? index / 4;
-    const targetScroll = trigger.start + distance * targetProgress;
-    window.scrollTo({ top: targetScroll, behavior: "smooth" });
+    const trigger = triggerRef.current;
+    if (!trigger) return;
+    const time = index === 0 ? 0 : stepStart(index) + MOVE + HOLD / 2;
+    window.scrollTo({
+      top: trigger.start + (trigger.end - trigger.start) * (time / TOTAL),
+      behavior: "smooth",
+    });
   };
 
   return (
     <section
       ref={sectionRef}
       id="servicios"
-      className="relative isolate py-14 lg:py-16 overflow-hidden bg-[#0A0C0E] min-h-screen flex flex-col justify-center"
+      className="relative isolate py-14 lg:py-16 overflow-hidden bg-[#0A0C0E] stack:min-h-screen flex flex-col justify-center"
     >
-      {/* Luces y texturas ambientales de fondo (Verde Corporativo + Azul Petróleo) */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#498974]/[0.08] rounded-full blur-[140px] pointer-events-none -z-10" />
-      <div className="absolute bottom-1/4 left-1/2 -translate-x-1/2 w-[650px] h-[350px] bg-[#4A788A]/[0.06] rounded-full blur-[130px] pointer-events-none -z-10" />
-
       <div className="max-w-7xl mx-auto px-6 w-full flex flex-col items-center">
         {/* Encabezado General Centrado */}
         <div className="text-center mb-6 lg:mb-8 relative z-10 max-w-3xl mx-auto">
-          <h2 className="font-display text-4xl md:text-5xl font-bold mb-4 text-white leading-tight">
-            <FlipFadeText text="Nuestros" />
-            <br />
-            <FlipFadeText
-              text="Servicios Estrella"
-              textClassName="text-[#76A897] font-display"
-              delay={0.15}
-            />
+          <h2 className="font-display text-4xl md:text-5xl font-bold mb-4 text-white leading-tight tracking-tight">
+            Nuestros <span className="text-[#76A897]">Servicios Estrella</span>
           </h2>
           <p className="text-slate-400 text-base md:text-lg leading-relaxed">
-            <FlipFadeText
-              text="Descubre cómo podemos potenciar tu negocio a través de nuestras soluciones tecnológicas a medida, diseñadas para escalar y optimizar tus recursos."
-              className="inline-flex flex-wrap items-center justify-center text-center leading-relaxed"
-              staggerDelay={0.008}
-              letterDuration={0.35}
-              delay={0.15}
-            />
+            Descubre cómo podemos potenciar tu negocio a través de nuestras soluciones tecnológicas a
+            medida, diseñadas para escalar y optimizar tus recursos.
           </p>
 
-          {/* Indicador de progreso de tarjetas (Desktop) */}
-          <div ref={dotsRef} className="hidden lg:flex items-center justify-center gap-2 mt-5">
+          {/* Indicador de progreso (solo cuando las tarjetas se apilan) */}
+          <div className="hidden stack:flex items-center justify-center gap-2 mt-5">
             {services.map((item, idx) => (
               <button
                 key={item.id}
@@ -803,7 +585,7 @@ export function Services() {
                 onClick={() => handleDotClick(idx)}
                 className={`transition-all duration-300 rounded-full h-1.5 ${
                   activeCardIndex === idx
-                    ? "w-8 bg-[#548D7B] shadow-[0_0_10px_rgba(84,141,123,0.45)]"
+                    ? "w-8 bg-[#548D7B]"
                     : "w-2 bg-white/20 hover:bg-white/40"
                 }`}
                 aria-label={`Ver servicio ${item.title}`}
@@ -814,15 +596,14 @@ export function Services() {
 
         {/* Contenedor de Tarjetas Apilables (Stacking Cards) */}
         <div
-          ref={cardsWrapperRef}
-          className="relative w-full max-w-6xl mx-auto lg:h-[480px] xl:h-[500px] flex flex-col gap-8 lg:gap-0"
+          className="relative w-full max-w-6xl mx-auto flex flex-col gap-8 stack:gap-0 stack:h-[480px]"
         >
           {services.map((service, index) => (
             <div
               key={service.id}
               ref={setCardRef(index)}
               style={{ zIndex: (index + 1) * 10 }}
-              className="lg:absolute lg:inset-0 w-full lg:h-full bg-[#111518] border border-white/10 hover:border-white/20 rounded-3xl p-6 sm:p-8 md:p-9 lg:p-10 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.85)] relative overflow-hidden flex flex-col justify-between"
+              className="stack:absolute stack:inset-0 w-full lg:h-[480px] stack:h-full bg-[#111518] border border-white/10 hover:border-white/20 rounded-3xl p-6 sm:p-8 md:p-9 lg:p-10 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.85)] relative overflow-hidden flex flex-col justify-between"
             >
               {/* Halos ambientales internos de la tarjeta */}
               <div className="pointer-events-none absolute -top-32 -right-32 w-80 h-80 bg-[#498974]/10 rounded-full blur-3xl" />
@@ -840,7 +621,7 @@ export function Services() {
                       </span>
                       {service.badge && (
                         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#4A788A]/15 border border-[#4A788A]/30 text-[#88B0C0] text-[10px] sm:text-[11px] font-semibold tracking-wide uppercase">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#548D7B] animate-pulse" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#548D7B]" />
                           {service.badge}
                         </span>
                       )}

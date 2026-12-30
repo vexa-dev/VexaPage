@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { MotionConfig } from "motion/react";
 import { ThemeProvider } from "./context/ThemeContext";
 import { Layout } from "./components/layout/Layout";
 import { HomePage } from "./pages/Home/HomePage";
@@ -14,20 +15,22 @@ function LegacyRedirect({ to }: { to: string }) {
 
 export default function App() {
   return (
-    <ThemeProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route element={<Layout />}>
-            <Route index element={<HomePage />} />
-            <Route path="proyectos" element={<ProjectsPage />} />
-            <Route path="politicas" element={<PoliciesPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Route>
-          <Route path="index.html" element={<LegacyRedirect to="/" />} />
-          <Route path="proyectos.html" element={<LegacyRedirect to="/proyectos" />} />
-          <Route path="politicas.html" element={<LegacyRedirect to="/politicas" />} />
-        </Routes>
-      </BrowserRouter>
-    </ThemeProvider>
+    <MotionConfig reducedMotion="user">
+      <ThemeProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route element={<Layout />}>
+              <Route index element={<HomePage />} />
+              <Route path="proyectos" element={<ProjectsPage />} />
+              <Route path="politicas" element={<PoliciesPage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Route>
+            <Route path="index.html" element={<LegacyRedirect to="/" />} />
+            <Route path="proyectos.html" element={<LegacyRedirect to="/proyectos" />} />
+            <Route path="politicas.html" element={<LegacyRedirect to="/politicas" />} />
+          </Routes>
+        </BrowserRouter>
+      </ThemeProvider>
+    </MotionConfig>
   );
 }

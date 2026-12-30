@@ -4,6 +4,8 @@ El sitio combina tres fuentes de iconos.
 
 ## 1. Material Symbols Outlined (iconos de interfaz)
 
+> La fuente solo descarga los iconos en uso. Al agregar uno nuevo hay que añadir su nombre, en orden alfabético, a `icon_names` en [`index.html`](../index.html); si no, se verá el texto en lugar del icono.
+
 - Cargados desde Google Fonts en [`index.html`](../index.html).
 - Configuración global en [`src/styles/index.css`](../src/styles/index.css):
 

@@ -94,6 +94,7 @@ export function CinematicSlider({
   // Autoplay continuo con pausa al interactuar (hover)
   useEffect(() => {
     if (!autoPlay || isPaused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const timer = setInterval(() => {
       handleNext();

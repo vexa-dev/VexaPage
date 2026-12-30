@@ -6,8 +6,6 @@ import { useHeaderScroll } from "@/hooks/useHeaderScroll";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
 import { useIntro } from "@/context/IntroContext";
 import { SectionLink } from "./SectionLink";
-import { StickerPeel } from "@/components/animations/StickerPeel";
-import { StarBorder } from "@/components/animations/StarBorder";
 import { SpotlightNavbar } from "@/components/animations/SpotlightNavbar";
 import { cn } from "@/lib/utils";
 
@@ -63,18 +61,7 @@ export function Header() {
           className="flex items-center gap-3 justify-self-start"
         >
           <div className="relative w-10 h-10 flex-shrink-0 flex items-center justify-center">
-            <StickerPeel
-              imageSrc="/img/vexa-fondo-negro.svg"
-              width={40}
-              rotate={0}
-              peelDirection={130}
-              peelBackHoverPct={20}
-              peelBackActivePct={35}
-              shadowIntensity={0.47}
-              lightingIntensity={0.45}
-              initialPosition="center"
-              className="top-0 left-0"
-            />
+            <img src="/img/vexa-fondo-negro.svg" alt="" width={40} height={40} className="w-10 h-10" />
           </div>
           <span className="font-display font-extrabold text-2xl tracking-tight text-white transition-colors">
             VEXA
@@ -122,27 +109,17 @@ export function Header() {
           style={isIntroActive ? { opacity: 0, visibility: "hidden", pointerEvents: "none" } : undefined}
           className="hidden md:flex items-center justify-end justify-self-end"
         >
-          <StarBorder
-            as={SectionLink}
+          <SectionLink
             to="contacto"
-            color="#76A897"
-            speed="5s"
-            thickness={1}
             className={cn(
-              "rounded-full shadow-sm hover:scale-[1.02] transition-all cursor-pointer",
-              isHome && activeSection === "contacto" ? "ring-2 ring-[#548D7B]/70 shadow-[0_0_16px_rgba(84,141,123,0.3)]" : "",
-            )}
-            innerClassName="px-5 py-2 rounded-full text-xs sm:text-sm font-semibold tracking-wide"
-            backgroundColor="#111518"
-            borderColor={
+              "px-5 py-2 rounded-full text-xs sm:text-sm font-semibold tracking-wide text-white border",
               isHome && activeSection === "contacto"
-                ? "rgba(118, 168, 151, 0.7)"
-                : "rgba(255, 255, 255, 0.12)"
-            }
-            textColor="#FFFFFF"
+                ? "bg-[#3B705F] border-[#3B705F]"
+                : "bg-[#111518] border-white/15 hover:border-white/30",
+            )}
           >
             Contacto
-          </StarBorder>
+          </SectionLink>
         </div>
 
         {/* ========================================================= */}

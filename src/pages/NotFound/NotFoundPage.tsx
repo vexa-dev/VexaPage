@@ -72,7 +72,6 @@ export function NotFoundPage() {
           <AnimatedButton
             as={Link}
             to="/"
-            shineColor="rgba(16, 185, 129, 0.7)"
             className="!bg-[#3B705F] hover:!bg-[#2F5A4C] !border-primary/50 text-white font-bold px-7 py-3.5 rounded-xl shadow-[0_0_25px_rgba(16,185,129,0.35)]"
           >
             <span className="flex items-center gap-2">

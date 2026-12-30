@@ -2,7 +2,6 @@ import { useRef, useState, type FormEvent } from "react";
 import { motion } from "motion/react";
 import { SITE } from "@/data/site";
 import { SuccessModal } from "../components/SuccessModal";
-import { FlipFadeText } from "@/components/animations/FlipFadeText";
 import { useNearViewport } from "@/hooks/useNearViewport";
 
 interface FormspreeError {
@@ -89,17 +88,12 @@ export function Contact() {
             className="flex flex-col"
           >
             <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6 text-white tracking-tight leading-[1.15]">
-              <FlipFadeText text="¿Listo para iniciar tu viaje digital?" textClassName="font-display" />
+              ¿Listo para iniciar tu viaje digital?
             </h2>
 
             <p className="font-sans text-slate-300 text-sm sm:text-base lg:text-lg mb-8 sm:mb-10 leading-relaxed max-w-xl">
-              <FlipFadeText
-                text="Cuéntanos sobre tu proyecto o simplemente saluda. Evaluamos los requerimientos técnicos y te entregamos una propuesta de arquitectura y estimación en menos de 12 horas."
-                className="inline-flex flex-wrap items-start leading-relaxed"
-                staggerDelay={0.008}
-                letterDuration={0.35}
-                delay={0.15}
-              />
+              Cuéntanos sobre tu proyecto o simplemente saluda. Evaluamos los requerimientos técnicos
+              y te entregamos una propuesta de arquitectura y estimación en menos de 12 horas.
             </p>
 
             {/* Canales Directos de Contacto */}
@@ -155,7 +149,7 @@ export function Contact() {
                 </div>
 
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#498974]/20 backdrop-blur-md border border-[#548D7B]/40 text-[#76A897] text-[11px] sm:text-xs font-medium flex-shrink-0">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#548D7B] animate-pulse" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#548D7B]" />
                   &lt;15 min
                 </span>
               </a>
@@ -318,9 +312,6 @@ export function Contact() {
                     id="form-submit-btn"
                     disabled={sending}
                   >
-                    {/* Resplandor diagonal animado de fondo */}
-                    <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/15 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out" />
-
                     {sending ? (
                       <>
                         <span className="font-display font-bold tracking-wide text-xs sm:text-sm md:text-base">

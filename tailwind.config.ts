@@ -12,6 +12,12 @@ export default {
   darkMode: "class",
   theme: {
     extend: {
+      screens: {
+        // Tarjetas de Servicios apiladas con scroll: pantalla ancha, alta y sin movimiento reducido
+        stack: {
+          raw: "(min-width: 1024px) and (min-height: 820px) and (prefers-reduced-motion: no-preference)",
+        },
+      },
       colors: {
         primary: "#548D7B",
         "background-light": "#F8FAFC",
@@ -58,10 +64,7 @@ export default {
       animation: {
         shimmer: "shimmer 2.5s infinite ease-in-out",
         "pulse-glow": "pulseGlow 2.5s infinite ease-in-out",
-        "pulse-glow-lg": "pulseGlowLarge 2s infinite ease-in-out",
         fadeIn: "fadeIn 0.5s ease-in-out",
-        "star-movement-bottom": "star-movement-bottom linear infinite alternate",
-        "star-movement-top": "star-movement-top linear infinite alternate",
       },
       keyframes: {
         shimmer: {
@@ -78,27 +81,9 @@ export default {
             boxShadow: "0 0 15px 2px rgba(34, 197, 94, 0.5)",
           },
         },
-        pulseGlowLarge: {
-          "0%, 100%": {
-            transform: "scale(1)",
-            boxShadow: "0 0 0px 0px rgba(37, 211, 102, 0.4)",
-          },
-          "50%": {
-            transform: "scale(1.15)",
-            boxShadow: "0 0 25px 5px rgba(37, 211, 102, 0.7)",
-          },
-        },
         fadeIn: {
           "0%": { opacity: "0" },
           "100%": { opacity: "1" },
-        },
-        "star-movement-bottom": {
-          "0%": { transform: "translate(0%, 0%)", opacity: "1" },
-          "100%": { transform: "translate(-100%, 0%)", opacity: "0" },
-        },
-        "star-movement-top": {
-          "0%": { transform: "translate(0%, 0%)", opacity: "1" },
-          "100%": { transform: "translate(100%, 0%)", opacity: "0" },
         },
       },
       zIndex: {

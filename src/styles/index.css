@@ -155,87 +155,17 @@ textarea:focus {
   background: rgba(255, 255, 255, 0.2);
 }
 
-/*------------------- Animación StarBorder ------------------*/
-@keyframes star-movement-bottom {
-  0% {
-    transform: translate(0%, 0%);
-    opacity: 1;
+/*------------------- Movimiento reducido ------------------*/
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-  100% {
-    transform: translate(-100%, 0%);
-    opacity: 0;
-  }
-}
-
-@keyframes star-movement-top {
-  0% {
-    transform: translate(0%, 0%);
-    opacity: 1;
-  }
-  100% {
-    transform: translate(100%, 0%);
-    opacity: 0;
-  }
-}
-
-/*------------------- Uiverse vikiWayne Button (VEXA Corporate Green) ------------------*/
-.uiverse-vexa-btn {
-  padding: 1rem 2rem;
-  border: none;
-  border-radius: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  cursor: pointer;
-  color: #ffffff;
-  transition: all 400ms cubic-bezier(0.4, 0, 0.2, 1);
-  font-size: 15px;
-  position: relative;
-  overflow: hidden;
-  background-color: #3b705f;
-  box-shadow: 0 6px 20px rgba(73, 137, 116, 0.22);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  user-select: none;
-}
-
-@media (min-width: 640px) {
-  .uiverse-vexa-btn {
-    letter-spacing: 3px;
-  }
-}
-
-.uiverse-vexa-btn:hover {
-  color: #ffffff !important;
-  transform: scale(1.03);
-  background-color: #2f5a4c;
-  box-shadow: 0 8px 26px rgba(73, 137, 116, 0.32);
-}
-
-.uiverse-vexa-btn::before {
-  content: "";
-  position: absolute;
-  left: -50px;
-  top: 0;
-  width: 0;
-  height: 100%;
-  background-color: #2f5a4c;
-  transform: skewX(45deg);
-  z-index: 0;
-  transition: width 800ms cubic-bezier(0.4, 0, 0.2, 1);
-  pointer-events: none;
-}
-
-.uiverse-vexa-btn:hover::before {
-  width: 250%;
-}
-
-.uiverse-vexa-btn span {
-  position: relative;
-  z-index: 1;
-  transition: color 400ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* ==========================================================================
