@@ -34,6 +34,8 @@ in float a_size;    // en px (más de 20 = resplandor)
 in float a_brace;   // en las llaves: lugar a lo largo del trazo (-1 = no participa)
 uniform vec3 u_brace[${BRACE_STEPS}]; // eje de la llave izquierda (x, y) y medio grosor
 uniform vec4 u_frame;     // imagen que enmarcan: centro, distancia a cada lado y alto de las llaves
+uniform float u_wide;     // escala a lo ancho: menor que el alto si no caben (móvil)
+uniform float u_scatter;  // 1 = las llaves han explotado
 uniform float u_join;     // 0 = estrellas sueltas, 1 = llaves formadas
 uniform vec4 u_edges[${LOGO_STEPS}]; // borde izquierdo y derecho de cada trazo, de arriba abajo
 uniform vec4 u_ends;      // altura a la que empieza y acaba cada trazo
@@ -134,27 +136,41 @@ void main(){
   if(u_join>0.&&inLogo>.5&&a_brace>=0.){
     join=clamp(u_join*1.6-a_random.x*.6,0.,1.);
     join=join*join*(3.-2.*join);
-    // También aquí avanzan despacio a lo largo del trazo
-    float along=fract(a_brace+u_time*.011);
+    // También aquí avanzan a lo largo del trazo
+    float along=fract(a_brace+u_time*.024);
     float row=along*float(${BRACE_STEPS - 1});
     int i=int(min(floor(row),float(${BRACE_STEPS - 2})));
     vec3 a=u_brace[i],b=u_brace[i+1];
     vec3 at=mix(a,b,row-float(i));
     vec2 way=normalize(b.xy-a.xy);
     // Giran alrededor del trazo, como en la V; las del borde no, y perfilan la silueta
-    float around=a_path.y+u_time*a_speed.y*1.6;
-    at.xy+=vec2(-way.y,way.x)*at.z*a_path.z*cos(around);
-    at.x+=.005*sin(along*8.-u_time*.4);
+    float around=a_path.y+u_time*a_speed.y*3.2;
+    // Unas pocas orbitan más lejos, como polvo
+    float loose=step(.86,fract(a_random.y*9.7))*step(.001,a_speed.y);
+    at.xy+=vec2(-way.y,way.x)*at.z*a_path.z*cos(around)*mix(1.,3.6,loose);
+    // La llave ondula de arriba abajo y su punta se estira y se encoge
+    at.x*=1.+.16*sin(u_time*.8+a_path.w*2.);
+    at.x+=.011*sin(at.y*9.-u_time*1.3+a_path.w*3.)+.004*sin(at.y*24.+u_time*1.9);
     float side=a_path.w*2.-1.;
-    vec2 target=u_frame.xy-u_center+vec2(side*(u_frame.z-at.x*u_frame.w),at.y*u_frame.w);
-    // Llegan en curva, no en línea recta
-    vec2 bend=vec2(a_random.z,a_random.w)*u_frame.w*.3*join*(1.-join);
-    p=vec3(mix(p.xy,target,join)+bend,p.z*(1.-join));
+    vec2 spot=vec2(side*(u_frame.z-at.x*u_wide),at.y*u_frame.w);
+
+    // Al seguir bajando, explotan: salen despedidas hacia fuera y vuelven a su sitio en el cielo
+    float push=clamp(u_scatter*1.25-a_random.x*.25,0.,1.);
+    push=1.-(1.-push)*(1.-push);
+    vec2 away=normalize(spot*vec2(.7,1.))+a_random.zw*.7;
+    vec2 blast=away*(.3+a_random.x)*push*(1.-push)*1.8*u_frame.w;
+
+    // Al formarse llegan en curva, no en línea recta
+    vec2 bend=a_random.zw*u_frame.w*.3*join*(1.-join);
+    float hold=join*(1.-push*push*(3.-2.*push));
+    p=vec3(mix(p.xy,u_frame.xy-u_center+spot,hold)+bend+blast*join,p.z*(1.-hold));
     float passing=smoothstep(0.,.04,along)*(1.-smoothstep(.96,1.,along));
     float front=a_speed.y==0.?.9:mix(.25,1.,smoothstep(-.7,.8,sin(around)));
     // Donde se afina se juntan: brillan menos
-    float room=mix(.5,1.,smoothstep(.002,.011,at.z));
-    light=mix(light,mix(passing*front*room*1.45,1.1*passing,v_glow)*mix(.85,1.05,a_path.w),join);
+    float room=mix(.5,1.,smoothstep(.002,.011,at.z))*mix(1.,.6,loose);
+    float glow=1.1*passing*(1.-push);
+    join*=1.-push*push;
+    light=mix(light,mix(passing*front*room*1.45,glow,v_glow)*mix(.85,1.05,a_path.w),join);
   }
 
   float depth=1400./(1400.-p.z);
@@ -402,7 +418,9 @@ export default function StarLogo({ slotRef, onUnavailable }: StarLogoProps) {
         floor: uniform("u_floor"),
         radius: uniform("u_radius"),
         frame: uniform("u_frame"),
+        wide: uniform("u_wide"),
         join: uniform("u_join"),
+        scatter: uniform("u_scatter"),
       };
       const [left, right] = LOGO_STROKES;
       gl.uniform4f(uniform("u_ends"), left.top, left.bottom, right.top, right.bottom);
@@ -439,6 +457,7 @@ export default function StarLogo({ slotRef, onUnavailable }: StarLogoProps) {
       let isReplay = false;
       let burst = 0;
       let join = 0;
+      let scatter = 0;
       let now = 0;
 
       const onMove = (e: PointerEvent) => {
@@ -494,15 +513,19 @@ export default function StarLogo({ slotRef, onUnavailable }: StarLogoProps) {
         const floor = contact?.getBoundingClientRect().top ?? Infinity;
         // Contacto y el pie lo tapan todo
         if (floor <= 0) return;
-        // Las llaves se forman al entrar la imagen y se deshacen cuando sale por arriba
+        // Las llaves se forman al entrar la imagen y explotan en cuanto pasa del centro
         const frameBox = framed?.getBoundingClientRect();
         let joinTo = 0;
+        let scatterTo = 0;
         if (frameBox) {
           const middle = (frameBox.top + frameBox.height / 2) / window.innerHeight;
-          joinTo = Math.max(0, Math.min(1, (1 - middle) / 0.4, (middle + 0.02) / 0.3));
+          joinTo = Math.max(0, Math.min(1, (1.12 - middle) / 0.36));
+          scatterTo = Math.max(0, Math.min(1, (0.5 - middle) / 0.2));
         }
+        const hasBraces = join > 0.01 && scatter < 0.99;
         // Lejos de la V y sin mover la página, basta con la mitad de fotogramas
-        const isResting = burst > 0.99 && scroll === lastScroll && Math.abs(joinTo - join) < 0.01;
+        const isResting =
+          burst > 0.99 && scroll === lastScroll && !hasBraces && joinTo - join < 0.01;
         if (isResting && time - last < 30) return;
         lastScroll = scroll;
 
@@ -534,10 +557,16 @@ export default function StarLogo({ slotRef, onUnavailable }: StarLogoProps) {
         join += (joinTo - join) * (1 - Math.exp(-step * 5));
         if (join < 0.001) join = 0;
         gl.uniform1f(u.join, join);
+        scatter += (scatterTo - scatter) * (1 - Math.exp(-step * 9));
+        gl.uniform1f(u.scatter, scatter);
         if (frameBox && join > 0) {
           const { left, top, width, height } = frameBox;
           const tall = height * 1.1;
-          gl.uniform4f(u.frame, left + width / 2, top + height / 2, width / 2 + tall * 0.03, tall);
+          const gap = Math.min(tall * 0.03, 14);
+          // En móvil el alto da para más de lo que cabe a los lados
+          const room = (window.innerWidth - width) / 2 - gap;
+          gl.uniform1f(u.wide, Math.min(tall, room / 0.17));
+          gl.uniform4f(u.frame, left + width / 2, top + height / 2, width / 2 + gap, tall);
         }
         gl.uniform1f(u.scroll, scroll);
         gl.uniform1f(u.floor, Math.min(floor, 1e5));

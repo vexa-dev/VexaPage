@@ -4,13 +4,13 @@
 
 Se usan los breakpoints por defecto de Tailwind (mobile-first):
 
-| Prefijo | Ancho mínimo | Cambios principales en el sitio                                                           |
-| ------- | ------------ | ----------------------------------------------------------------------------------------- |
-| (base)  | 0            | Una columna, menú del header oculto                                                       |
-| `sm:`   | 640 px       | Grilla de equipo a 2 columnas                                                             |
-| `md:`   | 768 px       | Menú de navegación visible, títulos más grandes, línea de tiempo de servicios centrada    |
-| `lg:`   | 1024 px      | Dos columnas en "Quiénes somos"/contacto, índices laterales visibles, equipo a 4 columnas |
-| `xl:`   | 1280 px      | Sin cambios específicos                                                                   |
+| Prefijo | Ancho mínimo | Cambios principales en el sitio                                                                      |
+| ------- | ------------ | ---------------------------------------------------------------------------------------------------- |
+| (base)  | 0            | Una columna, menú del header oculto                                                                  |
+| `sm:`   | 640 px       | Grilla de equipo a 2 columnas                                                                        |
+| `md:`   | 768 px       | Menú de navegación visible, títulos más grandes, línea de tiempo de servicios centrada               |
+| `lg:`   | 1024 px      | Texto de "Quiénes somos" y contacto en dos columnas, índices laterales visibles, equipo a 4 columnas |
+| `xl:`   | 1280 px      | Sin cambios específicos                                                                              |
 
 ## Contenedores
 
@@ -38,7 +38,7 @@ Alternancia de fondos en la home: `bg-background-dark` → `bg-accent/30` → �
 
 | Sección                     | Grilla                                                                    |
 | --------------------------- | ------------------------------------------------------------------------- |
-| Quiénes somos               | `grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-x-12 xl:gap-x-20`    |
+| Quiénes somos (texto)       | `grid lg:grid-cols-[1fr_minmax(0,27rem)] lg:gap-10`                       |
 | Equipo                      | `grid sm:grid-cols-2 lg:grid-cols-4 gap-8`                                |
 | Contacto                    | `grid lg:grid-cols-2 gap-16 items-start`                                  |
 | Footer                      | `grid md:grid-cols-4 gap-12`                                              |
