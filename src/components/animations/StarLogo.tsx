@@ -505,22 +505,24 @@ export default function StarLogo({ slotRef, onUnavailable }: StarLogoProps) {
       let last = 0;
       let slow = 0;
       let lastScroll = -1;
-      const contact = document.getElementById("contacto");
-      const framed = document.getElementById("quienes-somos-imagen");
+      let contact = document.getElementById("contacto");
+      let framed = document.getElementById("quienes-somos-imagen");
       const render = (time: number) => {
         frame = requestAnimationFrame(render);
         const scroll = window.scrollY;
+        if (!contact?.isConnected) contact = document.getElementById("contacto");
+        if (!framed?.isConnected) framed = document.getElementById("quienes-somos-imagen");
         const floor = contact?.getBoundingClientRect().top ?? Infinity;
         // Contacto y el pie lo tapan todo
         if (floor <= 0) return;
-        // Las llaves se forman al entrar la imagen y explotan en cuanto pasa del centro
+        // Las llaves se forman al entrar la imagen y explotan al subir hacia la siguiente sección
         const frameBox = framed?.getBoundingClientRect();
         let joinTo = 0;
         let scatterTo = 0;
-        if (frameBox) {
+        if (frameBox && frameBox.width > 0) {
           const middle = (frameBox.top + frameBox.height / 2) / window.innerHeight;
           joinTo = Math.max(0, Math.min(1, (1.12 - middle) / 0.36));
-          scatterTo = Math.max(0, Math.min(1, (0.5 - middle) / 0.2));
+          scatterTo = Math.max(0, Math.min(1, (0.38 - middle) / 0.22));
         }
         const hasBraces = join > 0.01 && scatter < 0.99;
         // Lejos de la V y sin mover la página, basta con la mitad de fotogramas

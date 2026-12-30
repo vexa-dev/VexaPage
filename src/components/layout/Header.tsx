@@ -25,16 +25,14 @@ export function Header() {
     setMobileMenuOpen(false);
   }, [pathname]);
 
-  // Prevenir scroll en el fondo cuando el menú móvil está abierto
+  // Cerrar con Escape cuando el menú móvil está abierto
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
     };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [mobileMenuOpen]);
 
   // Totalmente transparente solo en la presentación (Hero de Home sin scroll); luego difuminado (glass)
@@ -118,84 +116,120 @@ export function Header() {
         </div>
 
         {/* ========================================================= */}
-        {/* MÓVIL: Botón hamburguesa alineado a la derecha */}
+        {/* MÓVIL: Botón hamburguesa sin bordes con animación a X     */}
         {/* ========================================================= */}
-        <div className="intro-late flex md:hidden items-center gap-3">
+        <div className="intro-late flex md:hidden items-center">
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? "Cerrar menú de navegación" : "Abrir menú de navegación"}
             aria-expanded={mobileMenuOpen}
-            className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white hover:text-[#76A897] hover:border-[#548D7B]/40 transition-all cursor-pointer active:scale-95"
+            className="relative w-10 h-10 -mr-2 flex items-center justify-center bg-transparent border-0 outline-none focus-visible:ring-1 focus-visible:ring-[#548D7B] rounded-lg cursor-pointer active:scale-90 transition-transform duration-200"
           >
-            <span className="material-symbols-outlined text-2xl transition-transform duration-300">
-              {mobileMenuOpen ? "close" : "menu"}
+            <span className="relative w-6 h-[18px] flex flex-col justify-between items-end">
+              <span
+                className={cn(
+                  "block h-[2px] w-6 rounded-full transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] origin-center",
+                  mobileMenuOpen
+                    ? "translate-y-[8px] rotate-45 bg-[#8FC0AF]"
+                    : "bg-white",
+                )}
+              />
+              <span
+                className={cn(
+                  "block h-[2px] w-4 rounded-full bg-[#8FC0AF] transition-all duration-200 ease-out origin-right",
+                  mobileMenuOpen ? "scale-x-0 opacity-0" : "scale-x-100 opacity-100",
+                )}
+              />
+              <span
+                className={cn(
+                  "block h-[2px] w-6 rounded-full transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] origin-center",
+                  mobileMenuOpen
+                    ? "-translate-y-[8px] -rotate-45 bg-[#8FC0AF]"
+                    : "bg-white",
+                )}
+              />
             </span>
           </button>
         </div>
       </nav>
 
       {/* ========================================================= */}
-      {/* MÓVIL: Menú desplegable interactivo con desenfoque de fondo */}
+      {/* MÓVIL: Menú desplegable pegado al navbar, alineado a la derecha */}
       {/* ========================================================= */}
+      {mobileMenuOpen && (
+        <div
+          aria-hidden="true"
+          onClick={() => setMobileMenuOpen(false)}
+          className="md:hidden fixed inset-0 top-16 -z-10 bg-black/25 backdrop-blur-[1px]"
+        />
+      )}
+
       <div
         inert={!mobileMenuOpen}
-        className={`md:hidden grid transition-[grid-template-rows,opacity,visibility] duration-300 ease-out bg-[#0A0C0E]/95 backdrop-blur-2xl shadow-2xl ${
-          mobileMenuOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 invisible"
-        }`}
+        className={cn(
+          "md:hidden absolute right-0 top-full grid w-56 rounded-bl-2xl transition-[grid-template-rows,opacity,visibility] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] bg-[#0A0C0E]/95 backdrop-blur-2xl shadow-[0_20px_40px_-15px_rgba(0,0,0,0.75)]",
+          mobileMenuOpen ? "grid-rows-[1fr] opacity-100 visible" : "grid-rows-[0fr] opacity-0 invisible",
+        )}
       >
         <div className="overflow-hidden min-h-0">
-          <div className="px-6 py-6 flex flex-col gap-3">
-            {NAV_ITEMS.map((item) => {
-              const isActive = isHome
-                ? activeSection === item.id
-                : isProjects && item.id === "portafolio";
+          <div className="px-8 sm:px-10 pt-2 pb-6 flex flex-col items-end">
+            <div className="flex flex-col items-end gap-1">
+              {NAV_ITEMS.map((item) => {
+                const isActive = isHome
+                  ? activeSection === item.id
+                  : isProjects && item.id === "portafolio";
 
-              const linkClasses = cn(
-                "w-full px-4 py-3 rounded-xl text-base font-medium transition-all flex items-center justify-between",
-                isActive
-                  ? "bg-[#548D7B]/15 text-white font-semibold border border-[#548D7B]/30"
-                  : "text-slate-300 hover:text-white hover:bg-white/5",
-              );
+                const linkClasses = cn(
+                  "py-2 text-[15px] tracking-tight flex items-center justify-end gap-2.5 transition-colors duration-200",
+                  isActive
+                    ? "text-white font-semibold"
+                    : "text-slate-400 hover:text-white font-normal",
+                );
 
-              return item.id === "portafolio" && isProjects ? (
-                <Link
-                  key={item.id}
-                  to="/proyectos"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={linkClasses}
-                >
-                  <span>{item.label}</span>
-                  <span className="material-symbols-outlined text-sm text-[#76A897]">
-                    arrow_forward
-                  </span>
-                </Link>
-              ) : (
-                <SectionLink
-                  key={item.id}
-                  to={item.id}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={linkClasses}
-                >
-                  <span>{item.label}</span>
-                  <span className="material-symbols-outlined text-sm text-[#76A897]">
-                    arrow_forward
-                  </span>
-                </SectionLink>
-              );
-            })}
+                const content = (
+                  <>
+                    {isActive && (
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#8FC0AF] shadow-[0_0_8px_#8FC0AF]" />
+                    )}
+                    <span>{item.label}</span>
+                  </>
+                );
 
-            {/* Botón CTA de Contacto en el menú móvil */}
-            <div className="pt-2 mt-2 border-t border-white/10">
-              <SectionLink
-                to="contacto"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full py-3.5 px-6 rounded-xl bg-[#3B705F] hover:bg-[#2F5A4C] text-white font-bold text-center text-sm tracking-wide shadow-[0_4px_20px_rgba(73,137,116,0.3)] flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
-              >
-                <span>Contacto</span>
-                <span className="material-symbols-outlined text-lg">arrow_forward</span>
-              </SectionLink>
+                return item.id === "portafolio" && isProjects ? (
+                  <Link
+                    key={item.id}
+                    to="/proyectos"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={linkClasses}
+                  >
+                    {content}
+                  </Link>
+                ) : (
+                  <SectionLink
+                    key={item.id}
+                    to={item.id}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={linkClasses}
+                  >
+                    {content}
+                  </SectionLink>
+                );
+              })}
             </div>
+
+            <div className="w-full h-px bg-white/10 my-3.5" />
+
+            <SectionLink
+              to="contacto"
+              onClick={() => setMobileMenuOpen(false)}
+              className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#3B705F] to-[#548D7B] hover:from-[#498974] hover:to-[#639F8B] text-white text-sm font-semibold tracking-wide ring-1 ring-inset ring-white/15 shadow-[0_8px_24px_-6px_rgba(84,141,123,0.6)] transition-all duration-200 active:scale-[0.97]"
+            >
+              <span>Contacto</span>
+              <span className="material-symbols-outlined text-base transition-transform duration-200 group-hover:translate-x-0.5">
+                arrow_forward
+              </span>
+            </SectionLink>
           </div>
         </div>
       </div>
