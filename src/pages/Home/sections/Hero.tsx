@@ -10,18 +10,18 @@ export function Hero() {
         <div className="hero-enter flex justify-center mb-10">
           <HeroLogo />
         </div>
-        <h1 className="hero-enter [animation-delay:60ms] font-display text-3xl md:text-5xl font-extrabold mb-6 leading-tight max-w-4xl mx-auto text-white">
+        <h1 className="hero-enter [--enter-delay:60ms] font-display text-3xl md:text-5xl font-extrabold mb-6 leading-tight max-w-4xl mx-auto text-white">
           VEXA: <span className="text-[#76A897]">Innovación</span>
           <br />
           en Software a tu Medida
         </h1>
-        <p className="hero-enter [animation-delay:120ms] text-slate-400 text-lg md:text-xl max-w-2xl mx-auto mb-12 leading-relaxed">
+        <p className="hero-enter [--enter-delay:120ms] text-slate-400 text-lg md:text-xl max-w-2xl mx-auto mb-12 leading-relaxed">
           Especialistas en el desarrollo de experiencias web premium, aplicaciones móviles de alto
           rendimiento y sistemas robustos de gestión de inventarios para impulsar tu crecimiento.
         </p>
         <div
           id="hero-actions"
-          className="hero-enter [animation-delay:180ms] flex flex-col sm:flex-row items-center justify-center gap-4"
+          className="hero-enter [--enter-delay:180ms] flex flex-col sm:flex-row items-center justify-center gap-4"
         >
           <a
             className="w-full sm:w-auto px-8 py-4 bg-[#3B705F] hover:bg-[#2F5A4C] text-white font-bold rounded-xl border border-transparent"

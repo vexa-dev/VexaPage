@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, type CSSProperties } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { HOME_SECTION_IDS, NAV_ITEMS } from "@/data/navigation";
 import { useHeaderScroll } from "@/hooks/useHeaderScroll";
@@ -52,7 +52,7 @@ export function Header() {
         {/* ========================================================= */}
         {/* 1. LOGO VEXA A LA IZQUIERDA (Más hacia el extremo izquierdo) */}
         {/* ========================================================= */}
-        <div className="flex items-center gap-3 justify-self-start">
+        <div className="intro-brand flex items-center gap-3 justify-self-start">
           <div className="relative w-10 h-10 flex-shrink-0 flex items-center justify-center">
             <img
               src="/img/vexa-fondo-negro.svg"
@@ -63,14 +63,18 @@ export function Header() {
             />
           </div>
           <span className="font-display font-extrabold text-2xl tracking-tight text-white transition-colors">
-            VEXA
+            {["V", "E", "X", "A"].map((letter, i) => (
+              <span key={letter} className="intro-letter" style={{ "--i": i } as CSSProperties}>
+                {letter}
+              </span>
+            ))}
           </span>
         </div>
 
         {/* ========================================================= */}
         {/* 2. ENLACES DEL NAVBAR CENTRADOS EXACTAMENTE EN EL MEDIO */}
         {/* ========================================================= */}
-        <div className="hidden md:flex items-center justify-center justify-self-center">
+        <div className="intro-late hidden md:flex items-center justify-center justify-self-center">
           <SpotlightNavbar
             items={NAV_ITEMS}
             activeId={isHome ? activeSection : isProjects ? "portafolio" : ""}
@@ -99,7 +103,7 @@ export function Header() {
         {/* ========================================================= */}
         {/* 3. BOTÓN CONTACTO A LA DERECHA (Proporcional al logo) */}
         {/* ========================================================= */}
-        <div className="hidden md:flex items-center justify-end justify-self-end">
+        <div className="intro-late hidden md:flex items-center justify-end justify-self-end">
           <SectionLink
             to="contacto"
             className={cn(
@@ -116,7 +120,7 @@ export function Header() {
         {/* ========================================================= */}
         {/* MÓVIL: Botón hamburguesa alineado a la derecha */}
         {/* ========================================================= */}
-        <div className="flex md:hidden items-center gap-3">
+        <div className="intro-late flex md:hidden items-center gap-3">
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}

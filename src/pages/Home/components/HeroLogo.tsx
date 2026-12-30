@@ -17,11 +17,11 @@ export function HeroLogo() {
     let timeout: number | undefined;
     const start = () => setAnimate(true);
     const schedule = () => {
-      // Deja terminar la entrada antes de preparar WebGL
+      // Deja terminar la intro antes de preparar WebGL
       timeout = window.setTimeout(() => {
         if ("requestIdleCallback" in window) idle = requestIdleCallback(start, { timeout: 2000 });
         else start();
-      }, 700);
+      }, 1500);
     };
 
     if (document.readyState === "complete") schedule();

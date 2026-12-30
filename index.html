@@ -13,6 +13,28 @@
       type="font/woff2"
       crossorigin
     />
+    <!-- Intro: el logo nace en el centro y vuela al menú (estilos .intro en index.css).
+         Solo al cargar la portada; va aquí para decidirlo antes del primer pintado. -->
+    <script>
+      if (
+        location.pathname === "/" &&
+        !location.hash &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        (function (html) {
+          function end() {
+            html.classList.remove("intro");
+          }
+          html.classList.add("intro");
+          addEventListener("animationend", function (e) {
+            if (e.target.id === "hero-actions") end();
+          });
+          addEventListener("scroll", function () {
+            if (scrollY > 100) end();
+          });
+        })(document.documentElement);
+      }
+    </script>
     <!-- Google Analytics: se descarga cuando la página ya cargó, para no frenar la entrada -->
     <script>
       window.dataLayer = window.dataLayer || [];
