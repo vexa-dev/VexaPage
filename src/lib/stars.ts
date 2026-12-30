@@ -57,7 +57,8 @@ vec2 sweep(vec2 home,float random,float weight){
     vec2 side=away/max(length(away),1.);
     vec2 curl=vec2(-path.y,path.x)*(random-.5);
     speed+=(path*(.35+random*.75)+side*moved*.6+curl*.9)*near*weight*u_force;
-    speed*=min(1.,1100./max(length(speed),1.));
+    // Tope: por mucho que se insista, solo se apartan unos 40 px
+    speed*=min(1.,mix(170.,300.,random)/max(length(speed),1.));
   }
   float pull=mix(1.7,3.4,fract(random*7.3));
   speed-=(offset*pull*pull+speed*pull*1.5)*u_delta;

@@ -95,7 +95,7 @@ export default function StarBackdrop() {
         fade: uniform("u_fade"),
       };
       gl.uniform1f(uniform("u_radius"), 95);
-      gl.uniform1f(uniform("u_force"), 3.2);
+      gl.uniform1f(uniform("u_force"), 1.7);
 
       const isStatic = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const pointer = trackPointer(canvas);

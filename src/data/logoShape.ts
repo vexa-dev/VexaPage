@@ -10,6 +10,9 @@ export interface LogoStroke {
   right: number[];
 }
 
+/** Alturas en las que está medido cada trazo */
+export const LOGO_STEPS = 48;
+
 export const LOGO_STROKES: LogoStroke[] = [
   {
     top: -0.383,
