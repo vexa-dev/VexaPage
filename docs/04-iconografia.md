@@ -26,7 +26,7 @@ El sitio combina tres fuentes de iconos.
 | Contexto                                   | Iconos                                                                                                               |
 | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
 | Navegación y acciones                      | `menu`, `arrow_back`, `expand_more`, `send`, `sync` (cargando), `check_circle`, `link`, `menu_book`                  |
-| Quiénes somos                              | `verified`, `speed`, `support_agent`                                                                                 |
+| Quiénes somos                              | `check`                                                                                                              |
 | Servicios                                  | `lightbulb`, `web`, `smartphone`, `inventory`, `groups`, `search`, `trending_up`, `sell`, `person`                   |
 | Portafolio                                 | `lightbulb`, `task_alt`, `shopping_bag`, `directions_car`, `menu_book`, `icecream`, `restaurant`                     |
 | Proyectos (característica, reto, solución) | `warning`, `auto_awesome`, `query_stats`, `security`, `monitoring`, `receipt_long`, `database`, `devices`, `tune`, … |

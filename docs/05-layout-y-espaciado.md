@@ -38,7 +38,7 @@ Alternancia de fondos en la home: `bg-background-dark` → `bg-accent/30` → �
 
 | Sección                     | Grilla                                                                    |
 | --------------------------- | ------------------------------------------------------------------------- |
-| Quiénes somos               | `grid lg:grid-cols-2 gap-16 items-center`                                 |
+| Quiénes somos               | `grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-x-12 xl:gap-x-20`    |
 | Equipo                      | `grid sm:grid-cols-2 lg:grid-cols-4 gap-8`                                |
 | Contacto                    | `grid lg:grid-cols-2 gap-16 items-start`                                  |
 | Footer                      | `grid md:grid-cols-4 gap-12`                                              |
