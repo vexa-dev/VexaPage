@@ -1,6 +1,23 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ComponentType,
+} from "react";
+import type { StarLogoProps } from "@/components/animations/StarLogo";
 
-const StarLogo = lazy(() => import("@/components/animations/StarLogo"));
+/** Ocupa el lugar de la V animada si su archivo no se puede descargar */
+function MissingStarLogo({ onUnavailable }: StarLogoProps) {
+  useEffect(onUnavailable, [onUnavailable]);
+  return null;
+}
+
+const StarLogo = lazy<ComponentType<StarLogoProps>>(() =>
+  import("@/components/animations/StarLogo").catch(() => ({ default: MissingStarLogo })),
+);
 
 export function Hero() {
   const slotRef = useRef<HTMLDivElement>(null);
@@ -33,7 +50,11 @@ export function Hero() {
         >
           {/* Sin animación (movimiento reducido o sin WebGL) */}
           {mode === "still" && (
-            <img src="/img/vexa-estrellas.webp" alt="" className="h-full w-full object-contain" />
+            <img
+              src="/img/vexa-estrellas.webp"
+              alt=""
+              className="h-full w-full scale-[1.16] object-contain relative -z-10"
+            />
           )}
         </div>
         <h1 className="hero-enter [--enter-delay:60ms] font-display text-3xl md:text-5xl font-extrabold mb-6 leading-tight max-w-4xl mx-auto text-white">

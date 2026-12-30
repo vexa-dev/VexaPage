@@ -246,7 +246,7 @@ export function CinematicSlider({
           onClick={handleNext}
           type="button"
           aria-label="Siguiente proyecto"
-          className="w-12 h-12 md:w-14 md:h-14 rounded-full glass bg-[#111518]/80 hover:bg-[#161B20] border border-white/15 hover:border-[#548D7B]/50 text-white hover:text-[#8BB8A8] flex items-center justify-center backdrop-blur-md transition-all hover:scale-110 active:scale-95 cursor-pointer shadow-2xl group"
+          className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-[#111518]/90 hover:bg-[#161B20] border border-white/15 hover:border-[#548D7B]/50 text-white hover:text-[#8BB8A8] flex items-center justify-center transition-all hover:scale-110 active:scale-95 cursor-pointer shadow-2xl group"
         >
           <span className="material-symbols-outlined text-xl md:text-2xl transition-transform group-hover:translate-x-0.5">
             arrow_forward

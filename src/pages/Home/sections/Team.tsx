@@ -71,7 +71,7 @@ export function Team() {
 
   return (
     <section
-      className="py-24 relative isolate overflow-hidden bg-[#0A0C0E] transition-colors duration-500"
+      className="py-24 relative isolate overflow-hidden transition-colors duration-500"
       id="equipo"
     >
       <div className="max-w-7xl mx-auto px-6 relative z-20">

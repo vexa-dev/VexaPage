@@ -26,7 +26,7 @@ const GALLERY_ITEMS: AccordionGalleryItem[] = FEATURED_PROJECTS.map((project) =>
 export function Portfolio() {
   return (
     <section
-      className="relative isolate w-full overflow-hidden bg-[#0A0C0E] px-3 sm:px-6 lg:px-10 py-16 lg:py-24"
+      className="relative isolate w-full overflow-hidden px-3 sm:px-6 lg:px-10 py-16 lg:py-24"
       id="portafolio"
     >
       <div className="text-center max-w-7xl mx-auto px-3 sm:px-6 mb-10 lg:mb-12">

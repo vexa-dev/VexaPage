@@ -85,6 +85,7 @@ Todas las páginas comparten [`Layout`](../src/components/layout/Layout.tsx): he
 - **Portada:** su HTML se genera en el build ([`scripts/prerender.mjs`](../scripts/prerender.mjs)), se ve antes de que llegue el JavaScript y React la activa con `hydrateRoot`. Por eso sus componentes no pueden leer `window` ni `document` al renderizar, solo dentro de `useEffect`.
 - **`/proyectos`, `/politicas`, 404 y el Libro de Reclamaciones:** se descargan al abrirlos.
 - **Carrusel del equipo y V de estrellas:** se descargan aparte, sin frenar el texto de la portada.
+- **Fondo de estrellas:** se carga con el primer scroll o a los 3,5 s, cuando la entrada ya terminó.
 
 ## Hooks
 

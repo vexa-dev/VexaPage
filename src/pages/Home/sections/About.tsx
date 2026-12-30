@@ -68,7 +68,7 @@ export function About() {
   return (
     <section
       ref={sectionRef}
-      className="relative isolate overflow-hidden py-20 lg:py-28 bg-[#0A0C0E]"
+      className="relative isolate overflow-hidden py-20 lg:py-28"
       id="quienes-somos"
     >
       <div className="max-w-7xl mx-auto px-6 w-full">

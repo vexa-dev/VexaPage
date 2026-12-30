@@ -206,7 +206,7 @@ export const AccordionGallery = ({
             {/* VISTA COLAPSADA: Barra limpia con Icono + Título + Flecha */}
             {/* ======================================================== */}
             {!isActive && (
-              <div className="absolute inset-0 z-[3] flex items-center justify-between px-4 sm:px-5 bg-black/65 backdrop-blur-[2px] transition-all duration-300 pointer-events-none group-hover:bg-black/50">
+              <div className="absolute inset-0 z-[3] flex items-center justify-between px-4 sm:px-5 bg-black/70 transition-all duration-300 pointer-events-none group-hover:bg-black/50">
                 <div className="flex items-center gap-3 min-w-0">
                   {item.icon && (
                     <span className="material-symbols-outlined text-xl sm:text-2xl text-[#76A897] flex-shrink-0">

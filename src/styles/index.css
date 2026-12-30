@@ -126,7 +126,10 @@ button {
 }
 
 .dark .header-scrolled {
-  background: rgba(10, 12, 14, 0.88);
+  /* Sin desenfoque: con estrellas en movimiento detrás, se recalcularía en cada fotograma */
+  background: rgba(10, 12, 14, 0.95);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
 }
 
@@ -437,12 +440,10 @@ textarea:focus {
   0% {
     opacity: 0;
     transform: translateY(35px);
-    filter: blur(8px);
   }
   100% {
     opacity: 1;
     transform: translateY(0);
-    filter: blur(0);
   }
 }
 

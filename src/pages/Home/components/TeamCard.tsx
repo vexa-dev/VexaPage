@@ -15,8 +15,8 @@ export function TeamCard({
       }`}
     >
       {/* Resplandores ambientales de fondo (Verde Corporativo + Azul Petróleo) */}
-      <div className="absolute -top-24 -left-24 w-80 h-80 bg-[#498974]/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-24 -right-24 w-80 h-80 bg-[#4A788A]/[0.08] rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -top-40 -left-40 w-[28rem] h-[28rem] bg-[radial-gradient(closest-side,rgb(73_137_116/0.12),transparent)] pointer-events-none" />
+      <div className="absolute -bottom-40 -right-40 w-[28rem] h-[28rem] bg-[radial-gradient(closest-side,rgb(74_120_138/0.1),transparent)] pointer-events-none" />
 
       {/* Columna Izquierda: Badge, Titular, Cita y Firma (Visible SOLO en Desktop/Laptop: lg:flex) */}
       <div className="hidden lg:flex flex-1 flex-col justify-between pr-0 lg:pr-4 relative z-10">

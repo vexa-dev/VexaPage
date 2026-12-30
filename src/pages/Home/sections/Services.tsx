@@ -233,7 +233,7 @@ export function Services() {
   }, []);
 
   return (
-    <section id="servicios" className="relative py-20 lg:py-28 bg-[#0A0C0E]">
+    <section id="servicios" className="relative py-20 lg:py-28">
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-16 lg:mb-20">
           <h2 className="font-display text-4xl md:text-5xl font-bold mb-6 text-white leading-tight">
