@@ -14,7 +14,9 @@ import {
  * La V de VEXA dibujada con estrellas. Al entrar están repartidas por la pantalla: las de cada
  * lado se reúnen en una nube que gira y se convierte en su trazo. Luego la V nunca se detiene:
  * los trazos giran despacio sobre su eje mientras sus estrellas bajan hacia el vértice. Al pasar el puntero, se apartan y vuelven.
- * Todo el movimiento se calcula en la GPU: JavaScript solo envía el tiempo, el giro y el puntero.
+ * Es un único lienzo fijo detrás de toda la página: al bajar, la V explota y sus estrellas se
+ * quedan como fondo del resto de secciones, cada vez más escasas para no estorbar al texto.
+ * El movimiento se calcula en la GPU: JavaScript solo envía el tiempo, el giro, el scroll y el puntero.
  */
 
 const vertexShader = `#version 300 es
@@ -28,7 +30,9 @@ in float a_size;    // en px (más de 20 = resplandor)
 uniform vec4 u_edges[${LOGO_STEPS}]; // borde izquierdo y derecho de cada trazo, de arriba abajo
 uniform vec4 u_ends;      // altura a la que empieza y acaba cada trazo
 uniform vec2 u_size, u_center, u_turn;
-uniform float u_unit, u_dpr, u_time, u_gather, u_fade, u_logo;
+uniform vec2 u_keep;      // parte de las estrellas del cielo y de la V que sobreviven a la explosión
+uniform float u_scroll, u_floor; // scroll y altura a la que empieza Contacto
+uniform float u_unit, u_dpr, u_time, u_gather, u_fade, u_logo, u_burst;
 out vec3 v_color;
 out float v_big;
 out float v_glow;
@@ -43,6 +47,15 @@ vec2 edges(float along){
   return a_path.w<.5?e.xy:e.zw;
 }
 
+/** Lugar en el cielo: a la deriva y con profundidad al hacer scroll. Lo que sale vuelve a entrar */
+vec2 sky(vec2 place){
+  float near=a_field.z+.5;
+  vec2 area=u_size+60.;
+  vec2 drift=vec2(.8+near*1.2,-.5-near*.8)*u_time;
+  drift.y-=u_scroll*mix(.03,.14,near);
+  return fract(place+drift/area)*area-30.;
+}
+
 void main(){
   v_big=smoothstep(2.,3.6,a_size);
   v_glow=step(20.,a_size);
@@ -51,15 +64,11 @@ void main(){
   float inLogo=step(-.5,a_path.w);
 
   if(inLogo<.5){
-    vec2 drift=vec2(cos(u_time*(.12+a_random.x*.2)+a_random.y*40.),sin(u_time*(.14+a_random.y*.2)+a_random.x*40.));
-    p=vec3(a_field.xy*u_size*1.15+drift*7.+u_size*.5-u_center,a_field.z*u_unit*1.6);
-    p.xz=rot(u_turn.x*.12)*p.xz;
-    p.yz=rot(u_turn.y*.12)*p.yz;
+    p=vec3(sky(a_field.xy+.5)-u_center,0.);
     light=1.;
   }else{
     // Bajan hacia el vértice y, al llegar, vuelven a entrar por arriba
-    float s=fract(a_path.x+u_time*a_speed.x);
-    float along=s;
+    float along=fract(a_path.x+u_time*a_speed.x);
     float angle=a_path.y+u_time*a_speed.y;
 
     // Entrada: cada estrella sale a su ritmo, primero a la nube de su trazo y luego a su sitio
@@ -80,8 +89,7 @@ void main(){
 
     // Al principio, repartidas por la mitad de la pantalla que le toca a su trazo
     float side=a_path.w*2.-1.;
-    vec3 field=vec3(side*abs(a_field.x),a_field.yz)*vec3(u_size*1.15,u_unit*1.6);
-    field.xy+=u_size*.5-u_center;
+    vec3 field=vec3(sky(vec2(.5+side*abs(a_field.x),a_field.y+.5))-u_center,0.);
     vec2 e2=edges(.5);
     vec3 heart=vec3((e2.x+e2.y)*.5,(ends.x+ends.y)*.5,0.);
     vec3 cloud=(place-heart)*.6+vec3(a_random.zw*vec2(.2,.3),a_field.z*.5);
@@ -93,14 +101,24 @@ void main(){
     p.xz=rot(u_turn.x*mix(.12,1.,toCloud))*p.xz;
     p.yz=rot(u_turn.y*mix(.12,1.,toCloud))*p.yz;
 
+    // Al bajar con el scroll, explota: cada estrella sale despedida y acaba repartida por el cielo
+    if(u_burst>0.){
+      float push=1.-pow(1.-u_burst,2.);
+      vec2 away=place.xy-vec2(.06,.05);
+      away=away/(length(away)+.12)+a_random.zw*.6;
+      p=mix(p,field,push*push*(3.-2.*push));
+      p.xy+=away*(.4+a_random.x*1.3)*push*(1.-push)*2.2*u_unit;
+      // Algunas pasan cerca de la cámara
+      p.z+=a_random.x*a_random.x*push*(1.-push)*1600.;
+    }
+
     // Donde el trazo se estrecha se juntan: brillan menos para no fundirse en una mancha
     float room=mix(.4,1.,smoothstep(.01,.08,girth));
     // Las de detrás brillan menos: así se nota el giro
     float facing=a_speed.y==0.?1.:mix(.16,1.25,smoothstep(-.7,.8,sin(angle)));
-    float passing=a_speed.x>0.?smoothstep(0.,.03,s)*(1.-smoothstep(.965,1.,s)):1.;
-    float sky=mix(.55,.9,toCloud)*mix(1.-smoothstep(.72,1.,(u_center.y+p.y)/u_size.y),1.,toPlace);
-    light=mix(sky,facing*passing*room*mix(1.1,1.25,along),toPlace)*u_logo;
-    if(v_glow>.5)light=toPlace*toPlace*mix(.8,1.4,along)*u_logo;
+    float passing=a_speed.x>0.?smoothstep(0.,.03,along)*(1.-smoothstep(.965,1.,along)):1.;
+    light=mix(mix(.55,.9,toCloud),facing*passing*room*mix(1.1,1.25,along),toPlace)*u_logo;
+    if(v_glow>.5)light=toPlace*toPlace*mix(.8,1.4,along)*u_logo*pow(1.-u_burst,3.);
   }
 
   float depth=1400./(1400.-p.z);
@@ -114,15 +132,21 @@ void main(){
   gl_PointSize=mix(sprite,a_size*scale,v_glow)*u_dpr;
 
   float twinkle=.78+.22*sin(u_time*(.4+a_random.x*.9)+a_random.y*6.283);
-  // Detrás del menú, del texto y al final de la portada, las estrellas del fondo se atenúan
-  float below=1.-smoothstep(.72,1.,px.y/u_size.y);
-  below*=mix(.3,1.,smoothstep(50.,95.,px.y));
+  // Detrás del menú y del texto de la portada, el cielo se atenúa
+  float quiet=mix(.3,1.,smoothstep(50.,95.,px.y));
   vec2 text=(px-u_center-vec2(0.,u_unit*.5+150.))/vec2(min(u_size.x*.5,360.),190.);
-  below*=mix(.3,1.,smoothstep(.75,1.25,length(text)));
-  v_color=a_color*mix(twinkle,1.,v_glow)*u_fade*light*mix(below,1.,inLogo);
+  quiet*=mix(.3,1.,smoothstep(.75,1.25,length(text)));
+  // Con la explosión la mayoría se apaga en pleno vuelo, cada una a su tiempo. Las pocas que
+  // quedan son el fondo del resto de la página, salvo sobre la imagen de Contacto
+  float gone=smoothstep(0.,.35,u_burst-.12-a_random.x*.5);
+  float stays=step(fract(a_random.y*13.7+a_random.x*3.1),mix(u_keep.x,u_keep.y,inLogo));
+  light*=mix(1.,stays,gone)*(1.-smoothstep(u_floor-140.,u_floor,px.y));
+  v_color=a_color*mix(twinkle,1.,v_glow)*u_fade*light*mix(quiet,1.,inLogo*(1.-u_burst));
 }`;
 
 const GATHER_SECONDS = 3.2;
+/** Parte de la pantalla que hay que bajar para que la V termine de explotar */
+const BURST_SCROLL = 0.5;
 /** Al repetir la animación, lo que tarda en apagarse la V */
 const LEAVE_SECONDS = 0.45;
 /** Atributos de cada estrella, en el orden en que se guardan */
@@ -137,9 +161,9 @@ const LAYOUT = [
 const FLOATS = 17;
 /** Cuántas de las estrellas del logo son resplandor */
 const GLOWS = 60;
-/** Bajan un trazo entero en algo más de un minuto y dan una vuelta a su eje en unos 50 s */
+/** Bajan un trazo entero en algo más de un minuto y dan una vuelta a su eje en unos 26 s */
 const FLOW_SPEED = 1 / 65;
-const SPIN_SPEED = 0.12;
+const SPIN_SPEED = 0.24;
 
 /**
  * Cuántas estrellas hay en cada punto del remolino (0..1): dos brazos en espiral con hilos finos
@@ -292,6 +316,9 @@ export default function StarLogo({ slotRef, onUnavailable }: StarLogoProps) {
         gather: uniform("u_gather"),
         fade: uniform("u_fade"),
         logo: uniform("u_logo"),
+        burst: uniform("u_burst"),
+        scroll: uniform("u_scroll"),
+        floor: uniform("u_floor"),
         radius: uniform("u_radius"),
       };
       const [left, right] = LOGO_STROKES;
@@ -300,6 +327,7 @@ export default function StarLogo({ slotRef, onUnavailable }: StarLogoProps) {
         uniform("u_edges"),
         left.left.flatMap((x, i) => [x, left.right[i], right.left[i], right.right[i]]),
       );
+      gl.uniform2f(uniform("u_keep"), 0.2, small ? 0.03 : 0.06);
       // Cuánto empuja el puntero
       gl.uniform1f(uniform("u_force"), 1.7);
 
@@ -312,11 +340,6 @@ export default function StarLogo({ slotRef, onUnavailable }: StarLogoProps) {
         canvas.height = Math.round(box.height * dpr);
         gl.viewport(0, 0, canvas.width, canvas.height);
         gl.uniform2f(u.size, box.width, box.height);
-        gl.uniform2f(
-          u.center,
-          place.left - box.left + place.width / 2,
-          place.top - box.top + place.height / 2,
-        );
         // La V cabe entera aunque el hueco sea más estrecho que alto (móvil)
         const unit = Math.min(place.height, (place.width * 530) / 650);
         gl.uniform1f(u.unit, unit);
@@ -330,6 +353,7 @@ export default function StarLogo({ slotRef, onUnavailable }: StarLogoProps) {
       const drag = { active: false, moved: 0, x: 0, y: 0, turnX: 0, turnY: 0 };
       let gatherAt = 0;
       let isReplay = false;
+      let burst = 0;
       let now = 0;
 
       const onMove = (e: PointerEvent) => {
@@ -376,14 +400,26 @@ export default function StarLogo({ slotRef, onUnavailable }: StarLogoProps) {
       let frame = 0;
       let last = 0;
       let slow = 0;
+      let lastScroll = -1;
+      const contact = document.getElementById("contacto");
       const render = (time: number) => {
+        frame = requestAnimationFrame(render);
+        const scroll = window.scrollY;
+        const floor = contact?.getBoundingClientRect().top ?? Infinity;
+        // Contacto y el pie lo tapan todo
+        if (floor <= 0) return;
+        // Lejos de la V y sin mover la página, basta con la mitad de fotogramas
+        const isResting = burst > 0.99 && scroll === lastScroll;
+        if (isResting && time - last < 30) return;
+        lastScroll = scroll;
+
         const delta = last ? time - last : 16;
         last = time;
         const step = Math.min(delta, 40) / 1000;
         now += step;
 
         // Si el equipo no llega a unos 40 fps, baja la resolución una vez
-        slow = delta > 26 && delta < 200 ? slow + 1 : Math.max(0, slow - 1);
+        slow = !isResting && delta > 26 && delta < 200 ? slow + 1 : Math.max(0, slow - 1);
         if (slow > 25 && maxDpr > 1) {
           maxDpr = 1;
           resize();
@@ -393,9 +429,19 @@ export default function StarLogo({ slotRef, onUnavailable }: StarLogoProps) {
           drag.turnX *= 0.965;
           drag.turnY *= 0.965;
         }
-        const sway = Math.sin(now * 0.22) * 0.24;
+        const sway = Math.sin(now * 0.26) * 0.34;
         turn.x += (aim.x + drag.turnX + sway - turn.x) * 0.09;
         turn.y += (aim.y + drag.turnY + Math.sin(now * 0.17) * 0.07 - turn.y) * 0.09;
+
+        // Sigue al scroll con un poco de inercia; al subir, las estrellas vuelven a la V
+        const scrolled = (scroll - 12) / (window.innerHeight * BURST_SCROLL);
+        burst += (Math.max(0, Math.min(1, scrolled)) - burst) * (1 - Math.exp(-step * 9));
+        if (burst < 0.001) burst = 0;
+        gl.uniform1f(u.burst, burst);
+        gl.uniform1f(u.scroll, scroll);
+        gl.uniform1f(u.floor, Math.min(floor, 1e5));
+        const place = slot.getBoundingClientRect();
+        gl.uniform2f(u.center, place.left + place.width / 2, place.top + place.height / 2);
 
         gl.uniform2f(u.turn, turn.x, turn.y);
         gl.uniform1f(u.time, now);
@@ -408,7 +454,6 @@ export default function StarLogo({ slotRef, onUnavailable }: StarLogoProps) {
         gl.uniform1f(u.logo, isLeaving ? (gatherAt - now) / LEAVE_SECONDS : back);
         gl.uniform1f(u.fade, Math.min(1, now / 0.6));
         renderer.draw(total, step, pointer.take());
-        frame = requestAnimationFrame(render);
       };
       const stop = () => {
         cancelAnimationFrame(frame);
@@ -421,14 +466,8 @@ export default function StarLogo({ slotRef, onUnavailable }: StarLogoProps) {
       const resizeObserver = new ResizeObserver(resize);
       resizeObserver.observe(canvas);
       resizeObserver.observe(slot);
-      // Fuera de pantalla no se dibuja
-      const visibility = new IntersectionObserver(([entry]) => {
-        stop();
-        if (!entry.isIntersecting) return;
-        last = 0;
-        frame = requestAnimationFrame(render);
-      });
-      visibility.observe(canvas);
+      resize();
+      frame = requestAnimationFrame(render);
 
       const onLost = () => {
         stop();
@@ -439,7 +478,6 @@ export default function StarLogo({ slotRef, onUnavailable }: StarLogoProps) {
       cleanups.push(() => {
         stop();
         resizeObserver.disconnect();
-        visibility.disconnect();
         canvas.removeEventListener("webglcontextlost", onLost);
       });
     };
@@ -451,5 +489,11 @@ export default function StarLogo({ slotRef, onUnavailable }: StarLogoProps) {
     };
   }, [slotRef, onUnavailable]);
 
-  return <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full" />;
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-lvh w-full"
+    />
+  );
 }

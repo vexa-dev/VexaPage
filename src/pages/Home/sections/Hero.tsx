@@ -34,7 +34,7 @@ export function Hero() {
       className="relative min-h-screen flex flex-col justify-center pt-20 pb-16 lg:pt-24 lg:pb-20 overflow-hidden"
       id="inicio"
     >
-      {/* Estrellas que forman la V: ocupan toda la portada, detrás del texto */}
+      {/* Estrellas que forman la V y el cielo de toda la página: lienzo fijo, detrás de todo */}
       {mode === "stars" && (
         <Suspense fallback={null}>
           <StarLogo slotRef={slotRef} onUnavailable={showStill} />

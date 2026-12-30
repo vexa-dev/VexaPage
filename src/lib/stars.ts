@@ -1,6 +1,6 @@
 /**
- * Piezas comunes de los dos campos de estrellas: la V de la portada (StarLogo.tsx)
- * y el fondo del resto de la página (StarBackdrop.tsx).
+ * Piezas comunes de los dos cielos de la página: el animado, que forma la V (StarLogo.tsx),
+ * y el quieto, para movimiento reducido (StarBackdrop.tsx).
  */
 
 export const BACKGROUND = [10 / 255, 12 / 255, 14 / 255] as const;

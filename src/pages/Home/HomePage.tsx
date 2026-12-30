@@ -18,21 +18,13 @@ export function HomePage() {
   useDocumentTitle(SITE.titles.home);
   useScrollTriggerRefresh();
 
-  // El fondo de estrellas no se ve desde la portada: espera a que termine la entrada
-  const [showStars, setShowStars] = useState(false);
-  useEffect(() => {
-    const show = () => setShowStars(true);
-    const timer = setTimeout(show, 3500);
-    window.addEventListener("scroll", show, { once: true, passive: true });
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener("scroll", show);
-    };
-  }, []);
+  // Con movimiento reducido no hay V animada: el cielo es una imagen quieta
+  const [isStill, setIsStill] = useState(false);
+  useEffect(() => setIsStill(window.matchMedia("(prefers-reduced-motion: reduce)").matches), []);
 
   return (
     <main>
-      {showStars && (
+      {isStill && (
         <Suspense fallback={null}>
           <StarBackdrop />
         </Suspense>
