@@ -4,22 +4,12 @@ El sitio combina tres fuentes de iconos.
 
 ## 1. Material Symbols Outlined (iconos de interfaz)
 
-> La fuente solo descarga los iconos en uso. Al agregar uno nuevo hay que añadir su nombre, en orden alfabético, a `icon_names` en [`index.html`](../index.html); si no, se verá el texto en lugar del icono.
+> La fuente solo contiene los iconos en uso. Al agregar uno nuevo hay que añadir su nombre a la lista de [`scripts/iconos.mjs`](../scripts/iconos.mjs) y ejecutar `npm run iconos`; si no, se verá el texto en lugar del icono.
 
-- Cargados desde Google Fonts en [`index.html`](../index.html).
+- Servidos desde `public/fonts/iconos.woff2`.
 - Configuración global en [`src/styles/index.css`](../src/styles/index.css):
 
-  ```css
-  .material-symbols-outlined {
-    font-variation-settings:
-      "FILL" 0,
-      "wght" 400,
-      "GRAD" 0,
-      "opsz" 24;
-  }
-  ```
-
-  Es decir: **contorno (sin relleno), peso 400**.
+  **contorno (sin relleno), peso 400**.
 
 - Uso: se escribe el nombre del icono como texto.
 
@@ -44,7 +34,7 @@ El sitio combina tres fuentes de iconos.
 
 ## 2. Devicon (logos de tecnologías)
 
-- Hoja de estilos desde jsDelivr en [`index.html`](../index.html).
+- Hoja de estilos desde jsDelivr, cargada solo por [`ProjectsPage.tsx`](../src/pages/Projects/ProjectsPage.tsx).
 - Solo se usa en la página **/proyectos**, en el bloque "Stack Tecnológico".
 - Clase `tech-icon` (definida en `index.css`): el icono aparece **en blanco y semitransparente** y recupera su color original al pasar el cursor.
 

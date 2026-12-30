@@ -1,5 +1,5 @@
 import { useState, useEffect, useId, type FormEvent } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, MotionConfig } from "motion/react";
 import { SITE } from "@/data/site";
 import { useComplaintsModal } from "@/context/ComplaintsModalContext";
 
@@ -206,6 +206,7 @@ export function ComplaintsBookModal() {
   if (!isOpen) return null;
 
   return (
+    <MotionConfig reducedMotion="user">
     <AnimatePresence>
       <div className="fixed inset-0 z-[120] flex items-center justify-center p-3 sm:p-4 md:p-6 overflow-y-auto">
         {/* Backdrop con desenfoque de cristal prémium */}
@@ -883,5 +884,6 @@ export function ComplaintsBookModal() {
         </motion.div>
       </div>
     </AnimatePresence>
+    </MotionConfig>
   );
 }

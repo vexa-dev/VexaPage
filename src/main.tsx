@@ -1,5 +1,5 @@
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App";
 import "./styles/index.css";
 
@@ -9,8 +9,17 @@ document.addEventListener("contextmenu", block);
 document.addEventListener("dragstart", block);
 document.addEventListener("drop", block);
 
-createRoot(document.getElementById("root")!).render(
+const root = document.getElementById("root")!;
+const app = (
   <StrictMode>
     <App />
-  </StrictMode>,
+  </StrictMode>
 );
+
+// La portada llega ya renderizada en el HTML (scripts/prerender.mjs); el resto de rutas, vacío.
+if (root.hasChildNodes() && window.location.pathname === "/") {
+  hydrateRoot(root, app);
+} else {
+  root.replaceChildren();
+  createRoot(root).render(app);
+}

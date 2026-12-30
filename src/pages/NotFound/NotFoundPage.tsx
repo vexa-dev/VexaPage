@@ -1,5 +1,5 @@
 import { useNavigate, Link } from "react-router-dom";
-import { motion } from "motion/react";
+import { motion, MotionConfig } from "motion/react";
 import { SITE } from "@/data/site";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { AnimatedButton } from "@/components/animations/AnimatedButton";
@@ -9,6 +9,7 @@ export function NotFoundPage() {
   const navigate = useNavigate();
 
   return (
+    <MotionConfig reducedMotion="user">
     <main className="relative min-h-[90vh] flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8 pt-32 pb-24 overflow-hidden select-none bg-[#070A0E]">
       {/* 1. Resplandores ambientales de fondo (Cyber Emerald & Deep Cyan) */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] md:w-[900px] h-[450px] bg-primary/15 blur-[140px] rounded-full pointer-events-none -z-10" />
@@ -151,6 +152,7 @@ export function NotFoundPage() {
         </motion.div>
       </div>
     </main>
+    </MotionConfig>
   );
 }
 

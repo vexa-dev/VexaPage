@@ -8,7 +8,7 @@
 ```bash
 npm install      # instala dependencias
 npm run dev      # servidor local en http://localhost:5173
-npm run build    # verifica tipos (tsc) y genera dist/
+npm run build    # verifica tipos (tsc), genera dist/ y prerenderiza la portada
 npm run preview  # sirve dist/ en http://localhost:4173
 ```
 
@@ -44,7 +44,7 @@ GitHub Pages no sabe que `/proyectos` es una ruta de React. Para resolverlo, [`v
 
 ## Google Analytics
 
-- ID de medición: `G-2GKJSPYJXQ`, configurado en [`index.html`](../index.html) con `send_page_view: false`.
+- ID de medición: `G-2GKJSPYJXQ`, configurado en [`index.html`](../index.html) con `send_page_view: false`. El script se descarga 1,5 s después de cargar la página para no frenar la entrada.
 - El hook [`usePageView`](../src/hooks/usePageView.ts) envía un evento `page_view` en cada cambio de ruta (necesario en una SPA, donde no hay recargas).
 
 ## Formulario de contacto

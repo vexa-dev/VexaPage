@@ -20,14 +20,15 @@ function githubPagesSpaFallback(): Plugin {
   };
 }
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   base: "/",
-  plugins: [react(), githubPagesSpaFallback()],
+  plugins: [react(), !isSsrBuild && githubPagesSpaFallback()],
   resolve: {
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
   },
   build: {
-    outDir: "dist",
+    outDir: isSsrBuild ? "dist-ssr" : "dist",
+    copyPublicDir: !isSsrBuild,
     sourcemap: false,
   },
-});
+}));

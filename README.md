@@ -18,8 +18,8 @@ Landing page oficial de VEXA. Diseñada para presentar nuestros servicios, porta
 - **Build:** Vite
 - **Rutas:** React Router (`/`, `/proyectos`, `/politicas`)
 - **Estilos:** Tailwind CSS (v3) con plugins forms, typography y container-queries
-- **Tipografía & Iconos:** Google Fonts (Inter, Plus Jakarta Sans), Material Symbols, Devicon
-- **Animaciones:** Typed.js y transiciones nativas CSS
+- **Tipografía & Iconos:** Space Grotesk, Plus Jakarta Sans, Material Symbols (servidas desde `public/fonts`), Devicon
+- **Animaciones:** CSS, GSAP y WebGL (logo)
 
 ## ⚙️ Desarrollo Local
 

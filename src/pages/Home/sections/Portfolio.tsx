@@ -1,8 +1,11 @@
 import { Link } from "react-router-dom";
-import { motion } from "motion/react";
+import { Reveal } from "@/components/animations/Reveal";
 import { FEATURED_PROJECTS } from "@/data/portfolio";
 import { CinematicSlider } from "@/components/animations/CinematicSlider";
-import { AccordionGallery, type AccordionGalleryItem } from "@/components/animations/AccordionGallery";
+import {
+  AccordionGallery,
+  type AccordionGalleryItem,
+} from "@/components/animations/AccordionGallery";
 import { AnimatedButton } from "@/components/animations/AnimatedButton";
 
 const GALLERY_ITEMS: AccordionGalleryItem[] = FEATURED_PROJECTS.map((project) => ({
@@ -36,16 +39,15 @@ export function Portfolio() {
         </p>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.1 }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
-        className="w-full max-w-[1760px] mx-auto"
-      >
+      <Reveal amount={0.1} className="w-full max-w-[1760px] mx-auto">
         {/* Escritorio: slider panorámico */}
         <div className="hidden lg:block w-full">
-          <CinematicSlider items={FEATURED_PROJECTS} autoPlay={true} interval={6500} className="w-full" />
+          <CinematicSlider
+            items={FEATURED_PROJECTS}
+            autoPlay={true}
+            interval={6500}
+            className="w-full"
+          />
         </div>
 
         {/* Móvil y tablet: acordeón */}
@@ -69,7 +71,7 @@ export function Portfolio() {
             className="w-full"
           />
         </div>
-      </motion.div>
+      </Reveal>
 
       <div className="text-center w-full mt-8 md:mt-12">
         <AnimatedButton

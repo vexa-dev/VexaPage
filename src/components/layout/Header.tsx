@@ -1,10 +1,8 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { motion, AnimatePresence } from "motion/react";
 import { HOME_SECTION_IDS, NAV_ITEMS } from "@/data/navigation";
 import { useHeaderScroll } from "@/hooks/useHeaderScroll";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
-import { useIntro } from "@/context/IntroContext";
 import { SectionLink } from "./SectionLink";
 import { SpotlightNavbar } from "@/components/animations/SpotlightNavbar";
 import { cn } from "@/lib/utils";
@@ -13,7 +11,6 @@ const NO_SECTIONS: readonly string[] = [];
 
 export function Header() {
   const { pathname } = useLocation();
-  const { isIntroActive } = useIntro();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const isHome = pathname === "/";
   const isProjects = pathname === "/proyectos";
@@ -55,13 +52,15 @@ export function Header() {
         {/* ========================================================= */}
         {/* 1. LOGO VEXA A LA IZQUIERDA (Más hacia el extremo izquierdo) */}
         {/* ========================================================= */}
-        <div
-          id="navbar-brand"
-          style={isIntroActive ? { opacity: 0, visibility: "hidden", pointerEvents: "none" } : undefined}
-          className="flex items-center gap-3 justify-self-start"
-        >
+        <div className="flex items-center gap-3 justify-self-start">
           <div className="relative w-10 h-10 flex-shrink-0 flex items-center justify-center">
-            <img src="/img/vexa-fondo-negro.svg" alt="" width={40} height={40} className="w-10 h-10" />
+            <img
+              src="/img/vexa-fondo-negro.svg"
+              alt=""
+              width={40}
+              height={40}
+              className="w-10 h-10"
+            />
           </div>
           <span className="font-display font-extrabold text-2xl tracking-tight text-white transition-colors">
             VEXA
@@ -71,11 +70,7 @@ export function Header() {
         {/* ========================================================= */}
         {/* 2. ENLACES DEL NAVBAR CENTRADOS EXACTAMENTE EN EL MEDIO */}
         {/* ========================================================= */}
-        <div
-          id="navbar-content"
-          style={isIntroActive ? { opacity: 0, visibility: "hidden", pointerEvents: "none" } : undefined}
-          className="hidden md:flex items-center justify-center justify-self-center"
-        >
+        <div className="hidden md:flex items-center justify-center justify-self-center">
           <SpotlightNavbar
             items={NAV_ITEMS}
             activeId={isHome ? activeSection : isProjects ? "portafolio" : ""}
@@ -104,11 +99,7 @@ export function Header() {
         {/* ========================================================= */}
         {/* 3. BOTÓN CONTACTO A LA DERECHA (Proporcional al logo) */}
         {/* ========================================================= */}
-        <div
-          id="navbar-actions"
-          style={isIntroActive ? { opacity: 0, visibility: "hidden", pointerEvents: "none" } : undefined}
-          className="hidden md:flex items-center justify-end justify-self-end"
-        >
+        <div className="hidden md:flex items-center justify-end justify-self-end">
           <SectionLink
             to="contacto"
             className={cn(
@@ -125,11 +116,7 @@ export function Header() {
         {/* ========================================================= */}
         {/* MÓVIL: Botón hamburguesa alineado a la derecha */}
         {/* ========================================================= */}
-        <div
-          id="navbar-mobile-content"
-          style={isIntroActive ? { opacity: 0, visibility: "hidden", pointerEvents: "none" } : undefined}
-          className="flex md:hidden items-center gap-3"
-        >
+        <div className="flex md:hidden items-center gap-3">
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -147,64 +134,67 @@ export function Header() {
       {/* ========================================================= */}
       {/* MÓVIL: Menú desplegable interactivo con desenfoque de fondo */}
       {/* ========================================================= */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="md:hidden overflow-hidden bg-[#0A0C0E]/95 backdrop-blur-2xl border-b border-white/10 shadow-2xl"
-          >
-            <div className="px-6 py-6 flex flex-col gap-3">
-              {NAV_ITEMS.map((item) => {
-                const isActive = isHome ? activeSection === item.id : isProjects && item.id === "portafolio";
+      <div
+        inert={!mobileMenuOpen}
+        className={`md:hidden grid transition-[grid-template-rows,opacity,visibility] duration-300 ease-out bg-[#0A0C0E]/95 backdrop-blur-2xl shadow-2xl ${
+          mobileMenuOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 invisible"
+        }`}
+      >
+        <div className="overflow-hidden min-h-0">
+          <div className="px-6 py-6 flex flex-col gap-3">
+            {NAV_ITEMS.map((item) => {
+              const isActive = isHome
+                ? activeSection === item.id
+                : isProjects && item.id === "portafolio";
 
-                const linkClasses = cn(
-                  "w-full px-4 py-3 rounded-xl text-base font-medium transition-all flex items-center justify-between",
-                  isActive
-                    ? "bg-[#548D7B]/15 text-white font-semibold border border-[#548D7B]/30"
-                    : "text-slate-300 hover:text-white hover:bg-white/5"
-                );
+              const linkClasses = cn(
+                "w-full px-4 py-3 rounded-xl text-base font-medium transition-all flex items-center justify-between",
+                isActive
+                  ? "bg-[#548D7B]/15 text-white font-semibold border border-[#548D7B]/30"
+                  : "text-slate-300 hover:text-white hover:bg-white/5",
+              );
 
-                return item.id === "portafolio" && isProjects ? (
-                  <Link
-                    key={item.id}
-                    to="/proyectos"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={linkClasses}
-                  >
-                    <span>{item.label}</span>
-                    <span className="material-symbols-outlined text-sm text-[#76A897]">arrow_forward</span>
-                  </Link>
-                ) : (
-                  <SectionLink
-                    key={item.id}
-                    to={item.id}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={linkClasses}
-                  >
-                    <span>{item.label}</span>
-                    <span className="material-symbols-outlined text-sm text-[#76A897]">arrow_forward</span>
-                  </SectionLink>
-                );
-              })}
-
-              {/* Botón CTA de Contacto en el menú móvil */}
-              <div className="pt-2 mt-2 border-t border-white/10">
-                <SectionLink
-                  to="contacto"
+              return item.id === "portafolio" && isProjects ? (
+                <Link
+                  key={item.id}
+                  to="/proyectos"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full py-3.5 px-6 rounded-xl bg-[#3B705F] hover:bg-[#2F5A4C] text-white font-bold text-center text-sm tracking-wide shadow-[0_4px_20px_rgba(73,137,116,0.3)] flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
+                  className={linkClasses}
                 >
-                  <span>Contacto</span>
-                  <span className="material-symbols-outlined text-lg">arrow_forward</span>
+                  <span>{item.label}</span>
+                  <span className="material-symbols-outlined text-sm text-[#76A897]">
+                    arrow_forward
+                  </span>
+                </Link>
+              ) : (
+                <SectionLink
+                  key={item.id}
+                  to={item.id}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={linkClasses}
+                >
+                  <span>{item.label}</span>
+                  <span className="material-symbols-outlined text-sm text-[#76A897]">
+                    arrow_forward
+                  </span>
                 </SectionLink>
-              </div>
+              );
+            })}
+
+            {/* Botón CTA de Contacto en el menú móvil */}
+            <div className="pt-2 mt-2 border-t border-white/10">
+              <SectionLink
+                to="contacto"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full py-3.5 px-6 rounded-xl bg-[#3B705F] hover:bg-[#2F5A4C] text-white font-bold text-center text-sm tracking-wide shadow-[0_4px_20px_rgba(73,137,116,0.3)] flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
+              >
+                <span>Contacto</span>
+                <span className="material-symbols-outlined text-lg">arrow_forward</span>
+              </SectionLink>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+        </div>
+      </div>
     </header>
   );
 }

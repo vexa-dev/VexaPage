@@ -1,13 +1,13 @@
 import { useState, useRef, useEffect } from "react";
-import Swiper from "swiper";
-import { EffectCreative } from "swiper/modules";
-import { motion } from "motion/react";
+import type { Swiper } from "swiper";
+import { Reveal } from "@/components/animations/Reveal";
 
 // Estilos de Swiper y EffectCreative
 import "swiper/css";
 import "swiper/css/effect-creative";
 
 import { TEAM_MEMBERS } from "@/data/team";
+import { useNearViewport } from "@/hooks/useNearViewport";
 import { TeamCard } from "../components/TeamCard";
 
 export function Team() {
@@ -15,40 +15,47 @@ export function Team() {
   const containerRef = useRef<HTMLDivElement>(null);
   const swiperInstanceRef = useRef<Swiper | null>(null);
 
-  useEffect(() => {
-    if (!containerRef.current) return;
+  const near = useNearViewport(containerRef);
 
-    const swiper = new Swiper(containerRef.current, {
-      modules: [EffectCreative],
-      effect: "creative",
-      grabCursor: true,
-      slidesPerView: 1,
-      centeredSlides: true,
-      loop: true,
-      speed: 650,
-      creativeEffect: {
-        prev: {
-          shadow: true,
-          translate: [0, 0, -400],
-          opacity: 0.6,
+  // El carrusel se descarga al acercarse a la sección
+  useEffect(() => {
+    if (!near) return;
+    let cancelled = false;
+
+    import("@/lib/swiper").then(({ Swiper, EffectCreative }) => {
+      if (cancelled || !containerRef.current) return;
+      swiperInstanceRef.current = new Swiper(containerRef.current, {
+        modules: [EffectCreative],
+        effect: "creative",
+        grabCursor: true,
+        slidesPerView: 1,
+        centeredSlides: true,
+        loop: true,
+        speed: 650,
+        creativeEffect: {
+          prev: {
+            shadow: true,
+            translate: [0, 0, -400],
+            opacity: 0.6,
+          },
+          next: {
+            translate: ["100%", 0, 0],
+          },
         },
-        next: {
-          translate: ["100%", 0, 0],
+        on: {
+          slideChange: (s) => {
+            setActiveIndex(s.realIndex);
+          },
         },
-      },
-      on: {
-        slideChange: (s) => {
-          setActiveIndex(s.realIndex);
-        },
-      },
+      });
     });
 
-    swiperInstanceRef.current = swiper;
-
     return () => {
-      swiper.destroy(true, true);
+      cancelled = true;
+      swiperInstanceRef.current?.destroy(true, true);
+      swiperInstanceRef.current = null;
     };
-  }, []);
+  }, [near]);
 
   const goToSlide = (index: number) => {
     swiperInstanceRef.current?.slideToLoop(index);
@@ -79,11 +86,8 @@ export function Team() {
         </div>
 
         {/* Carrusel Swiper 3D Creative Effect (Animación de aparición al llegar su turno en scroll) */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
+        <Reveal
+          amount={0.2}
           className="relative w-full max-w-sm sm:max-w-md lg:max-w-5xl mx-auto select-none"
         >
           <div ref={containerRef} className="swiper w-full rounded-[28px]">
@@ -95,12 +99,10 @@ export function Team() {
               ))}
             </div>
           </div>
-        </motion.div>
+        </Reveal>
 
         {/* Controles de Navegación: Puntos de Paginación y Botones de Flecha */}
-        <div
-          className="flex items-center justify-center gap-6 lg:justify-between max-w-sm sm:max-w-md lg:max-w-5xl mx-auto mt-8 pt-4 px-2"
-        >
+        <div className="flex items-center justify-center gap-6 lg:justify-between max-w-sm sm:max-w-md lg:max-w-5xl mx-auto mt-8 pt-4 px-2">
           {/* Puntos de Paginación */}
           <div className="order-2 lg:order-none flex items-center gap-2">
             {TEAM_MEMBERS.map((member, i) => (

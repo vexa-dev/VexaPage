@@ -2,16 +2,17 @@
 
 ## Familias
 
-| Rol     | Fuente                | Clase Tailwind                        | Pesos cargados          | Fallback     |
-| ------- | --------------------- | ------------------------------------- | ----------------------- | ------------ |
-| Títulos | **Plus Jakarta Sans** | `font-display`                        | 400, 500, 600, 700, 800 | `sans-serif` |
-| Texto   | **Inter**             | `font-sans` (por defecto en `<body>`) | 300, 400, 500, 600, 700 | `sans-serif` |
+| Rol     | Fuente                | Clase Tailwind                        | Pesos cargados     | Fallback     |
+| ------- | --------------------- | ------------------------------------- | ------------------ | ------------ |
+| Títulos | **Space Grotesk**     | `font-display`                        | 300–700 (variable) | `sans-serif` |
+| Texto   | **Plus Jakarta Sans** | `font-sans` (por defecto en `<body>`) | 200–800 (variable) | `sans-serif` |
+| Código  | **JetBrains Mono**    | `font-mono`                           | 100–800 (variable) | `monospace`  |
 
-- Se cargan desde Google Fonts en [`index.html`](../index.html) con `display=swap`.
+- Se sirven desde [`public/fonts/`](../public/fonts) con `display=swap`, declaradas en [`src/styles/index.css`](../src/styles/index.css). Las dos principales se precargan en [`index.html`](../index.html).
 - Están registradas en [`tailwind.config.ts`](../tailwind.config.ts) → `theme.extend.fontFamily`.
-- El `<body>` usa `font-sans antialiased`, así que todo el texto es Inter salvo que se indique `font-display`.
+- El `<body>` usa `font-sans antialiased`, así que todo el texto es Plus Jakarta Sans salvo que se indique `font-display`.
 
-> Si agregas un peso nuevo (p. ej. Inter 800), añádelo también a la URL de Google Fonts en `index.html`.
+> Son fuentes variables: cualquier peso dentro del rango funciona sin descargar nada más.
 
 ## Pesos
 
@@ -60,7 +61,6 @@ Tamaños por defecto de Tailwind (1rem = 16 px). Los títulos crecen en `md` (�
 
 - **Mayúsculas:** los badges, etiquetas de tecnología, botones de tarjeta y el pie del footer usan `uppercase` + `tracking-wider`/`tracking-widest` + `font-bold`.
 - **Texto con degradado:** clase `.text-gradient` en [`src/styles/index.css`](../src/styles/index.css) (blanco → `#548D7B`). Disponible aunque actualmente no se usa.
-- **Palabra animada del hero:** `<span className="text-primary">` controlado por Typed.js.
 - **Contenido largo (proyectos y políticas):** usa el plugin `@tailwindcss/typography` con `prose prose-invert`, títulos en blanco (`prose-headings:text-white`) y enlaces en `primary` (`prose-a:text-primary`). Dentro de `prose`, los bloques con diseño propio llevan `not-prose`.
 
 ## Ejemplo

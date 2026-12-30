@@ -68,7 +68,7 @@ void main(){
   vec2 iC=fA();
   vec4 texSample=texture(u_tex,iC);
   float dp=texSample.r;
-  float shapeMask=texSample.a;
+  float shapeMask=texSample.g;
   vec3 hi=u_lightColor*u_bright;
   vec3 lo=u_darkColor*(2.-u_bright);
   lo.b+=smoothstep(.6,1.4,sc.x+sc.y)*.08;
@@ -140,7 +140,10 @@ void main(){
 }`;
 
 export interface MetallicPaintProps {
-  imageSrc: string;
+  /** Relieve precalculado del logo: rojo = profundidad, verde = silueta */
+  reliefSrc: string;
+  /** Se llama tras dibujar el primer fotograma */
+  onReady?: () => void;
   seed?: number;
   scale?: number;
   refraction?: number;
@@ -164,119 +167,6 @@ export interface MetallicPaintProps {
   className?: string;
 }
 
-function processImage(img: HTMLImageElement): ImageData {
-  const MAX_SIZE = 1000;
-  const MIN_SIZE = 500;
-  let width = img.naturalWidth || img.width;
-  let height = img.naturalHeight || img.height;
-
-  if (width > MAX_SIZE || height > MAX_SIZE || width < MIN_SIZE || height < MIN_SIZE) {
-    const scale =
-      width > height
-        ? width > MAX_SIZE
-          ? MAX_SIZE / width
-          : width < MIN_SIZE
-            ? MIN_SIZE / width
-            : 1
-        : height > MAX_SIZE
-          ? MAX_SIZE / height
-          : height < MIN_SIZE
-            ? MIN_SIZE / height
-            : 1;
-    width = Math.round(width * scale);
-    height = Math.round(height * scale);
-  }
-
-  const canvas = document.createElement("canvas");
-  canvas.width = width;
-  canvas.height = height;
-  const ctx = canvas.getContext("2d")!;
-  ctx.drawImage(img, 0, 0, width, height);
-
-  const imageData = ctx.getImageData(0, 0, width, height);
-  const data = imageData.data;
-  const size = width * height;
-  const alphaValues = new Float32Array(size);
-  const shapeMask = new Uint8Array(size);
-  const boundaryMask = new Uint8Array(size);
-
-  let hasTransparency = false;
-  for (let i = 0; i < size; i++) {
-    if (data[i * 4 + 3] < 240) {
-      hasTransparency = true;
-      break;
-    }
-  }
-
-  for (let i = 0; i < size; i++) {
-    const idx = i * 4;
-    const r = data[idx],
-      g = data[idx + 1],
-      b = data[idx + 2],
-      a = data[idx + 3];
-    const isBackground = hasTransparency
-      ? a < 20
-      : (r > 245 && g > 245 && b > 245) || a < 20;
-    alphaValues[i] = isBackground ? 0 : a / 255;
-    shapeMask[i] = alphaValues[i] > 0.1 ? 1 : 0;
-  }
-
-  for (let y = 0; y < height; y++) {
-    for (let x = 0; x < width; x++) {
-      const idx = y * width + x;
-      if (!shapeMask[idx]) continue;
-      if (
-        x === 0 ||
-        x === width - 1 ||
-        y === 0 ||
-        y === height - 1 ||
-        !shapeMask[idx - 1] ||
-        !shapeMask[idx + 1] ||
-        !shapeMask[idx - width] ||
-        !shapeMask[idx + width]
-      ) {
-        boundaryMask[idx] = 1;
-      }
-    }
-  }
-
-  const u = new Float32Array(size);
-  const ITERATIONS = 200;
-  const C = 0.01;
-  const omega = 1.85;
-
-  for (let iter = 0; iter < ITERATIONS; iter++) {
-    for (let y = 1; y < height - 1; y++) {
-      for (let x = 1; x < width - 1; x++) {
-        const idx = y * width + x;
-        if (!shapeMask[idx] || boundaryMask[idx]) continue;
-        const sum =
-          (shapeMask[idx + 1] ? u[idx + 1] : 0) +
-          (shapeMask[idx - 1] ? u[idx - 1] : 0) +
-          (shapeMask[idx + width] ? u[idx + width] : 0) +
-          (shapeMask[idx - width] ? u[idx - width] : 0);
-        const newVal = (C + sum) / 4;
-        u[idx] = omega * newVal + (1 - omega) * u[idx];
-      }
-    }
-  }
-
-  let maxVal = 0;
-  for (let i = 0; i < size; i++) if (u[i] > maxVal) maxVal = u[i];
-  if (maxVal === 0) maxVal = 1;
-
-  const outData = ctx.createImageData(width, height);
-  for (let i = 0; i < size; i++) {
-    const px = i * 4;
-    const depth = u[i] / maxVal;
-    const gray = Math.round(255 * (1 - depth * depth));
-    outData.data[px] = outData.data[px + 1] = outData.data[px + 2] = gray;
-    outData.data[px + 3] = Math.round(alphaValues[i] * 255);
-  }
-
-  return outData;
-}
-
 function hexToRgb(hex: string): [number, number, number] {
   const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
   return result
@@ -285,7 +175,8 @@ function hexToRgb(hex: string): [number, number, number] {
 }
 
 export default function MetallicPaint({
-  imageSrc,
+  reliefSrc,
+  onReady,
   seed = 42,
   scale = 4,
   refraction = 0.01,
@@ -316,7 +207,7 @@ export default function MetallicPaint({
   const animTimeRef = useRef(0);
   const lastTimeRef = useRef(0);
   const rafRef = useRef<number | null>(null);
-  const imgDataRef = useRef<ImageData | null>(null);
+  const onReadyRef = useRef(onReady);
   const speedRef = useRef(speed);
   const mouseRef = useRef({ x: 0.5, y: 0.5, targetX: 0.5, targetY: 0.5 });
   const mouseAnimRef = useRef(mouseAnimation);
@@ -331,7 +222,7 @@ export default function MetallicPaint({
     mouseAnimRef.current = mouseAnimation;
   }, [mouseAnimation]);
 
-  const initGL = useCallback(() => {
+  const initGL = useCallback(async (isCancelled: () => boolean) => {
     const canvas = canvasRef.current;
     if (!canvas) return false;
 
@@ -349,10 +240,6 @@ export default function MetallicPaint({
         if (!s) return null;
         gl.shaderSource(s, src);
         gl.compileShader(s);
-        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
-          console.error(gl.getShaderInfoLog(s));
-          return null;
-        }
         return s;
       };
 
@@ -365,8 +252,16 @@ export default function MetallicPaint({
       gl.attachShader(prog, vs);
       gl.attachShader(prog, fs);
       gl.linkProgram(prog);
+
+      // Consultar el estado antes de tiempo bloquea la página: se espera a que termine de compilar
+      const parallel = gl.getExtension("KHR_parallel_shader_compile");
+      while (parallel && !gl.getProgramParameter(prog, parallel.COMPLETION_STATUS_KHR)) {
+        await new Promise((resolve) => setTimeout(resolve, 16));
+        if (isCancelled()) return false;
+      }
+
       if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-        console.error(gl.getProgramInfoLog(prog));
+        console.error(gl.getShaderInfoLog(fs) || gl.getProgramInfoLog(prog));
         return false;
       }
 
@@ -398,10 +293,10 @@ export default function MetallicPaint({
     }
   }, []);
 
-  const uploadTexture = useCallback((imgData: ImageData) => {
+  const uploadTexture = useCallback((relief: HTMLImageElement) => {
     const gl = glRef.current;
     const uniforms = uniformsRef.current;
-    if (!gl || !imgData) return;
+    if (!gl) return;
 
     if (textureRef.current) gl.deleteTexture(textureRef.current);
 
@@ -412,43 +307,35 @@ export default function MetallicPaint({
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.texImage2D(
-      gl.TEXTURE_2D,
-      0,
-      gl.RGBA,
-      imgData.width,
-      imgData.height,
-      0,
-      gl.RGBA,
-      gl.UNSIGNED_BYTE,
-      imgData.data,
-    );
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, relief);
     gl.uniform1i(uniforms.u_tex, 0);
 
-    const ratio = imgData.width / imgData.height;
+    const ratio = relief.naturalWidth / relief.naturalHeight;
     gl.uniform1f(uniforms.u_imgRatio, ratio);
     gl.uniform1f(uniforms.u_ratio, 1);
 
     textureRef.current = tex;
-    imgDataRef.current = imgData;
   }, []);
 
   useEffect(() => {
-    if (!initGL()) return;
+    let cancelled = false;
 
-    const canvas = canvasRef.current;
-    const gl = glRef.current;
-    if (!canvas || !gl) return;
+    initGL(() => cancelled).then((ok) => {
+      const canvas = canvasRef.current;
+      const gl = glRef.current;
+      if (cancelled || !ok || !canvas || !gl) return;
 
-    // Se dibuja al tamaño real en pantalla (offsetWidth ignora la escala de la intro)
-    const side = Math.round((canvas.offsetWidth || 288) * Math.min(window.devicePixelRatio || 1, 2));
-    canvas.width = side;
-    canvas.height = side;
-    gl.viewport(0, 0, side, side);
+      // Se dibuja al tamaño real en pantalla
+      const side = Math.round((canvas.offsetWidth || 288) * Math.min(window.devicePixelRatio || 1, 2));
+      canvas.width = side;
+      canvas.height = side;
+      gl.viewport(0, 0, side, side);
 
-    setReady(true);
+      setReady(true);
+    });
 
     return () => {
+      cancelled = true;
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
       if (textureRef.current && glRef.current) {
         glRef.current.deleteTexture(textureRef.current);
@@ -457,25 +344,25 @@ export default function MetallicPaint({
   }, [initGL]);
 
   useEffect(() => {
-    if (!ready || !imageSrc) return;
+    if (!ready) return;
+    let cancelled = false;
 
     setTextureReady(false);
     const img = new Image();
-    img.crossOrigin = "anonymous";
-    img.onload = () => {
-      try {
-        const imgData = processImage(img);
-        uploadTexture(imgData);
+    img.src = reliefSrc;
+    img
+      .decode()
+      .then(() => {
+        if (cancelled) return;
+        uploadTexture(img);
         setTextureReady(true);
-      } catch (err) {
-        console.warn("MetallicPaint processImage error:", err);
-      }
+      })
+      .catch((err) => console.warn("MetallicPaint no pudo cargar", reliefSrc, err));
+
+    return () => {
+      cancelled = true;
     };
-    img.onerror = (err) => {
-      console.warn("MetallicPaint failed to load imageSrc:", imageSrc, err);
-    };
-    img.src = imageSrc;
-  }, [ready, imageSrc, uploadTexture]);
+  }, [ready, reliefSrc, uploadTexture]);
 
   useEffect(() => {
     const gl = glRef.current;
@@ -573,6 +460,7 @@ export default function MetallicPaint({
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     lastTimeRef.current = performance.now();
     render(lastTimeRef.current);
+    onReadyRef.current?.();
     if (reduced) stop();
 
     // Fuera de pantalla no se dibuja

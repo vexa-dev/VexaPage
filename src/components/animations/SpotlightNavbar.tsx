@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { animate } from "motion/react";
 import { cn } from "@/lib/utils";
 
 export interface SpotlightNavItem {
@@ -15,11 +14,7 @@ export interface SpotlightNavbarProps {
   activeId?: string | null;
   className?: string;
   onItemClick?: (item: SpotlightNavItem, index: number) => void;
-  renderItem?: (
-    item: SpotlightNavItem,
-    isActive: boolean,
-    index: number,
-  ) => React.ReactNode;
+  renderItem?: (item: SpotlightNavItem, isActive: boolean, index: number) => React.ReactNode;
 }
 
 /**
@@ -43,63 +38,27 @@ export function SpotlightNavbar({
     return found;
   }, [activeId, items, internalActiveIndex]);
 
-  const lineX = useRef(0);
-  const controlsRef = useRef<{ stop: () => void } | null>(null);
+  const [lineX, setLineX] = useState<number | null>(null);
 
-  const isLineVisible = activeIndex >= 0 && activeIndex < items.length;
+  const isLineVisible = lineX !== null && activeIndex >= 0 && activeIndex < items.length;
 
   useEffect(() => {
     const nav = navRef.current;
     if (!nav) return;
 
-    const updatePosition = (animateSpring: boolean) => {
-      if (activeIndex < 0 || activeIndex >= items.length) return;
-
+    const updatePosition = () => {
       const activeEl = nav.querySelector<HTMLElement>(`[data-nav-index="${activeIndex}"]`);
-      if (!activeEl) return;
-
-      const navRect = nav.getBoundingClientRect();
-      const itemRect = activeEl.getBoundingClientRect();
-
-      // Si el elemento no tiene dimensiones visibles aún (ej. durante la animación de intro)
-      if (itemRect.width === 0) return;
-
-      const targetX = itemRect.left - navRect.left + itemRect.width / 2;
-
-      controlsRef.current?.stop();
-
-      if (!animateSpring || lineX.current === 0) {
-        lineX.current = targetX;
-        nav.style.setProperty("--line-x", `${targetX}px`);
-      } else {
-        controlsRef.current = animate(lineX.current, targetX, {
-          type: "spring",
-          stiffness: 220,
-          damping: 24,
-          onUpdate: (v) => {
-            lineX.current = v;
-            nav.style.setProperty("--line-x", `${v}px`);
-          },
-        });
-      }
+      // En móvil el menú está oculto y no tiene dimensiones
+      if (!activeEl?.offsetWidth) return;
+      setLineX(activeEl.offsetLeft + activeEl.offsetWidth / 2);
     };
 
-    updatePosition(true);
+    updatePosition();
 
-    // ResizeObserver para recalcular cuando el navbar pasa de oculto a visible tras la Intro
-    const resizeObserver = new ResizeObserver(() => {
-      updatePosition(false);
-    });
+    // El ancho de los enlaces cambia al cargar la fuente o redimensionar
+    const resizeObserver = new ResizeObserver(updatePosition);
     resizeObserver.observe(nav);
-
-    const handleResize = () => updatePosition(false);
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      controlsRef.current?.stop();
-      resizeObserver.disconnect();
-      window.removeEventListener("resize", handleResize);
-    };
+    return () => resizeObserver.disconnect();
   }, [activeIndex, items.length]);
 
   const handleItemClick = (item: SpotlightNavItem, index: number) => {
@@ -151,8 +110,8 @@ export function SpotlightNavbar({
 
         {/* Línea que se desliza bajo la sección activa */}
         <div
-          className="pointer-events-none absolute bottom-0 -translate-x-1/2 h-0.5 w-8 rounded-full bg-[#76A897] transition-opacity duration-300"
-          style={{ opacity: isLineVisible ? 1 : 0, left: "var(--line-x, 50%)" }}
+          className="pointer-events-none absolute bottom-0 left-1 -ml-4 h-0.5 w-8 rounded-full bg-[#76A897] transition-[opacity,transform] duration-300 ease-out"
+          style={{ opacity: isLineVisible ? 1 : 0, transform: `translateX(${lineX ?? 0}px)` }}
         />
       </nav>
     </div>

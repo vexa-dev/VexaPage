@@ -8,7 +8,7 @@
 | Build     | Vite                                                                 |
 | Rutas     | React Router (`BrowserRouter`)                                       |
 | Estilos   | Tailwind CSS v3 + plugins `forms`, `typography`, `container-queries` |
-| Animación | Typed.js + CSS                                                       |
+| Animación | CSS + GSAP (Motion solo en reclamaciones y 404)                      |
 | Formato   | Prettier (`npm run format`)                                          |
 | Hosting   | GitHub Pages (rama `gh-pages`)                                       |
 
@@ -51,7 +51,8 @@ VexaPage/
 │   ├── styles/index.css           # Directivas de Tailwind + estilos globales
 │   ├── types/index.ts             # Tipos compartidos
 │   └── utils/smoothScroll.ts      # Scroll animado
-├── index.html                     # HTML base: fuentes, Google Analytics, favicon
+├── scripts/                       # Prerender de la portada, fuente de iconos y relieve del logo
+├── index.html                     # HTML base: precarga de fuentes, Google Analytics, favicon
 ├── tailwind.config.ts             # Tokens de diseño
 ├── vite.config.ts                 # Alias @/ y generación de 404.html
 └── tsconfig*.json                 # Configuración de TypeScript
@@ -78,6 +79,12 @@ Definidas en [`src/App.tsx`](../src/App.tsx):
 | Cualquier otra                                      | Redirección a `/`                                  | —                              |
 
 Todas las páginas comparten [`Layout`](../src/components/layout/Layout.tsx): header, footer, botón de WhatsApp (excepto en `/proyectos`) y los hooks globales de scroll y analytics.
+
+### Qué se carga y cuándo
+
+- **Portada:** su HTML se genera en el build ([`scripts/prerender.mjs`](../scripts/prerender.mjs)), se ve antes de que llegue el JavaScript y React la activa con `hydrateRoot`. Por eso sus componentes no pueden leer `window` ni `document` al renderizar, solo dentro de `useEffect`.
+- **`/proyectos`, `/politicas`, 404 y el Libro de Reclamaciones:** se descargan al abrirlos.
+- **Carrusel del equipo y logo metálico:** se descargan después de la carga inicial.
 
 ## Hooks
 

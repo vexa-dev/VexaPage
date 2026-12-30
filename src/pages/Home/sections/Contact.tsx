@@ -1,5 +1,5 @@
 import { useRef, useState, type FormEvent } from "react";
-import { motion } from "motion/react";
+import { Reveal } from "@/components/animations/Reveal";
 import { SITE } from "@/data/site";
 import { SuccessModal } from "../components/SuccessModal";
 import { useNearViewport } from "@/hooks/useNearViewport";
@@ -80,20 +80,15 @@ export function Contact() {
           {/* ========================================================= */}
           {/* COLUMNA IZQUIERDA: Titular, Información y Canales Directos */}
           {/* ========================================================= */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col"
-          >
+          <Reveal amount={0.15} className="flex flex-col">
             <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6 text-white tracking-tight leading-[1.15]">
               ¿Listo para iniciar tu viaje digital?
             </h2>
 
             <p className="font-sans text-slate-300 text-sm sm:text-base lg:text-lg mb-8 sm:mb-10 leading-relaxed max-w-xl">
-              Cuéntanos sobre tu proyecto o simplemente saluda. Evaluamos los requerimientos técnicos
-              y te entregamos una propuesta de arquitectura y estimación en menos de 12 horas.
+              Cuéntanos sobre tu proyecto o simplemente saluda. Evaluamos los requerimientos
+              técnicos y te entregamos una propuesta de arquitectura y estimación en menos de 12
+              horas.
             </p>
 
             {/* Canales Directos de Contacto */}
@@ -158,30 +153,30 @@ export function Contact() {
             {/* Garantías de Confidencialidad y Calidad en contenedor de vidrio marcado */}
             <div className="mt-6 sm:mt-8 p-3.5 sm:p-5 rounded-2xl bg-[#0E1317]/50 backdrop-blur-xl border border-white/15 shadow-[0_4px_24px_rgba(0,0,0,0.35)] flex flex-wrap items-center gap-y-2.5 gap-x-4 sm:gap-x-6 text-[11px] sm:text-xs text-slate-300">
               <span className="flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-[#88B0C0] text-sm sm:text-base">verified</span>
+                <span className="material-symbols-outlined text-[#88B0C0] text-sm sm:text-base">
+                  verified
+                </span>
                 Acuerdo de Confidencialidad (NDA)
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-[#76A897] text-sm sm:text-base">speed</span>
+                <span className="material-symbols-outlined text-[#76A897] text-sm sm:text-base">
+                  speed
+                </span>
                 Respuesta en menos de 12 horas
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-[#76A897] text-sm sm:text-base">lock</span>
+                <span className="material-symbols-outlined text-[#76A897] text-sm sm:text-base">
+                  lock
+                </span>
                 Datos protegidos y seguros
               </span>
             </div>
-          </motion.div>
+          </Reveal>
 
           {/* ========================================================= */}
           {/* COLUMNA DERECHA: Tarjeta de Formulario Glassmorphism 3D   */}
           {/* ========================================================= */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.75, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="relative group w-full"
-          >
+          <Reveal amount={0.15} delay={100} className="relative group w-full">
             {/* Halo perimetral luminoso detrás de la tarjeta (Verde VEXA & Pizarra Petróleo) */}
             <div className="absolute -inset-0.5 bg-gradient-to-r from-[#498974]/25 via-[#4A788A]/20 to-[#548D7B]/25 rounded-3xl blur-2xl opacity-50 group-hover:opacity-75 transition duration-700 pointer-events-none -z-10" />
 
@@ -263,22 +258,37 @@ export function Contact() {
                       name="servicio"
                       defaultValue="Consultoría en Transformación Digital"
                     >
-                      <option className="bg-[#111518] text-white" value="Consultoría en Transformación Digital">
+                      <option
+                        className="bg-[#111518] text-white"
+                        value="Consultoría en Transformación Digital"
+                      >
                         Consultoría en Transformación Digital (Gratuito)
                       </option>
                       <option className="bg-[#111518] text-white" value="Desarrollo de Páginas Web">
                         Desarrollo de Páginas Web y Portafolios
                       </option>
-                      <option className="bg-[#111518] text-white" value="Desarrollo de Apps Móviles">
+                      <option
+                        className="bg-[#111518] text-white"
+                        value="Desarrollo de Apps Móviles"
+                      >
                         Desarrollo de Apps Móviles (iOS / Android)
                       </option>
-                      <option className="bg-[#111518] text-white" value="Sistema de Gestión de Inventario">
+                      <option
+                        className="bg-[#111518] text-white"
+                        value="Sistema de Gestión de Inventario"
+                      >
                         Sistema de Gestión de Inventario (WMS)
                       </option>
-                      <option className="bg-[#111518] text-white" value="Sistema de Gestión de Personal">
+                      <option
+                        className="bg-[#111518] text-white"
+                        value="Sistema de Gestión de Personal"
+                      >
                         Sistema de Gestión de Personal (RRHH)
                       </option>
-                      <option className="bg-[#111518] text-white" value="Desarrollo de Software a Medida">
+                      <option
+                        className="bg-[#111518] text-white"
+                        value="Desarrollo de Software a Medida"
+                      >
                         Desarrollo de Software a Medida
                       </option>
                     </select>
@@ -317,7 +327,9 @@ export function Contact() {
                         <span className="font-display font-bold tracking-wide text-xs sm:text-sm md:text-base">
                           Procesando Solicitud...
                         </span>
-                        <span className="material-symbols-outlined text-base sm:text-lg animate-spin">sync</span>
+                        <span className="material-symbols-outlined text-base sm:text-lg animate-spin">
+                          sync
+                        </span>
                       </>
                     ) : (
                       <>
@@ -333,7 +345,7 @@ export function Contact() {
                 </div>
               </form>
             </div>
-          </motion.div>
+          </Reveal>
         </div>
       </section>
       <SuccessModal open={showSuccess} onClose={() => setShowSuccess(false)} />

@@ -144,6 +144,7 @@ export function About() {
                     height={179}
                     alt={item.alt}
                     className="about-satellite absolute top-0 left-0 max-w-none w-28 sm:w-32 lg:w-36 h-auto drop-shadow-[0_10px_16px_rgba(0,0,0,0.6)]"
+                    loading="lazy"
                     decoding="async"
                   />
                 ))}

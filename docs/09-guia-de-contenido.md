@@ -87,7 +87,7 @@ Estructura de cada proyecto: título + etiquetas → descripción → "El Reto" 
 
 Archivo: [`src/pages/Home/sections/Services.tsx`](../src/pages/Home/sections/Services.tsx)
 
-Los servicios están en la constante `SERVICES`: icono, título, descripción, etiquetas e ilustración (`visual`). El lado del texto y la numeración salen del orden de la lista, así que para agregar, quitar o reordenar basta con editarla. Si usas un icono nuevo, añádelo también a `icon_names` en `index.html`.
+Los servicios están en la constante `SERVICES`: icono, título, descripción, etiquetas e ilustración (`visual`). El lado del texto y la numeración salen del orden de la lista, así que para agregar, quitar o reordenar basta con editarla. Si usas un icono nuevo, añádelo también a `scripts/iconos.mjs` y ejecuta `npm run iconos`.
 
 ## Textos de las secciones
 
