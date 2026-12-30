@@ -11,9 +11,9 @@ import {
 } from "@/lib/stars";
 
 /**
- * La V de VEXA dibujada con estrellas. Entran como dos corrientes, una por trazo, y la llenan
- * desde arriba. Luego nunca se detiene: cada trazo es un remolino que gira sobre su eje mientras
- * sus estrellas bajan y convergen en el vértice. Al pasar el puntero, se apartan y vuelven.
+ * La V de VEXA dibujada con estrellas. Al entrar están repartidas por la pantalla: las de cada
+ * lado se reúnen en una nube que gira y se convierte en su trazo. Luego la V nunca se detiene:
+ * los trazos giran despacio sobre su eje mientras sus estrellas bajan hacia el vértice. Al pasar el puntero, se apartan y vuelven.
  * Todo el movimiento se calcula en la GPU: JavaScript solo envía el tiempo, el giro y el puntero.
  */
 
@@ -24,7 +24,7 @@ in vec2 a_speed;    // velocidad de bajada y de giro
 in vec3 a_field;    // lugar en el campo (-0.5..0.5 de la pantalla)
 in vec4 a_random;   // retraso, fase, dispersión x, dispersión y
 in vec3 a_color;
-in vec2 a_look;     // tamaño en px (más de 20 = resplandor), radio de su órbita en el núcleo
+in float a_size;    // en px (más de 20 = resplandor)
 uniform vec4 u_edges[${LOGO_STEPS}]; // borde izquierdo y derecho de cada trazo, de arriba abajo
 uniform vec4 u_ends;      // altura a la que empieza y acaba cada trazo
 uniform vec2 u_size, u_center, u_turn;
@@ -44,66 +44,63 @@ vec2 edges(float along){
 }
 
 void main(){
-  v_big=smoothstep(2.,3.6,a_look.x);
-  v_glow=step(20.,a_look.x);
+  v_big=smoothstep(2.,3.6,a_size);
+  v_glow=step(20.,a_size);
   vec3 p;
   float light;
   float inLogo=step(-.5,a_path.w);
 
   if(inLogo<.5){
-    vec2 drift=vec2(cos(u_time*(.3+a_random.x*.5)+a_random.y*40.),sin(u_time*(.35+a_random.y*.5)+a_random.x*40.));
+    vec2 drift=vec2(cos(u_time*(.12+a_random.x*.2)+a_random.y*40.),sin(u_time*(.14+a_random.y*.2)+a_random.x*40.));
     p=vec3(a_field.xy*u_size*1.15+drift*7.+u_size*.5-u_center,a_field.z*u_unit*1.6);
     p.xz=rot(u_turn.x*.12)*p.xz;
     p.yz=rot(u_turn.y*.12)*p.yz;
     light=1.;
   }else{
-    // Bajan hacia el vértice, cada vez más juntas, y al llegar vuelven a entrar por arriba
+    // Bajan hacia el vértice y, al llegar, vuelven a entrar por arriba
     float s=fract(a_path.x+u_time*a_speed.x);
-    float along=1.-pow(1.-s,1.14);
+    float along=s;
     float angle=a_path.y+u_time*a_speed.y;
 
-    // Entrada: primero llegan las que ocupan la parte baja
-    float order=(1.-a_path.x)*.6+a_random.x*.4;
-    float t=clamp(u_gather*1.75-order*.75,0.,1.);
-    float arrived=1.-pow(1.-t,3.);
-    float q=mix(-1.,along,arrived);
-    float inside=smoothstep(-.35,.03,q);
+    // Entrada: cada estrella sale a su ritmo, primero a la nube de su trazo y luego a su sitio
+    float t=clamp(u_gather*1.45-a_random.x*.45,0.,1.);
+    float toCloud=smoothstep(0.,.62,t);
+    float toPlace=smoothstep(.3,1.,t);
+    toPlace=1.-pow(1.-toPlace,2.);
 
     vec2 ends=a_path.w<.5?u_ends.xy:u_ends.zw;
-    float at=max(q,0.);
-    vec2 e=edges(at);
+    vec2 e=edges(along);
     float middle=(e.x+e.y)*.5,girth=(e.y-e.x)*.5;
-    vec3 place=vec3(middle,mix(ends.x,ends.y,at),0.);
-    if(a_look.y>0.){
-      // Núcleo: órbitas alrededor de un centro, como en una galaxia
-      place+=vec3(cos(angle),sin(angle)*1.25,sin(angle+1.)*.8)*a_look.y*girth;
-    }else{
-      place.x+=girth*a_path.z*cos(angle);
-      place.z=girth*a_path.z*sin(angle);
-    }
+    vec3 place=vec3(middle,mix(ends.x,ends.y,along),0.);
+    place.x+=girth*a_path.z*cos(angle);
+    place.z=girth*a_path.z*sin(angle);
     // Una onda recorre los trazos
-    place.x+=.007*sin(along*6.-u_time*1.1+a_path.w*2.);
-    place.z+=.05*sin(along*5.-u_time*.8+a_path.w*2.5);
+    place.x+=.007*sin(along*6.-u_time*.45+a_path.w*2.);
+    place.z+=.05*sin(along*5.-u_time*.35+a_path.w*2.5);
 
-    // Corriente de entrada: un arco desde fuera de la pantalla hasta lo alto del trazo
-    float b=1.+min(q,0.);
+    // Al principio, repartidas por la mitad de la pantalla que le toca a su trazo
     float side=a_path.w*2.-1.;
-    vec2 from=vec2(side*(u_size.x*.5/u_unit+.2),.22);
-    vec2 to=vec2(middle,ends.x);
-    vec2 bend=vec2(mix(from.x,to.x,.4),ends.x-.26);
-    float twist=angle+b*8.;
-    vec3 stream=vec3(mix(mix(from,bend,b),mix(bend,to,b),b),sin(twist)*.07);
-    stream.xy+=vec2(cos(twist)*.4,sin(twist))*(.03+.035*a_path.z)+a_random.zw*.05*(1.-b);
+    vec3 field=vec3(side*abs(a_field.x),a_field.yz)*vec3(u_size*1.15,u_unit*1.6);
+    field.xy+=u_size*.5-u_center;
+    vec2 e2=edges(.5);
+    vec3 heart=vec3((e2.x+e2.y)*.5,(ends.x+ends.y)*.5,0.);
+    vec3 cloud=(place-heart)*.6+vec3(a_random.zw*vec2(.2,.3),a_field.z*.5);
+    // La nube gira mientras se compacta, cada una en su sentido, y llega recta
+    float spin=toCloud*(1.-toPlace);
+    cloud.xy=rot(side*spin*1.7)*cloud.xy;
+    cloud.xz=rot(side*spin*1.5)*cloud.xz;
+    p=mix(mix(field,(heart+cloud)*u_unit,toCloud),place*u_unit,toPlace);
+    p.xz=rot(u_turn.x*mix(.12,1.,toCloud))*p.xz;
+    p.yz=rot(u_turn.y*mix(.12,1.,toCloud))*p.yz;
 
-    p=mix(stream,place,inside)*u_unit;
-    p.xz=rot(u_turn.x*inside)*p.xz;
-    p.yz=rot(u_turn.y*inside)*p.yz;
-
+    // Donde el trazo se estrecha se juntan: brillan menos para no fundirse en una mancha
+    float room=mix(.4,1.,smoothstep(.01,.08,girth));
     // Las de detrás brillan menos: así se nota el giro
-    float facing=a_look.y>0.?1.:mix(.16,1.25,smoothstep(-.7,.8,sin(angle)));
+    float facing=a_speed.y==0.?1.:mix(.16,1.25,smoothstep(-.7,.8,sin(angle)));
     float passing=a_speed.x>0.?smoothstep(0.,.03,s)*(1.-smoothstep(.965,1.,s)):1.;
-    light=mix(.95*smoothstep(0.,.2,b),facing*passing*mix(1.1,1.25,along)*(1.-.45*smoothstep(.93,1.,along)),inside)*u_logo;
-    if(v_glow>.5)light=pow(arrived,4.)*mix(.8,1.4,along)*u_logo;
+    float sky=mix(.55,.9,toCloud)*mix(1.-smoothstep(.72,1.,(u_center.y+p.y)/u_size.y),1.,toPlace);
+    light=mix(sky,facing*passing*room*mix(1.1,1.25,along),toPlace)*u_logo;
+    if(v_glow>.5)light=toPlace*toPlace*mix(.8,1.4,along)*u_logo;
   }
 
   float depth=1400./(1400.-p.z);
@@ -113,10 +110,10 @@ void main(){
 
   // Las grandes llevan halo: el sprite es mayor que el núcleo
   float scale=clamp(u_unit/400.,.72,1.1)*depth;
-  float sprite=max(a_look.x*mix(2.6,9.5,v_big)*scale,2.4);
-  gl_PointSize=mix(sprite,a_look.x*scale,v_glow)*u_dpr;
+  float sprite=max(a_size*mix(2.6,9.5,v_big)*scale,2.4);
+  gl_PointSize=mix(sprite,a_size*scale,v_glow)*u_dpr;
 
-  float twinkle=.78+.22*sin(u_time*(.6+a_random.x*1.6)+a_random.y*6.283);
+  float twinkle=.78+.22*sin(u_time*(.4+a_random.x*.9)+a_random.y*6.283);
   // Detrás del menú, del texto y al final de la portada, las estrellas del fondo se atenúan
   float below=1.-smoothstep(.72,1.,px.y/u_size.y);
   below*=mix(.3,1.,smoothstep(50.,95.,px.y));
@@ -125,7 +122,7 @@ void main(){
   v_color=a_color*mix(twinkle,1.,v_glow)*u_fade*light*mix(below,1.,inLogo);
 }`;
 
-const GATHER_SECONDS = 3.4;
+const GATHER_SECONDS = 3.2;
 /** Al repetir la animación, lo que tarda en apagarse la V */
 const LEAVE_SECONDS = 0.45;
 /** Atributos de cada estrella, en el orden en que se guardan */
@@ -135,14 +132,14 @@ const LAYOUT = [
   ["a_field", 3],
   ["a_random", 4],
   ["a_color", 3],
-  ["a_look", 2],
+  ["a_size", 1],
 ] as const;
-const FLOATS = 18;
+const FLOATS = 17;
 /** Cuántas de las estrellas del logo son resplandor */
-const GLOWS = 90;
-/** Bajan un trazo entero en unos 26 s y dan una vuelta a su eje en unos 20 s */
-const FLOW_SPEED = 1 / 26;
-const SPIN_SPEED = 0.32;
+const GLOWS = 60;
+/** Bajan un trazo entero en algo más de un minuto y dan una vuelta a su eje en unos 50 s */
+const FLOW_SPEED = 1 / 65;
+const SPIN_SPEED = 0.12;
 
 /**
  * Cuántas estrellas hay en cada punto del remolino (0..1): dos brazos en espiral con hilos finos
@@ -153,13 +150,20 @@ function getDensity(along: number, angle: number, phase: number) {
   const bend = 0.7 * Math.sin(turn + phase) + 0.3 * Math.sin(turn * 3 + phase * 2);
   const arm = 0.5 + 0.5 * Math.sin(angle * 2 - turn * 3 + bend);
   const thread = 0.5 + 0.5 * Math.sin(angle * 5 - turn * 7 - bend);
-  return 0.075 + 0.75 * arm ** 3 + 0.3 * arm ** 2 * thread ** 3;
+  return 0.35 + 0.55 * arm ** 2 + 0.3 * arm ** 2 * thread ** 3;
 }
 
 async function createStars(logoCount: number, fieldCount: number) {
   const random = createRandom(6);
   const normal = () => (random() + random() + random() + random() - 2) * 0.87;
   const data = new Float32Array((logoCount + fieldCount) * FLOATS);
+  // Reparto uniforme (sucesión R2): el azar puro las amontona en grumos
+  const steps = [0, 0, 0];
+  /** Siguiente lugar libre de cada serie: grandes de cada trazo (0, 1) y el resto (2) */
+  const spread = (series: number) => {
+    const step = ++steps[series];
+    return [(step * 0.7548776662) % 1, ((step * 0.5698402909) % 1) * Math.PI * 2];
+  };
   let pauseAt = performance.now() + 5;
 
   for (let i = 0; i < logoCount + fieldCount; i++) {
@@ -172,7 +176,6 @@ async function createStars(logoCount: number, fieldCount: number) {
     let along = 0;
     let angle = 0;
     let radius = 0;
-    let orbit = 0;
     let flow = 0;
     let spin = 0;
     let size = 0.55 + random() ** 2 * 1.1;
@@ -191,38 +194,49 @@ async function createStars(logoCount: number, fieldCount: number) {
         radius = random() * 0.35;
         spin = SPIN_SPEED;
         size = 60 + random() * 100;
-        light = 0.058;
-      } else if (random() < 0.075) {
-        // Núcleo: giran alrededor del punto donde converge el trazo, más rápido las de dentro
-        along = 0.66;
-        orbit = 0.08 + random() ** 1.4 * 0.95;
-        spin = 0.42 / Math.sqrt(orbit);
-        light = 0.35 + random() * 0.6;
-        if (random() < 0.03) size = 2 + random() * 1.8;
+        light = 0.026;
+      } else if (random() < 0.36) {
+        // Borde: estrellas finas que perfilan el trazo. No giran, así la silueta siempre se lee
+        const isCap = random() < (stroke === 0 ? 0.13 : 0.03);
+        along = isCap
+          ? stroke === 0 && random() < 0.3
+            ? 1 - random() * 0.02
+            : random() ** 2 * 0.025
+          : (i * 0.618034) % 1;
+        angle = random() < 0.5 ? 0 : Math.PI;
+        radius = isCap ? random() : 1.02 - Math.abs(normal()) * 0.11;
+        flow = isCap ? 0 : FLOW_SPEED;
+        size = 0.7 + random() ** 4 * 2;
+        light = 0.45 + random() * 0.5;
       } else {
-        const isBig = random() < 0.018;
+        const isBig = random() < 0.13;
         // Un poco de polvo va por libre; el resto se mueve junto y conserva los brazos
-        const isDust = !isBig && random() < 0.1;
+        const isDust = !isBig && random() < 0.18;
+        [along, angle] = spread(isBig ? stroke : 2);
         let tries = 0;
-        while (!isDust && tries++ < 24 && random() > getDensity(along, angle, stroke * 1.7)) {
-          along = random();
-          angle = random() * Math.PI * 2;
+        while (
+          !isDust &&
+          !isBig &&
+          tries++ < 24 &&
+          random() > getDensity(along, angle, stroke * 1.7)
+        ) {
+          [along, angle] = spread(2);
         }
-        radius = isDust ? Math.sqrt(random()) : 0.8 + random() * 0.2;
+        radius = isDust ? Math.sqrt(random()) * 1.15 : 0.55 + Math.sqrt(random()) * 0.45;
         flow = FLOW_SPEED * (isDust ? 0.6 + random() * 1.4 : 1);
         spin = SPIN_SPEED * (isDust ? 0.5 + random() : 1);
         // Mucho grano fino y pocas estrellas grandes
-        size = 0.55 + random() ** 4 * 1.2;
-        light = 0.3 + random() ** 2 * 0.7;
+        size = 0.65 + random() ** 3 * 1.25;
+        light = 0.34 + random() ** 2 * 0.66;
         if (isBig) {
-          radius *= 0.85;
-          size = 2 + random() ** 3 * 5;
-          light = 0.9;
+          radius = 0.4 + random() * 0.45;
+          size = 2 + random() ** 2 * 3.4;
+          light = 0.6 + random() * 0.25;
         }
       }
-    } else if (random() < 0.09) {
-      size = 2.2 + random() ** 3 * 5;
-      light = 0.85;
+    } else if (random() < 0.055) {
+      size = 2 + random() ** 3 * 3.2;
+      light = 0.65;
     }
 
     // Los resplandores, siempre del color de su trazo
@@ -230,7 +244,7 @@ async function createStars(logoCount: number, fieldCount: number) {
     data.set([along, angle, radius, stroke, flow, spin], i * FLOATS);
     data.set([random() - 0.5, random() - 0.5, random() - 0.5], i * FLOATS + 6);
     data.set([random(), random(), normal(), normal()], i * FLOATS + 9);
-    data.set([color[1] * light, color[2] * light, color[3] * light, size, orbit], i * FLOATS + 13);
+    data.set([color[1] * light, color[2] * light, color[3] * light, size], i * FLOATS + 13);
   }
   return data;
 }
@@ -255,8 +269,8 @@ export default function StarLogo({ slotRef, onUnavailable }: StarLogoProps) {
 
     const start = async () => {
       const small = window.innerWidth < 768;
-      const logoCount = small ? 10000 : 20000;
-      const total = logoCount + (small ? 550 : 1700);
+      const logoCount = small ? 1500 : 2300;
+      const total = logoCount + (small ? 400 : 1100);
       const renderer = await createStarRenderer(
         canvas,
         vertexShader,
@@ -379,9 +393,9 @@ export default function StarLogo({ slotRef, onUnavailable }: StarLogoProps) {
           drag.turnX *= 0.965;
           drag.turnY *= 0.965;
         }
-        const sway = Math.sin(now * 0.4) * 0.3;
+        const sway = Math.sin(now * 0.22) * 0.24;
         turn.x += (aim.x + drag.turnX + sway - turn.x) * 0.09;
-        turn.y += (aim.y + drag.turnY + Math.sin(now * 0.31) * 0.09 - turn.y) * 0.09;
+        turn.y += (aim.y + drag.turnY + Math.sin(now * 0.17) * 0.07 - turn.y) * 0.09;
 
         gl.uniform2f(u.turn, turn.x, turn.y);
         gl.uniform1f(u.time, now);
@@ -389,7 +403,9 @@ export default function StarLogo({ slotRef, onUnavailable }: StarLogoProps) {
         const isLeaving = isReplay && now < gatherAt;
         const gather = Math.max(0, Math.min(1, (now - gatherAt) / GATHER_SECONDS));
         gl.uniform1f(u.gather, isLeaving ? 1 : gather);
-        gl.uniform1f(u.logo, isLeaving ? (gatherAt - now) / LEAVE_SECONDS : 1);
+        // …y sus estrellas reaparecen repartidas por la pantalla
+        const back = isReplay ? Math.min(1, (now - gatherAt) / LEAVE_SECONDS) : 1;
+        gl.uniform1f(u.logo, isLeaving ? (gatherAt - now) / LEAVE_SECONDS : back);
         gl.uniform1f(u.fade, Math.min(1, now / 0.6));
         renderer.draw(total, step, pointer.take());
         frame = requestAnimationFrame(render);

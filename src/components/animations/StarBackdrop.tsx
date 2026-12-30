@@ -30,10 +30,10 @@ void main(){
   float depth=a_place.z,phase=a_place.w;
   // Van a la deriva y, al salir por un borde, entran por el opuesto
   vec2 area=u_size+60.;
-  vec2 drift=vec2(1.6+depth*2.4,-1.-depth*1.6)*u_time;
+  vec2 drift=vec2(.8+depth*1.2,-.5-depth*.8)*u_time;
   drift.y-=u_scroll*mix(.03,.14,depth);
   vec2 home=fract(a_place.xy+drift/area)*area-30.;
-  home+=vec2(sin(u_time*.4+phase*40.),cos(u_time*.33+phase*70.))*5.;
+  home+=vec2(sin(u_time*.2+phase*40.),cos(u_time*.16+phase*70.))*5.;
   vec2 px=home+sweep(home,phase,.45+depth*.55);
   gl_Position=vec4(px.x/u_size.x*2.-1.,1.-px.y/u_size.y*2.,0.,1.);
 
